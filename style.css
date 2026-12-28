@@ -71,6 +71,23 @@ button:focus-visible { outline: 3px solid var(--vang); outline-offset: 2px; }
 .nut-be:disabled { opacity: 0.55; }
 .rong { width: 100%; margin-top: 8px; }
 
+.mau { display: block; width: 34px; height: 34px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 1px 4px rgb(60 60 20 / 35%); }
+.mau-yem.luoi { grid-template-columns: repeat(4, 1fr); }
+.mau-yem .mon { min-height: 50px; }
+
+/* Tài khoản và trại chung */
+.nhan { display: block; margin-bottom: 10px; font-size: 15px; font-weight: 700; }
+.o-nhap { display: block; width: 100%; min-height: 48px; margin-top: 5px; padding: 8px 12px; border: 2px solid #d8c69c; border-radius: 12px; background: #fff; color: var(--chu); font: inherit; font-size: 17px; -webkit-user-select: text; user-select: text; touch-action: auto; }
+.o-nhap:focus { outline: 3px solid var(--vang); border-color: var(--go); }
+.nut-chu { min-height: 40px; padding: 4px 0; background: none; font-size: 15px; font-weight: 700; text-decoration: underline; }
+.loi { min-height: 1.4em; margin-top: 8px; color: #b3261e; font-weight: 700; }
+.cuon .nho-chu { margin-top: 8px; font-size: 14px; color: var(--mo); }
+.cuon .ma-trai { margin: 6px 0; padding: 8px; border-radius: 12px; background: var(--kem2); font-size: 28px; font-weight: 700; letter-spacing: 0.16em; text-align: center; -webkit-user-select: text; user-select: text; }
+#phong { position: fixed; left: max(10px, env(safe-area-inset-left)); top: calc(max(10px, env(safe-area-inset-top)) + 60px); z-index: 2; min-height: 36px; padding: 5px 13px; border-radius: 12px; background: var(--xanh); color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 3px 10px rgb(60 60 20 / 28%); }
+#phong.mat { background: #b3261e; }
+.nut-phu { display: block; min-height: 46px; margin: 12px auto 0; padding: 6px 20px; border-radius: 12px; background: var(--kem2); font-size: 16px; font-weight: 700; }
+.nut:disabled { opacity: 0.6; }
+
 /* Màn mở đầu */
 #mo-dau { position: fixed; inset: 0; z-index: 3; display: grid; place-items: end center; padding: 16px 16px max(5vh, 20px); }
 .hop { width: min(440px, 100%); padding: 24px 24px 26px; border: 4px solid var(--go); border-radius: 24px; background: var(--kem); text-align: center; box-shadow: 0 5px 0 var(--go-dam), 0 12px 28px rgb(60 60 20 / 35%); }

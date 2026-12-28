@@ -131,12 +131,27 @@ const TRANH = (() => {
 
     /* Người và máy cày. h: 1 nhìn phải, -1 nhìn trái */
     function muRom(c) { bau(c, 0, -31, 44, 11, '#d99a24'); bau(c, 0, -33, 44, 10.5, '#f7cf57'); c.beginPath(); c.moveTo(-24, -34); c.quadraticCurveTo(-21, -61, 0, -61); c.quadraticCurveTo(21, -61, 24, -34); c.closePath(); c.fillStyle = '#ffe08a'; c.fill(); net(c, '#e5483d', 6, () => { c.moveTo(-22, -37); c.quadraticCurveTo(0, -31, 22, -37) }) }
+    /* Trang phục: quần yếm và mũ, vẽ đè lên thú. Gốc ở chân, đầu ở (0, -84) */
+    const AO = ['#3f74c4', '#d8453a', '#3f9a56', '#f0a52c', '#8a5cc8', '#e2659a', '#2f9c9c', '#5b4a42']
+    const MU = {
+        rom: ['Mũ rơm', c => muRom(c)],
+        luoi: ['Mũ lưỡi trai', (c, h) => { c.save(); c.scale(h || 1, 1); bau(c, 22, -34, 24, 6, '#b3312a'); c.beginPath(); c.moveTo(-27, -32); c.quadraticCurveTo(-27, -62, 0, -62); c.quadraticCurveTo(27, -62, 27, -32); c.closePath(); c.fillStyle = '#e0463a'; c.fill(); c.beginPath(); c.moveTo(2, -33); c.quadraticCurveTo(0, -58, 12, -59); c.quadraticCurveTo(26, -52, 26, -33); c.closePath(); c.fillStyle = '#fff3dc'; c.fill(); tron(c, 0, -62, 3.4, '#b3312a'); c.restore() }],
+        len: ['Mũ len', c => { c.beginPath(); c.moveTo(-28, -32); c.quadraticCurveTo(-28, -64, 0, -64); c.quadraticCurveTo(28, -64, 28, -32); c.closePath(); c.fillStyle = '#3f9a8c'; c.fill(); for (const x of [-16, 0, 16]) net(c, '#5fbcae', 4, () => { c.moveTo(x, -40); c.lineTo(x * 0.6, -58) }); hopTron(c, -31, -40, 62, 12, 6, '#fff3dc'); tron(c, 0, -66, 9, '#fff3dc') }],
+        caoboi: ['Mũ cao bồi', c => { c.beginPath(); c.moveTo(-48, -40); c.quadraticCurveTo(-30, -26, 0, -28); c.quadraticCurveTo(30, -26, 48, -40); c.quadraticCurveTo(26, -34, 0, -36); c.quadraticCurveTo(-26, -34, -48, -40); c.closePath(); c.fillStyle = '#7a4a28'; c.fill(); c.lineWidth = 6; c.lineJoin = 'round'; c.strokeStyle = '#7a4a28'; c.stroke(); c.beginPath(); c.moveTo(-23, -35); c.quadraticCurveTo(-23, -66, -11, -65); c.quadraticCurveTo(0, -58, 11, -65); c.quadraticCurveTo(23, -66, 23, -35); c.closePath(); c.fillStyle = '#9a6236'; c.fill(); hopTron(c, -23, -42, 46, 7, 2, '#4b2c17'); sao(c, 0, -38.5, 5, '#ffd23f') }],
+        no: ['Nơ', c => { for (const s of [-1, 1]) { c.beginPath(); c.moveTo(0, -44); c.quadraticCurveTo(s * 14, -64, s * 25, -56); c.quadraticCurveTo(s * 30, -44, s * 25, -33); c.quadraticCurveTo(s * 14, -28, 0, -44); c.fillStyle = '#ff5f94'; c.fill() } tron(c, 0, -44, 6.5, '#d3266a') }],
+        vua: ['Vương miện', c => { c.beginPath(); c.moveTo(-23, -33); c.lineTo(-27, -57); c.lineTo(-12, -46); c.lineTo(0, -64); c.lineTo(12, -46); c.lineTo(27, -57); c.lineTo(23, -33); c.closePath(); c.fillStyle = '#ffcf3a'; c.fill(); hopTron(c, -23, -38, 46, 7, 2, '#e6a41e'); for (const [x, m] of [[-13, '#e0463a'], [0, '#3f8fe0'], [13, '#3f9a56']]) tron(c, x, -34.5, 2.6, m); for (const [x, y] of [[-27, -57], [0, -64], [27, -57]]) tron(c, x, y, 3.2, '#fff3b0') }],
+        khong: ['Không đội', () => {}],
+    }
+    function trangPhuc(c, d, h) {
+        const m = AO[d.ao] || AO[0]; c.save(); c.beginPath(); c.ellipse(0, -32, 28.5, 30.5, 0, 0, TAU); c.clip(); c.fillStyle = m; c.fillRect(-30, -30, 60, 32); hopTron(c, -14, -47, 28, 20, 4, m); c.fillStyle = 'rgba(0,0,0,.14)'; c.fillRect(-30, -9, 60, 10); for (const s of [-1, 1]) net(c, m, 5, () => { c.moveTo(s * 12, -44); c.lineTo(s * 17, -62) }); hopTron(c, -7, -39, 14, 9, 2, 'rgba(255,255,255,.28)'); for (const s of [-1, 1]) tron(c, s * 11, -43.5, 2.4, '#ffd23f'); c.restore()
+        c.save(); c.translate(0, -84); (MU[d.mu] || MU.rom)[1](c, h); c.restore()
+    }
     // viec: đang làm gì, p: 0 đến 1
     function nguoi(c, loai, h, di, viec, p, t, mu) {
         bong(c, 21, 9, 0); const nhip = di ? Math.abs(Math.sin(t * 11)) * 5 : 0
         c.save(); c.translate(0, -nhip); c.scale(0.4, 0.4)
         veThu(c, loai, { nhin: h, mat: viec === 'thu' || viec === 'vuot' ? 'vui' : 'thuong', dam: viec ? Math.sin(p * Math.PI) : 0, dep: di ? 0 : Math.sin(t * 3) * 0.02 }, t)
-        if (mu) { c.save(); c.translate(0, -84); muRom(c); c.restore() }
+        if (mu) trangPhuc(c, mu, h)
         c.restore()
         if (viec === 'cuoc' || viec === 'gieo' || viec === 'don') { c.save(); c.translate(h * 18, -20); c.rotate(h * (-0.7 + Math.sin(p * Math.PI) * 1.9)); hopTron(c, -1.5, -26, 3, 34, 1, '#8a5a30'); hopTron(c, h > 0 ? -2 : -10, -28, 12, 5, 1, '#8d9aa3'); c.restore() }
         if (viec === 'tuoi') { c.save(); c.translate(h * 26, -24); c.scale(h, 1); c.rotate(0.45); binhTuoi(c); c.restore(); for (let i = 0; i < 6; i++) { const q = (p * 2 + i / 6) % 1; tron(c, h * (42 + i % 3 * 4 + q * 5), -20 + q * 22, 1.9, '#7cc8ff') } }
@@ -157,7 +172,7 @@ const TRANH = (() => {
         else if (k === 'don') { c.translate(-7, -4); c.rotate(0.55); hopTron(c, -2, -36, 4.5, 26, 2, '#a8743f'); hopTron(c, -6, -40, 12, 5, 2, '#a8743f'); hopTron(c, -8, -13, 16, 17, 6, '#8d9aa3') }
         return cv
     }
-    return { R, C, P, da, o, datTi, cayTrong, luongDat, rung, doVat, bongBong, giot, nha, nguoi, muRom, icon, sanPham, phang: (c, k, x, y) => dan(c, `do${k}`, x, y, [104, 134, 52, 106], DO[k]) }
+    return { R, C, P, da, o, datTi, cayTrong, luongDat, rung, doVat, bongBong, giot, nha, nguoi, trangPhuc, MU, AO, icon, sanPham, phang: (c, k, x, y) => dan(c, `do${k}`, x, y, [104, 134, 52, 106], DO[k]) }
 })()
 
 /* Xe máy cày dựng khối 3D, quay được mọi hướng. Toạ độ xe: f tới trước, s sang bên, z lên cao */
@@ -269,7 +284,7 @@ const XE = (() => {
     const chieu = (a) => { const ca = Math.cos(a), sa = Math.sin(a); return ([f, s, z]) => { const x = f * ca - s * sa, y = f * sa + s * ca; return [(x - y) * K, (x + y) * K * 0.5 - z * 0.866, (x + y) * K * 0.866 + z * 0.5, x, y] } }
     const diem = (ten, a, p) => { const [x, y] = chieu(a)(p); return [x * TI, y * TI] }, TI = 1.16
     // a: hướng xe trong ô đất, lan: góc bánh đã lăn, nay: độ cao nảy lên
-    function ve(c, ten, loai, a, t, { lan = 0, nay = 0, vui = false } = {}) {
+    function ve(c, ten, loai, a, t, { lan = 0, nay = 0, vui = false, do: bo = { mu: 'rom', ao: 0 } } = {}) {
         const q = KIEU[ten] || KIEU.codien, ds = than(KIEU[ten] ? ten : 'codien'), ch = chieu(a), ca = Math.cos(a), sa = Math.sin(a)
         c.save(); c.scale(TI, TI)
         for (const [r, m] of [[1.12, 0.12], [0.98, 0.2]]) { c.beginPath(); for (let i = 0; i < 24; i++) { const g = i * TAU / 24, p = ch([5 + Math.sign(Math.cos(g)) * Math.abs(Math.cos(g)) ** 0.6 * 40 * r, Math.sign(Math.sin(g)) * Math.abs(Math.sin(g)) ** 0.6 * 27 * r, 0]); c.lineTo(p[0], p[1]) } c.closePath(); c.fillStyle = `rgba(35,45,20,${m})`; c.fill() }
@@ -283,7 +298,7 @@ const XE = (() => {
             const as = nx * SANG[0] + ny * SANG[1] + d.n[2] * SANG[2]; c.fillStyle = mauSang(d.mau, 0.74 + as * 0.3 + Math.max(0, as - 0.82) * 1.3); c.fill(); if (vien) { c.strokeStyle = c.fillStyle; c.lineWidth = 0.7; c.stroke() }
         }
         for (const [, k] of ve1) {
-            if (!k) { const p = ch([-17, 0, 25]); c.save(); c.translate(p[0], p[1]); c.scale(0.37, 0.37); veThu(c, loai, { nhin: Math.cos(a) - Math.sin(a) >= 0 ? 1 : -1, mat: vui ? 'vui' : 'thuong' }, t); c.translate(0, -84); TRANH.muRom(c); c.restore(); continue }
+            if (!k) { const p = ch([-17, 0, 25]); c.save(); c.translate(p[0], p[1]); c.scale(0.37, 0.37); veThu(c, loai, { nhin: Math.cos(a) - Math.sin(a) >= 0 ? 1 : -1, mat: vui ? 'vui' : 'thuong' }, t); TRANH.trangPhuc(c, bo, Math.cos(a) - Math.sin(a) >= 0 ? 1 : -1); c.restore(); continue }
             for (const d of k.mat) mat(d, true); for (const d of k.dan) mat(d, false)
         }
         c.restore()

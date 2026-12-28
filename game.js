@@ -9,18 +9,21 @@ const NONG_TRAI = (() => {
     const TEN_MUA = ['Xuân', 'Hạ', 'Thu', 'Đông']
     const CO = [['#86c94a', '#95d657', '#639c34', '#76b740'], ['#74bb3c', '#83c848', '#568e2c', '#66a834'], ['#cdb95c', '#d8c66d', '#b5a045', '#b9a64f'], ['#dfe9ec', '#edf4f6', '#c2d1d5', '#cbd9dc']]
     const so = n => Math.round(n).toLocaleString('vi-VN')
-    const nay = () => Date.now()
+    const nay = () => Date.now() + MANG.lech
     const ngauO = (x, y) => { const v = Math.sin(x * 127.1 + y * 311.7) * 43758.5; return v - Math.floor(v) }
 
     /* Dữ liệu nông trại, lưu ngay trên máy. o: ô đất theo số thứ tự y * N + x */
-    const moi = () => ({ xu: CAU_HINH.xuDau, xp: 0, cap: 1, o: {}, dat: [12, 17], don: [], nv: 'meo', xe: 'codien', xes: ['codien'], giup: [], xang: 100, hd: 0, tieng: true, luc: nay() })
+    const moi = () => ({ xu: CAU_HINH.xuDau, xp: 0, cap: 1, o: {}, dat: [12, 17], don: [], nv: 'meo', mu: 'rom', ao: 0, coNv: false, xe: 'codien', xes: ['codien'], giup: [], xang: 100, hd: 0, tieng: true, luc: nay() })
+    // Đang ở trại chung thì mã trại nằm ở đây, dữ liệu trại do máy chủ giữ
+    const MA = MANG.co && MANG.tk ? MANG.kho.doc('nt-phong') : null, RIENG = ['nv', 'mu', 'ao', 'coNv', 'xe', 'xang', 'hd', 'tieng', 'hatGiong', 'doChon']; let trai = null
     let t = moi(), coCu = false
-    try {
+    if (MA) { const r = MANG.kho.doc('nt-rieng') || {}; for (const k of RIENG) if (r[k] !== undefined) t[k] = r[k]; if (!THU[t.nv]) t.nv = 'meo'; if (!XEC[t.xe]) t.xe = 'codien'; t.o = {}; t.don = [] }
+    else try {
         const cu = JSON.parse(localStorage.getItem(KHOA))
         if (cu && cu.o) { t = Object.assign(t, cu); coCu = true; for (const i in t.o) { const q = t.o[i]; if (q.l === 'cay' ? !CAY[q.k] : q.l === 'vat' ? !DO[q.k] : q.l !== 'dat') delete t.o[i] } t.don = t.don.filter(d => CAY[d.k] || DO[d.k]); t.xes = t.xes.filter(k => XEC[k]); if (!t.xes.includes(t.xe)) t.xe = 'codien'; if (!t.xes.includes('codien')) t.xes.unshift('codien') }
     } catch {}
     let canLuu = false, xoaHet = false
-    function luu() { if (xoaHet) return; canLuu = false; t.luc = nay(); try { localStorage.setItem(KHOA, JSON.stringify(t)) } catch {} }
+    function luu() { if (xoaHet) return; canLuu = false; if (MA) return MANG.kho.ghi('nt-rieng', Object.fromEntries(RIENG.map(k => [k, t[k]]))); t.luc = nay(); try { localStorage.setItem(KHOA, JSON.stringify(t)) } catch {} }
     setInterval(() => { if (canLuu && !$('thanh').hidden) luu() }, 1500)
     addEventListener('pagehide', () => { if (!$('thanh').hidden) luu() })
     document.addEventListener('visibilitychange', () => { if (document.hidden && !$('thanh').hidden) luu() })
@@ -36,6 +39,8 @@ const NONG_TRAI = (() => {
     const manhKe = (m) => { const x = m % M, y = m / M | 0; return !datMo.has(m) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => x + a >= 0 && x + a < M && y + b >= 0 && y + b < M && datMo.has((y + b) * M + x + a)) }
     const giaDat = () => Math.round(150 * 1.35 ** (t.dat.length - 2) / 10) * 10
     const canXp = n => Math.round(30 * n ** 1.4)
+    const tongXp = () => { let s = t.xp; for (let i = 1; i < t.cap; i++) s += canXp(i); return s }
+    function datTong(n) { const cu = t.cap; t.cap = 1; while (n >= canXp(t.cap)) n -= canXp(t.cap++); t.xp = n; if (dangChoi && t.cap > cu) { reo(); tin(`Cả trại lên cấp ${t.cap}!`, 4) } }
     const chin = q => nay() >= q.e
 
     /* Âm thanh */
@@ -84,12 +89,12 @@ const NONG_TRAI = (() => {
         const k = ds[NGAU(ds.length)], d = CAY[k] || DO[k], n = CAY[k] ? 6 + NGAU(7) : 2 + NGAU(3), bn = Object.keys(THU).filter(b => !t.don.some(q => q.ban === b))
         return { k, n, c: 0, ban: bn[NGAU(bn.length)], xu: Math.round((20 + d.ban * n * 0.7) / 5) * 5, xp: Math.round(8 + d.xp * n * 0.5) }
     }
-    while (t.don.length < 3) t.don.push(taoDon())
+    if (!MA) while (t.don.length < 3) t.don.push(taoDon())
 
     /* Làm việc trên một ô */
     // Trả về việc cần làm ở ô đó với dụng cụ c, không có gì làm thì null
     function viecGi(x, y, c) {
-        if (!moO(x, y) || laNha(x, y)) return null
+        if (!moO(x, y) || laNha(x, y) || (trai && !trai.noi)) return null
         const q = t.o[y * N + x]
         if (!q) return { cuoc: 'cuoc', gieo: 'cuoc', xay: 'dat' }[c] || null
         if (q.l === 'cay') return chin(q) ? 'thu' : c === 'don' ? 'don' : q.w ? null : 'tuoi'
@@ -115,6 +120,26 @@ const NONG_TRAI = (() => {
         else if (viec === 'vuot') { hat.them('tim', px, py - 40, 4); tin(`${DO[q.k].ten}: ${conLai(q.e - nay())} nữa có ${DO[q.k].sp.toLowerCase()}`) }
         hocXong(viec); return true
     }
+    // Người khác vừa làm gì ở ô i thì cũng hiện hiệu ứng ở đó
+    function nguoiLam(i, cu, q) {
+        nayO(i); const x = i % N, y = i / N | 0, [px, py] = P(x + 0.5, y + 0.5); let viec = 'don'
+        if (!cu && q && q.l === 'dat') { viec = 'cuoc'; hu.dat(px, py, 9) } else if (q && q.l === 'cay' && (!cu || cu.l !== 'cay')) { viec = 'gieo'; hu.dat(px, py, 5) } else if (q && q.l === 'cay' && q.w) { viec = 'tuoi'; hu.nuoc(px, py, 12) }
+        else if (cu && (CAY[cu.k] || DO[cu.k]) && cu.l !== 'dat' && (q && (q.l === 'dat' || q.k === cu.k))) { viec = 'thu'; hu.lap(px, py, 5); hu.la(px, py, 5, LA_MAU[1], 10) } else if (q && q.l === 'vat') { viec = 'dat'; hu.xay(px, py) } else hu.bui(px, py, 5)
+        let gan = null, it = 3; for (const b of banBe.values()) { const d = dai([b.x, b.y], [x + 0.5, y + 0.5]); if (d < it) { it = d; gan = b } } if (gan) { gan.lam = gan.dai = 0.35; gan.dang = viec }
+    }
+    // Bạn chơi chung: vị trí nhận vài lần mỗi giây, ở giữa thì trượt cho mượt
+    const banBe = new Map()
+    function capNhatBan(dt) {
+        const co = new Set()
+        for (const [id, v] of trai.nguoi()) {
+            co.add(id); let b = banBe.get(id); if (!b) { b = taoNguoi(v.nv, v.x, v.y); b.ban = []; banBe.set(id, b); if (dangChoi) { tin(`${v.ten} vừa vào trại`); const [x, y] = P(v.x, v.y); hu.mung(x, y) } }
+            b.loai = THU[v.nv] ? v.nv : 'meo'; b.ten = String(v.ten || 'Bạn').slice(0, 20); b.xe = XEC[v.xe] ? v.xe : 'codien'; b.do = { mu: v.mu, ao: v.ao }; b.xb = !!v.xb; b.dichBan = v.ban || []; truot(b, v.x, v.y, dt)
+        }
+        for (const [id, b] of banBe) if (!co.has(id)) { banBe.delete(id); if (dangChoi) tin(`${b.ten} đã ra khỏi trại`) }
+        // Một máy trong nhóm lo phần bạn phụ việc và mưa, các máy khác xem theo
+        if (!trai.chuNha()) { const c = [...banBe.values()].find(b => b.dichBan.length); if (c) ban.forEach((a, i) => { const d = c.dichBan[i]; a.viec = []; if (d) truot(a, d[0], d[1], dt) }) }
+    }
+    function truot(b, x, y, dt) { if (!(x > -1 && y > -1 && x < N + 1 && y < N + 1)) return; const dx = x - b.x, dy = y - b.y, d = Math.hypot(dx, dy); if (b.lam > 0) b.lam = Math.max(0, b.lam - dt); if (d > 7) { b.x = x; b.y = y } b.di = d > 0.06; if (!b.di) return; const q = Math.min(1, dt * 5.5); b.x += dx * q; b.y += dy * q; quay(b, dx, dy, d * q, dt); if (Math.abs(dx - dy) > 0.05) b.h = Math.sign(dx - dy) }
     const coXe = (v, a) => a === toi && xeBat && !['di', 'xay', 'don'].includes(v.cc)
     // Các ô cần làm trong một lần: đi bộ thì 1 ô, máy cày thì 3 x 3
     function phamVi(v, a) {
@@ -198,6 +223,7 @@ const NONG_TRAI = (() => {
         toi.viec = toi.viec.filter(v => v.cc !== 'di'); toi.viec.push({ x, y, cc, k: cc === 'gieo' ? hatGiong : doChon }); return true
     }
     function cham(px, py) {
+        if (trai && !trai.noi) return tin('Mất mạng, đang nối lại')
         let { x, y, wx, wy } = oTai(px, py)
         // Cây và thú cao hơn ô đất, chạm vào thân vẫn tính là trúng
         if ((cc === 'tay' || cc === 'don') && (!viecGi(x, y, 'tay') || cc === 'don')) for (const j of [3, 2, 1]) { const q = t.o[(y + j) * N + x + j]; if (!trongO(x + j, y + j) || !q || q.l !== 'vat') continue; const [a, b] = P(x + j + 0.5, y + j + 0.5); if (Math.abs(wx - a) < 28 && wy > b - DO[q.k].cao) { x += j; y += j; break } }
@@ -235,7 +261,7 @@ const NONG_TRAI = (() => {
     addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); if (dangChoi && e.target === san) { theo = false; phongTo(Math.exp(-e.deltaY * 0.0012), e.clientX, e.clientY) } }, { passive: false })
     addEventListener('keydown', (e) => {
         if (e.code === 'Escape') return dongBang()
-        if (!dangChoi || !$('bang').hidden) return
+        if (!dangChoi || !$('bang').hidden || e.target.tagName === 'INPUT') return
         if (/^(Arrow|Key[WASD]$)/.test(e.code)) { phim[e.code] = true; e.preventDefault() }
         if (e.code === 'Space') { e.preventDefault(); if (document.activeElement) document.activeElement.blur(); themViec(Math.floor(toi.x), Math.floor(toi.y)) }
         const i = '12345'.indexOf(e.key); if (i >= 0) $('cu').children[i].click()
@@ -298,7 +324,7 @@ const NONG_TRAI = (() => {
         c.lineWidth = 2.5; c.strokeStyle = 'rgba(255,255,255,.9)'
         for (const v of toi.viec) if (v.cc !== 'di') { const r = coXe(v, toi) ? 1.45 : 0.45, x = v.x + 0.5, y = v.y + 0.5; c.beginPath(); for (const [a, b] of [[-r, -r], [r, -r], [r, r], [-r, r]]) c.lineTo(...P(x + a, y + b)); c.closePath(); c.stroke() } else { const p = P(v.x, v.y); c.beginPath(); c.ellipse(p[0], p[1], 13, 6.5, 0, 0, TAU); c.stroke() }
         { const [x, y] = P(NHA.x, NHA.y); ds.push([NHA.x + NHA.y + 3, () => TRANH.nha(c, m, gio, x, y)]); den.push([x + 60, y + 80, 220]) }
-        for (const a of [...ban, toi]) { const [x, y] = P(a.x, a.y); ds.push([a.x + a.y + 0.01, () => { c.save(); c.translate(x, y); if (a === toi && xeBat) { const p = a.lam > 0 ? 1 - a.lam / a.dai : 0; XE.ve(c, t.xe, a.loai, a.g, gio, { lan: a.lan, nay: a.lam > 0 ? Math.sin(p * Math.PI) * 15 : a.di ? Math.abs(Math.sin(gio * 17)) * 1.6 : Math.sin(gio * 34) * 0.35, vui: a.lam > 0 }) } else TRANH.nguoi(c, a.loai, a.h, a.di, a.lam > 0 ? a.dang : '', a.lam > 0 ? 1 - a.lam / a.dai : 0, gio, a === toi); c.restore() }]) }
+        for (const a of [...ban, ...banBe.values(), toi]) { const [x, y] = P(a.x, a.y); ds.push([a.x + a.y + 0.01, () => { c.save(); c.translate(x, y); if (a === toi ? xeBat : a.xb) { const p = a.lam > 0 ? 1 - a.lam / a.dai : 0; XE.ve(c, a === toi ? t.xe : a.xe, a.loai, a.g, gio, { lan: a.lan, nay: a.lam > 0 ? Math.sin(p * Math.PI) * 15 : a.di ? Math.abs(Math.sin(gio * 17)) * 1.6 : Math.sin(gio * 34) * 0.35, vui: a.lam > 0, do: a === toi ? t : a.do }) } else TRANH.nguoi(c, a.loai, a.h, a.di, a.lam > 0 ? a.dang : '', a.lam > 0 ? 1 - a.lam / a.dai : 0, gio, a === toi ? t : a.do); c.restore() }]); if (a.ten) sau.push(() => { c.font = `700 14px ${CHU}`; const w = c.measureText(a.ten).width + 16, z = a.xb ? 92 : 74; hopTron(c, x - w / 2, y - z - 11, w, 21, 8, 'rgba(74,52,38,.86)'); c.fillStyle = '#fff'; c.fillText(a.ten, x, y - z) }) }
         if (xeBat) for (const [f, r] of [[74, 90], [122, 180]]) { const [x, y] = P(toi.x, toi.y), p = XE.diem(t.xe, toi.g, [f, 0, 10]); den.push([x + p[0], y + p[1], r]) }
         ds.sort((a, b) => a[0] - b[0]); for (const d of ds) d[1]()
         for (const f of sau) f()
@@ -373,7 +399,7 @@ const NONG_TRAI = (() => {
     // Nhà xe: chiếc đang dùng xoay vòng trên bệ, chạm thẻ để đổi hoặc mua
     function moXe(the) {
         const cv = h('canvas', 'be-xe'), c = cv.getContext('2d'); cv.width = 720; cv.height = 390
-        const ve = () => { if (!cv.isConnected) return; const a = nhe ? 0.4 : gio * 0.8; c.setTransform(3, 0, 0, 3, 0, 0); c.clearRect(0, 0, 240, 130); c.translate(0, 21); bau(c, 120, 80, 66, 27, '#b98350'); bau(c, 120, 76, 66, 27, '#e0b27a'); bau(c, 120, 76, 56, 22, '#efcb98'); c.translate(120, 78); c.scale(0.92, 0.92); XE.ve(c, t.xe, t.nv, a, gio, { lan: gio * 20, vui: true }); requestAnimationFrame(ve) }
+        const ve = () => { if (!cv.isConnected) return; const a = nhe ? 0.4 : gio * 0.8; c.setTransform(3, 0, 0, 3, 0, 0); c.clearRect(0, 0, 240, 130); c.translate(0, 21); bau(c, 120, 80, 66, 27, '#b98350'); bau(c, 120, 76, 66, 27, '#e0b27a'); bau(c, 120, 76, 56, 22, '#efcb98'); c.translate(120, 78); c.scale(0.92, 0.92); XE.ve(c, t.xe, t.nv, a, gio, { lan: gio * 20, vui: true, do: t }); requestAnimationFrame(ve) }
         moBang('Nhà xe', the, cv, h('div', 'luoi', ...Object.entries(XEC).map(([k, d]) => {
             const co = t.xes.includes(k), khoa = !co && d.cap > t.cap, b = h('button', `mon${khoa ? ' khoa' : ''}${k === t.xe ? ' chon' : ''}`, XE.icon(k), h('span', '', d.ten, h('small', '', khoa ? `Mở ở cấp ${d.cap}` : co ? k === t.xe ? 'Đang dùng' : 'Đã có, chạm để lái' : `${so(d.gia)} xu`), h('small', '', `Nhanh ${Math.round(d.nhanh / 6 * 100)}%, tốn ${String(d.xang).replace('.', ',')} xăng`)))
             b.onclick = () => {
@@ -401,13 +427,60 @@ const NONG_TRAI = (() => {
         let chac = false
         const xoa = nut('Chơi lại từ đầu', 'nut-be rong', () => { if (!chac) { chac = true; xoa.textContent = 'Xoá hết nông trại? Bấm lần nữa để chắc chắn'; return } xoaHet = true; try { localStorage.removeItem(KHOA) } catch {} location.reload() })
         const tieng = nut(`Tiếng: ${t.tieng ? 'bật' : 'tắt'}`, 'nut-be rong', () => { t.tieng = !t.tieng; if (loa) loa.gain.value = t.tieng ? 0.5 : 0; canLuu = true; tieng.textContent = `Tiếng: ${t.tieng ? 'bật' : 'tắt'}` })
-        moBang('Menu', h('h3', '', 'Bạn là ai?'), h('div', 'luoi nho', ...Object.keys(THU).map((k) => { const b = h('button', `mon${k === t.nv ? ' chon' : ''}`, TRANH.icon(k)); b.setAttribute('aria-label', THU[k].ten); b.onclick = () => { t.nv = toi.loai = k; canLuu = true; moMenu() }; return b })),
+        moBang('Menu', MANG.co && nut(MA ? 'Trại chung và lời mời' : 'Chơi cùng bạn bè', 'nut-be chinh rong', moChung), nut('Sửa nhân vật', 'nut-be rong', () => moNhanVat()),
             h('h3', '', 'Bạn phụ việc, tự tưới và hái'), ...CAU_HINH.giup.map((g) => {
                 const co = t.giup.includes(g.thu), b = nut(co ? 'Đang làm' : g.cap > t.cap ? `Cấp ${g.cap}` : 'Thuê', `nut-be${!co && g.cap <= t.cap ? ' chinh' : ''}`, () => { if (t.xu < g.gia) return tin(`Còn thiếu ${so(g.gia - t.xu)} xu`); t.xu -= g.gia; t.giup.push(g.thu); ban.push(taoNguoi(g.thu, toi.x + 0.8, toi.y + 0.4)); reo(); hienSo(); moMenu() }); b.disabled = co || g.cap > t.cap
                 return h('div', 'don', TRANH.icon(g.thu), h('div', '', h('b', '', THU[g.thu].ten), h('small', '', co ? 'Đang ở nông trại của bạn' : `${so(g.gia)} xu, trả một lần`)), b)
             }),
-            h('h3', '', 'Cách chơi'), h('p', '', 'Chăm: chạm để đi, tưới, hái, vuốt ve thú. Vuốt qua nhiều ô để làm liền một mạch, kéo chỗ trống để xem quanh trại, hai ngón để phóng to. Máy cày làm một lần 9 ô, xăng tự đầy lại, đổi xe ở Xây rồi bấm Xe. Dọn đồ thì được trả nửa tiền.'), tieng, xoa)
+            h('h3', '', 'Cách chơi'), h('p', '', 'Chăm: chạm để đi, tưới, hái, vuốt ve thú. Vuốt qua nhiều ô để làm liền một mạch, kéo chỗ trống để xem quanh trại, hai ngón để phóng to. Máy cày làm một lần 9 ô, xăng tự đầy lại, đổi xe ở Xây rồi bấm Xe. Dọn đồ thì được trả nửa tiền.'), tieng, MA ? null : xoa)
     }
+
+    /* Tạo nhân vật: chọn thú, mũ và màu quần yếm, xem trước ngay phía trên. xong: việc làm tiếp khi bấm nút cuối */
+    function moNhanVat(xong) {
+        const cv = h('canvas', 'be-xe'), c = cv.getContext('2d'); cv.width = 720; cv.height = 400
+        const ve = () => { if (!cv.isConnected) return; c.setTransform(3, 0, 0, 3, 0, 0); c.clearRect(0, 0, 240, 134); bau(c, 120, 112, 58, 17, '#6fa53f'); bau(c, 120, 109, 58, 17, '#95d657'); c.translate(120, 110); c.scale(1.62, 1.62); TRANH.nguoi(c, t.nv, Math.sin(gio * 0.8) > 0 ? 1 : -1, false, gio % 6 < 1.2 ? 'vuot' : '', 0, gio, t); requestAnimationFrame(ve) }
+        const chon = (nhom, k, dang, ten, ...con) => { const b = h('button', `mon${dang ? ' chon' : ''}`, ...con); b.setAttribute('aria-label', ten); b.setAttribute('aria-pressed', dang); b.onclick = () => { t[nhom] = k; toi.loai = t.nv; canLuu = true; nhom_(b) ; not(660, 0.08, 0, 'sine', 0.12) }; return b }
+        const nhom_ = (b) => { for (const x of b.parentElement.children) { x.classList.toggle('chon', x === b); x.setAttribute('aria-pressed', x === b) } }
+        const hinhMu = k => { const v = document.createElement('canvas'), d = v.getContext('2d'); v.width = v.height = 144; d.scale(3, 3); d.translate(24, 44); d.scale(0.46, 0.46); if (k === 'khong') net(d, '#a08f74', 6, () => { d.arc(0, -44, 22, 0, TAU); d.moveTo(-15, -59); d.lineTo(15, -29) }); else TRANH.MU[k][1](d, 1); return v }
+        const mau = (m) => { const e = h('i', 'mau'); e.style.background = m; return e }
+        const b = nut(xong ? 'Xong, vào nông trại' : 'Xong', 'nut-be chinh rong', () => { t.coNv = true; canLuu = true; dongBang(); luu(); if (xong) xong(); else { const [x, y] = P(toi.x, toi.y); hu.lap(x, y, 12) } })
+        moBang(xong ? 'Tạo nhân vật' : 'Sửa nhân vật', cv, h('h3', '', 'Bạn là ai?'), h('div', 'luoi nho', ...Object.keys(THU).map(k => chon('nv', k, k === t.nv, THU[k].ten, TRANH.icon(k)))),
+            h('h3', '', 'Mũ'), h('div', 'luoi nho', ...Object.entries(TRANH.MU).map(([k, [ten]]) => chon('mu', k, k === t.mu, ten, hinhMu(k)))),
+            h('h3', '', 'Quần yếm'), h('div', 'luoi nho mau-yem', ...TRANH.AO.map((m, i) => chon('ao', i, i === t.ao, `Màu ${i + 1}`, mau(m)))), b)
+        requestAnimationFrame(ve)
+    }
+
+    /* Tài khoản và trại chung */
+    const vaoMa = (ma) => { luu(); MANG.kho.ghi('nt-phong', ma); location.replace(location.pathname + (MANG.THU ? '?mc=thu' : '')) }
+    const oNhap = (nhan, thuoc) => { const i = Object.assign(h('input', 'o-nhap'), thuoc); return [h('label', 'nhan', nhan, i), i] }
+    // Chạy một việc qua mạng: khoá nút, báo lỗi ngay dưới nút
+    function viecMang(b, loi, dang, lam) { return async (e) => { if (e) e.preventDefault(); if (b.disabled) return; const cu = b.textContent; b.disabled = true; b.textContent = dang; loi.textContent = ''; try { await lam() } catch (x) { loi.textContent = x.message || 'Có lỗi, thử lại nhé' } finally { b.disabled = false; b.textContent = cu } } }
+    const dongLoi = () => { const p = h('p', 'loi'); p.setAttribute('role', 'alert'); return p }
+    let theTk = 'nhap'
+    function moDangNhap() {
+        const tao = theTk === 'tao', loi = dongLoi(), [n1, ten] = oNhap('Tên đăng nhập', { name: 'username', autocomplete: 'username', maxLength: 20, required: true, autocapitalize: 'off', spellcheck: false }), [n2, mk] = oNhap(tao ? 'Mật khẩu (ít nhất 6 ký tự)' : 'Mật khẩu', { name: 'password', type: 'password', autocomplete: tao ? 'new-password' : 'current-password', maxLength: 60, required: true })
+        const hien = nut('Hiện mật khẩu', 'nut-chu', () => { const a = mk.type === 'password'; mk.type = a ? 'text' : 'password'; hien.textContent = a ? 'Ẩn mật khẩu' : 'Hiện mật khẩu' }), b = h('button', 'nut-be chinh rong', tao ? 'Tạo tài khoản' : 'Đăng nhập'); b.type = 'submit'
+        const f = h('form', '', n1, n2, hien, b, loi, tao && h('p', 'nho-chu', 'Nhớ kỹ mật khẩu nhé: tài khoản không gắn email nên quên là không lấy lại được. Đừng dùng mật khẩu ngân hàng hay email.')); f.noValidate = true
+        f.onsubmit = viecMang(b, loi, 'Đợi chút...', async () => { await (tao ? MANG.dangKy : MANG.dangNhap)(ten.value, mk.value); moChung() })
+        moBang(tao ? 'Tạo tài khoản' : 'Đăng nhập', h('div', 'the', ...[['nhap', 'Đăng nhập'], ['tao', 'Tạo tài khoản']].map(([k, s]) => nut(s, k === theTk ? 'chon' : '', () => { theTk = k; moDangNhap() }))), f)
+    }
+    function moChung() {
+        if (!MANG.tk) return moDangNhap()
+        const loi = dongLoi(), [nMa, oMa] = oNhap('Mã trại của bạn bè', { maxLength: 6, autocomplete: 'off', autocapitalize: 'characters', spellcheck: false, placeholder: 'Ví dụ K7M2QX', value: MANG.moi }), bVao = h('button', 'nut-be chinh rong', 'Vào trại này'); bVao.type = 'submit'
+        const f = h('form', '', nMa, bVao); f.onsubmit = viecMang(bVao, loi, 'Đang vào...', async () => vaoMa(await MANG.vaoTrai(oMa.value)))
+        const bTao = nut('Mở trại chung mới', 'nut-be rong', null); bTao.onclick = viecMang(bTao, loi, 'Đang mở...', async () => vaoMa(await MANG.taoTrai(MANG.goiTrai(t, tongXp()))))
+        const ds = h('div', ''), ra = nut('Đăng xuất', 'nut-be rong', () => { MANG.thoat(); location.replace(location.pathname + (MANG.THU ? '?mc=thu' : '')) })
+        const phan = []
+        if (MA) {
+            const link = `${location.origin}${location.pathname}?trai=${MA}${MANG.THU ? '&mc=thu' : ''}`, bMoi = nut('Gửi link mời', 'nut-be chinh rong', async () => { try { if (navigator.share) return await navigator.share({ title: CAU_HINH.ten, text: `Vào làm nông trại chung với mình, mã ${MA}`, url: link }); await navigator.clipboard.writeText(link); tin('Đã chép link mời, dán gửi cho bạn nhé') } catch (e) { if (e.name !== 'AbortError') tin(`Đọc mã ${MA} cho bạn nhập nhé`) } })
+            phan.push(h('p', '', `Đang ở ${trai ? trai.ten : 'trại chung'}, tối đa ${MANG.TOI_DA} người. Mã trại:`), h('p', 'ma-trai', MA), bMoi, h('p', '', `Đang chơi: ${[MANG.tk.ten + ' (bạn)', ...[...banBe.values()].map(b => b.ten)].join(', ')}`), nut('Về trại một mình', 'nut-be rong', async () => { if (trai) await trai.gui(); vaoMa(null) }))
+            moBang('Trại chung', ...phan, loi); return
+        }
+        moBang('Chơi cùng bạn bè', h('p', '', `Chào ${MANG.tk.ten}. Trại chung lưu trên mạng, ai cũng trồng được và thoát ra vào lại vẫn còn nguyên.`), ds, h('h3', '', 'Vào trại của bạn bè'), f, loi, h('h3', '', 'Rủ bạn về trại mình'), h('p', '', 'Trại chung mới bắt đầu bằng đúng những gì trại một mình của bạn đang có.'), bTao, ra)
+        MANG.dsTrai().then(l => { if (!l.length) return; ds.append(h('h3', '', 'Trại của bạn'), ...l.map(q => { const b = nut('Vào', 'nut-be chinh', () => vaoMa(q.ma)); return h('div', 'don', h('div', '', h('b', '', q.ten), h('small', '', `Mã ${q.ma}, ${q.nguoi}/${MANG.TOI_DA} người`)), b) })) }).catch(e => { loi.textContent = e.message })
+    }
+    function hienPhong() { if (!trai) return; const s = trai.noi ? `Trại chung, ${banBe.size + 1} người` : 'Mất mạng, đang nối lại...'; if ($('phong').textContent !== s) $('phong').textContent = s; $('phong').classList.toggle('mat', !trai.noi) }
+    $('phong').onclick = moChung
 
     /* Thanh dụng cụ */
     function chonCu(k) { cc = k; hienCu() }
@@ -423,31 +496,50 @@ const NONG_TRAI = (() => {
     /* Vào game */
     document.querySelectorAll('.ten').forEach((e) => { e.textContent = CAU_HINH.ten }); document.title = CAU_HINH.ten
     if (coCu) { const n = Object.values(t.o).filter(q => (q.l === 'cay' || (q.l === 'vat' && DO[q.k].phut)) && chin(q)).length; $('chao').textContent = n ? `Mừng bạn về! Có ${n} chỗ đang chờ thu hoạch.` : 'Mừng bạn về! Nông trại vẫn đang lớn từng chút.'; t.xang = Math.min(100, t.xang + Math.max(0, nay() - t.luc) / 2000) }
-    $('bat-dau').onclick = () => { moTieng(); giuTrang(); $('mo-dau').hidden = true; for (const k of ['thanh', 'cu', 'may']) $(k).hidden = false; $('bat-dau').blur(); dangChoi = true; hienCu(); hienMay(); hienSo(); reo() }
+    $('bat-dau').onclick = () => { if (t.coNv) vaoGame(); else moNhanVat(vaoGame) }
+    function vaoGame() { moTieng(); giuTrang(); $('mo-dau').hidden = true; for (const k of ['thanh', 'cu', 'may']) $(k).hidden = false; $('phong').hidden = !trai; $('bat-dau').blur(); dangChoi = true; hienCu(); hienMay(); hienSo(); reo() }
 
     // Máy yếu thì tự hạ độ nét để không giật
     let muc = 0, tb = 0.016, doTu = 0
     function doMay(d) { if (d > 0.2 || !dangChoi) return; tb += (d - tb) * 0.04; if ((doTu += d) > 3 && tb > 0.028 && muc < 2) { muc++; doTu = 0; tb = 0.02; coLai() } }
+    /* Mở trại chung ngay khi vào trang */
+    if (MANG.co) {
+        const phu = $('choi-chung'), chinh = $('bat-dau'); phu.hidden = false; phu.onclick = MA ? () => vaoMa(null) : moChung; if (MA) phu.textContent = 'Chơi một mình'
+        if (MANG.moi && MANG.moi !== MA) { $('chao').textContent = `Bạn được mời vào trại chung ${MANG.moi}.`; phu.hidden = true; const cu = chinh.onclick; chinh.textContent = 'Vào trại của bạn bè'; const loi = dongLoi(); chinh.after(loi); chinh.onclick = () => MANG.tk ? viecMang(chinh, loi, 'Đang vào...', async () => vaoMa(await MANG.vaoTrai(MANG.moi)))() : moDangNhap(); if (!MA) { phu.hidden = false; phu.textContent = 'Chơi một mình'; phu.onclick = () => { chinh.onclick = cu; cu() } } }
+        else if (MA) {
+            chinh.disabled = true; chinh.textContent = 'Đang mở trại...'; $('chao').textContent = `Chào ${MANG.tk.ten}, trại chung ${MA} vẫn còn nguyên.`
+            const hen = setTimeout(() => { $('chao').textContent = 'Mạng đang chậm, vẫn đang thử mở trại chung...' }, 12000)
+            MANG.chinhGio().catch(() => {}).then(() => { trai = MANG.moTrai(MA, t, {
+                tong: tongXp, datTong, o: nguoiLam, mang: hienPhong,
+                lon() { datMo = new Set(t.dat); if (!XEC[t.xe] || !t.xes.includes(t.xe)) t.xe = 'codien'; while (ban.length < t.giup.length) ban.push(taoNguoi(t.giup[ban.length], 13.5 + ban.length * 1.6, 16.8)); if (dangChoi) hienSo() },
+                san() { clearTimeout(hen); if (dangChoi || !chinh.disabled) return; chinh.disabled = false; chinh.textContent = 'Vào trại chung'; $('chao').textContent = `Chào ${MANG.tk.ten}, ${trai ? trai.ten : 'trại chung'} vẫn còn nguyên.` },
+                truot() { toi.viec = []; tin('Bạn khác vừa làm chỗ đó trước rồi') },
+                mat() { MANG.kho.ghi('nt-phong', null); $('chao').textContent = 'Không mở được trại chung này. Có thể bạn đã đăng xuất hoặc trại không còn.'; if (dangChoi) tin('Trại chung đã đóng, tải lại trang nhé', 8); chinh.disabled = false; chinh.textContent = 'Chơi một mình'; chinh.onclick = () => vaoMa(null) },
+            }) })
+        }
+    }
+
     function coLai() { rong = innerWidth; cao = innerHeight; dpr = Math.min(devicePixelRatio || 1, [2, 1.5, 1.15][muc]); san.width = rong * dpr; san.height = cao * dpr; TRANH.datTi(dpr * 1.25) }
     addEventListener('resize', coLai); coLai()
     zoom = kep(Math.min(rong, cao) / 430, 0.8, 1.2); [cam.x, cam.y] = P(toi.x, toi.y); cam.y += cao * 0.16 / zoom
 
-    let truoc = performance.now(), nhip = 0
+    let truoc = performance.now(), nhip = 0, nhipVt = 0
     function vong(luc) {
         const dt = kep((luc - truoc) / 1000, 0, 0.05); doMay((luc - truoc) / 1000); truoc = luc; gio += dt
         if (dangChoi) {
             if (!phimDi(dt)) buoc(toi, dt)
-            for (const a of ban) { timViec(a, dt); buoc(a, dt) }
+            const laChu = !trai || trai.chuNha(); if (laChu) for (const a of ban) { timViec(a, dt); buoc(a, dt) }
+            if (trai) { capNhatBan(dt); if ((nhipVt += dt) > 0.35) { nhipVt = 0; const l = v => Math.round(v * 100) / 100, p = { x: l(toi.x), y: l(toi.y), nv: t.nv, mu: t.mu, ao: t.ao, xe: t.xe, xb: xeBat }; if (laChu && ban.length && banBe.size) p.ban = ban.map(b => [l(b.x), l(b.y)]); trai.o_dau(p) } }
             t.xang = Math.min(100, t.xang + dt * 0.5)
             if ((nhip += dt) > 0.5) {
-                nhip = 0; hienMay(); const s = dangMua() ? 'Mưa' : TEN_MUA[mua()]; if ($('so-mua').textContent !== s) $('so-mua').textContent = s
+                nhip = 0; hienMay(); hienPhong(); const s = dangMua() ? 'Mưa' : TEN_MUA[mua()]; if ($('so-mua').textContent !== s) $('so-mua').textContent = s
                 // Trời mưa thì cây khát được tưới dần
-                if (dangMua()) { const kho = Object.values(t.o).filter(q => q.l === 'cay' && !q.w && !chin(q)); for (let i = 0; i < 3 && kho.length; i++) tuoiCay(kho.splice(NGAU(kho.length), 1)[0]); canLuu = true }
+                if (dangMua() && laChu) { const kho = Object.values(t.o).filter(q => q.l === 'cay' && !q.w && !chin(q)); for (let i = 0; i < 3 && kho.length; i++) tuoiCay(kho.splice(NGAU(kho.length), 1)[0]); canLuu = true }
             }
             if (theo) { const [x, y] = P(toi.x, toi.y), k = Math.min(1, dt * 5); cam.x += (x - cam.x) * k; cam.y += (y + 10 - cam.y) * k; giuCam() }
         }
         khung(dt); requestAnimationFrame(vong)
     }
     requestAnimationFrame(vong)
-    return { get t() { return t }, toi, viecGi, cham }
+    return { get t() { return t }, toi, viecGi, cham, banBe, get trai() { return trai } }
 })()

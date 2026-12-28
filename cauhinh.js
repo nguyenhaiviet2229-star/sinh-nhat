@@ -3,6 +3,8 @@
 // mua: mùa hợp (0 xuân, 1 hạ, 2 thu, 3 đông), gieo đúng mùa bán được giá gấp rưỡi
 const CAU_HINH = {
     ten: 'Nông Trại Vui',
+    // Nơi giữ tài khoản và trại chơi chung (Firebase). Để trống thì chỉ chơi một mình
+    mayChu: { url: '', khoa: '' },
     xuDau: 60, // tiền lúc mới chơi
     phutMoiMua: 6,
     cay: {
