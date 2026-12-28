@@ -50,3 +50,8 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 @media (hover:hover) and (pointer:fine){#can2{display:none}}
 #zoom{position:absolute;left:14px;top:112px;display:flex;flex-direction:column;gap:7px}#zoom button{width:44px;height:44px;padding:0;border-radius:12px;color:#fff;font-size:26px;line-height:1;font-weight:700;text-shadow:0 1px 2px #3a1602}#zoom button:active{transform:translateY(2px)}#zoom button:disabled{filter:grayscale(.7) brightness(.8)}
 html.bi-phong,html.bi-phong *{touch-action:pan-x pan-y pinch-zoom}
+
+#z-tt{display:grid;place-items:center;margin-top:3px}
+.duong{display:grid;gap:5px}.duong div{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:11px;background:#fff4d9;font-size:14px;font-weight:500}.duong b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#d8b98a;color:#fff;font-size:14px}.duong .qua b{background:#5fae35}.duong .nay{box-shadow:0 0 0 3px #3f7fc1}.duong .nay b{background:#3f7fc1}
+@media (orientation:landscape) and (max-height:520px){#zoom{flex-direction:row}#z-tt{margin:0}}
+@media (orientation:portrait) and (max-width:760px){#nhac{top:36%}#tin{top:43%}}
