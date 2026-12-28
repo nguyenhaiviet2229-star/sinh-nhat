@@ -1,177 +1,172 @@
-// Ba trò thêm: đá bóng, đánh bài màu với hai bạn thú, pha nước ép
-function chuVien(c, s, x, y, co, mau = '#d3266a') { c.font = `${co}px ${CHU_TO}`; c.lineWidth = co / 4; c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.strokeText(s, x, y); c.fillStyle = mau; c.fillText(s, x, y) }
+// Hình vẽ của nông trại nhìn chéo: ruộng, cây, thú, đồ trang trí, nhà, máy cày. Dùng lại các hàm vẽ ở ve.js và thu.js
+const kep = (v, a, b) => Math.max(a, Math.min(b, v))
+const TRANH = (() => {
+    const R = 48, C = 24 // nửa bề ngang và nửa bề cao của một ô đất
+    const P = (x, y, z = 0) => [(x - y) * R, (x + y) * C - z]
+    const da = (c, ds, mau) => { c.beginPath(); for (const p of ds) c.lineTo(p[0], p[1]); c.closePath(); c.fillStyle = mau; c.fill() }
+    const o = (c, k, mau) => da(c, [P(-k, -k), P(k, -k), P(k, k), P(-k, k)], mau)
+    const la = (c, x, y, d, r, g, mau) => { c.save(); c.translate(x, y); c.rotate(g); bau(c, 0, -d / 2, r, d / 2, mau); c.restore() }
+    const qua = (c, x, y, r, mau) => { tron(c, x, y, r, mau); tron(c, x - r * 0.3, y - r * 0.35, r * 0.28, 'rgba(255,255,255,.65)') }
+    const bong = (c, a, b, y = 1) => bau(c, 0, y, a, b, 'rgba(45,65,20,.26)')
 
-TRO.bong = {
-    ten: 'Đá bóng', cach: 'Vuốt từ quả bóng về phía khung thành để sút. Ghi 3 bàn trong 6 lượt.',
-    chay(api) {
-        const DICH = 3, LUOT = 6, t = { pha: 'cho', ban: 0, luot: 0, bong: { x: 200, y: 425, r: 21, k: 0 }, thu: 200, rom: null }, hat = taoHat()
-        let gio = 0, g = null, dem = 0, nham = null, chu = ''
-        const bao = () => api.tien(`Bàn: ${t.ban}/${DICH}. Còn ${LUOT - t.luot} lượt`)
-        const datBong = () => { t.pha = 'cho'; t.bong = { x: 200, y: 425, r: 21, k: 0 }; t.rom = t.luot >= 2 ? { x: 200, v: 75 + t.luot * 12 } : null }
-        // Sút tới điểm x ở vạch khung thành
-        t.sut = (x) => { if (t.pha !== 'cho') return; t.pha = 'bay'; t.dich = kep(x, 20, 380); t.luot++; api.keu(150, 0.18, 0, 'square', 0.14); bao() }
-        const xong = (vao, s) => { chu = s; t.pha = 'nghi'; dem = 1.2; if (vao) { t.ban++; hat.them('tim', t.bong.x, 150, 8); [523, 659, 784].forEach((n, i) => api.keu(n, 0.2, i * 0.08, 'square', 0.08)) } else api.keu(190, 0.35); bao() }
-        bao()
-        moSan(400, 480, {
-            xuong(x, y) { if (t.pha === 'cho' && Math.hypot(x - 200, y - 425) < 75) g = nham = [x, y] },
-            keo(x, y) { if (g) nham = [x, y] },
-            tha(x, y) { if (!g) return; const a = x - g[0], b = y - g[1]; g = nham = null; if (b < -25) t.sut(200 + a / -b * 265) },
-            phim(m, xuong) { const x = { ArrowLeft: 85, ArrowUp: 200, ArrowRight: 315 }[m]; if (!x) return false; if (xuong) t.sut(x); return true },
-            ve(c, dt) {
-                gio += dt; const b = t.bong
-                if (t.pha === 'cho' || t.pha === 'nghi') { if (t.pha === 'cho') t.thu = 200 + Math.sin(gio * (1.3 + t.luot * 0.12)) * 82 } else t.thu += kep(t.dich - t.thu, -125 * dt, 125 * dt)
-                if (t.rom) { t.rom.x += t.rom.v * dt; if (t.rom.x < 80 || t.rom.x > 320) { t.rom.v = Math.abs(t.rom.v) * (t.rom.x < 80 ? 1 : -1) } }
-                if (t.pha === 'bay') {
-                    const cu = b.y; b.k += dt / 0.62; b.x = 200 + (t.dich - 200) * b.k; b.y = 425 - 265 * b.k; b.r = 21 - 7 * b.k
-                    if (t.rom && cu > 290 && b.y <= 290 && Math.abs(b.x - t.rom.x) < 44) { b.y = 296; hat.them('sao', b.x, 290, 5); xong(false, 'Trúng rơm!') }
-                    else if (b.k >= 1) { const l = Math.abs(b.x - t.thu); if (b.x < 62 || b.x > 338) xong(false, 'Ra ngoài!'); else if (l < 42) { b.y = 178; xong(false, 'Bắt được!') } else { b.y = 138; xong(true, 'VÀO!') } }
-                } else if (t.pha === 'nghi' && (dem -= dt) <= 0) { if (t.ban >= DICH) { t.pha = 'het'; api.thang() } else if (t.ban + LUOT - t.luot < DICH) { t.pha = 'het'; api.thua('Chưa đủ 3 bàn') } else datBong() }
-                // Sân
-                hopTron(c, 0, 0, 400, 480, 12, '#bfe6f7'); c.save(); c.beginPath(); c.roundRect(0, 0, 400, 480, 12); c.clip()
-                const vui = t.pha === 'nghi' && chu === 'VÀO!'
-                ;['heo', 'bo', 'ga', 'cuu', 'tho', 'ech', 'meo'].forEach((l, i) => { c.save(); c.translate(28 + i * 57, 62 - Math.abs(Math.sin(gio * (vui ? 9 : 3) + i)) * (vui ? 16 : 4)); c.scale(0.42, 0.42); dauThu(c, l, vui ? 'vui' : 'thuong', 0, gio + i); c.restore() })
-                for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? '#b6e39b' : '#c6ebad'; c.fillRect(0, 84 + i * 66, 400, 66) }
-                net(c, 'rgba(255,255,255,.9)', 4, () => { c.moveTo(20, 172); c.lineTo(380, 172); c.moveTo(90, 172); c.lineTo(70, 240); c.lineTo(330, 240); c.lineTo(310, 172) }); vienTron(c, 200, 425, 46, 'rgba(255,255,255,.7)', 4)
-                hopTron(c, 58, 84, 284, 88, 4, 'rgba(255,255,255,.35)'); c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 1.5; c.beginPath(); for (let x = 74; x < 342; x += 18) { c.moveTo(x, 88); c.lineTo(x, 172) } for (let y = 100; y < 172; y += 16) { c.moveTo(60, y); c.lineTo(340, y) } c.stroke(); net(c, HONG, 9, () => { c.moveTo(58, 174); c.lineTo(58, 84); c.lineTo(342, 84); c.lineTo(342, 174) })
-                const veBong2 = () => { bau(c, b.x, b.y + b.r, b.r, b.r * 0.3, 'rgba(70,110,50,.3)'); veBongDa(c, b.x, b.y - (t.pha === 'bay' ? Math.sin(b.k * Math.PI) * 26 : 0), b.r, gio * (t.pha === 'bay' ? 14 : 0)) }
-                if (vui) veBong2()
-                bau(c, t.thu, 184, 36, 8, 'rgba(70,110,50,.3)'); c.save(); c.translate(t.thu, 184); const lech = t.pha === 'bay' ? kep((t.dich - t.thu) / 70, -1, 1) : 0; c.rotate(lech * 0.45); c.scale(0.86, 0.86); veThu(c, 'gau', { mat: t.pha === 'nghi' ? (vui ? 'dau' : 'vui') : 'thuong', nhin: Math.sign(lech), gang: VANG }, gio); c.restore()
-                if (t.rom) { const x = t.rom.x; bau(c, x, 312, 42, 9, 'rgba(70,110,50,.3)'); hopTron(c, x - 38, 268, 76, 44, 8, '#f4c542'); c.fillStyle = '#e2a92f'; for (let i = 0; i < 3; i++) c.fillRect(x - 32, 279 + i * 11, 64, 3); c.fillStyle = HONG; for (const q of [-20, 14]) c.fillRect(x + q, 268, 7, 44) }
-                if (nham && g) { const a = nham[0] - g[0], e = nham[1] - g[1]; if (e < -25) { const x = kep(200 + a / -e * 265, 20, 380); c.setLineDash([2, 13]); net(c, '#d3266a', 6, () => { c.moveTo(200, 400); c.lineTo(200 + (x - 200) * 0.6, 425 - 265 * 0.6) }); c.setLineDash([]) } }
-                if (!vui) veBong2()
-                hat.ve(c, dt); if (t.pha === 'nghi') chuVien(c, chu, 200, 235, 38)
-                c.restore()
-            },
-        })
-        return t
-    },
-}
-function veBongDa(c, x, y, r, g) { c.save(); c.translate(x, y); c.rotate(g); tron(c, 0, 0, r, '#fff'); c.beginPath(); c.arc(0, 0, r, 0, TAU); c.save(); c.clip(); for (let i = 0; i < 6; i++) { const a = i * TAU / 5, k = i ? r * 0.92 : 0; c.beginPath(); for (let j = 0; j < 5; j++) c.lineTo(Math.cos(a) * k + Math.cos(j * TAU / 5) * r * 0.34, Math.sin(a) * k + Math.sin(j * TAU / 5) * r * 0.34); c.fillStyle = '#4a3426'; c.fill() } c.restore(); vienTron(c, 0, 0, r, '#4a3426', 1.5); c.restore() }
+    // Hình tĩnh vẽ sẵn một lần rồi dán lại cho nhẹ máy
+    const kho = new Map(); let ti = 2.5
+    function datTi(v) { if (v !== ti) { ti = v; kho.clear() } }
+    function dan(c, khoa, x, y, [w, h, ax, ay], ve) {
+        let cv = kho.get(khoa)
+        if (!cv) { cv = document.createElement('canvas'); cv.width = Math.ceil(w * ti); cv.height = Math.ceil(h * ti); const k = cv.getContext('2d'); k.scale(ti, ti); k.translate(ax, ay); ve(k); kho.set(khoa, cv) }
+        c.drawImage(cv, x - ax, y - ay, cv.width / ti, cv.height / ti)
+    }
 
-TRO.bai = {
-    ten: 'Đánh bài', cach: 'Đánh lá cùng màu hoặc cùng số với lá ở giữa. Không có thì rút. Hết bài trước là thắng.',
-    chay(api) {
-        const M = ['#f0457f', '#f2a900', '#4da63c', '#3f8fe0'], TEN = ['Heo Hồng', 'Gấu Trúc'], LOAI = ['heo', 'truc']
-        const t = { tay: [[], [], []], giua: null, mau: 0, luot: 0, pha: 'choi', rut: false }, hat = taoHat()
-        let bo = [], gio = 0, cho = 0, loi = ['', ''], nho = 0, bay = null, rung = 0, chonLa = null
-        // so: 1..7, 'nghi' mất lượt, '+2' rút hai, 'mau' đổi màu
-        const taoBo = () => { const b = []; for (let m = 0; m < 4; m++) { for (let s = 1; s < 8; s++) b.push({ m, s }, { m, s }); b.push({ m, s: 'nghi' }, { m, s: '+2' }) } for (let i = 0; i < 4; i++) b.push({ m: -1, s: 'mau' }); for (let i = b.length - 1; i > 0; i--) { const j = NGAU(i + 1);[b[i], b[j]] = [b[j], b[i]] } return b }
-        const rutLa = (ai, n = 1) => { for (let i = 0; i < n; i++) { if (!bo.length) bo = taoBo(); t.tay[ai].push(bo.pop()) } if (!ai) t.tay[0].sort((a, b) => a.m - b.m || String(a.s).localeCompare(String(b.s))) }
-        t.hop = l => l.s === 'mau' || l.m === t.mau || (l.s === t.giua.s)
-        const bao = () => api.tien(t.pha === 'mau' ? 'Chọn màu' : t.luot ? `${TEN[t.luot - 1]} đang nghĩ` : 'Tới lượt bạn')
-        const sang = (n = 1) => { t.luot = (t.luot + n) % 3; t.rut = false; cho = 0.95 + Math.random() * 0.5; bao() }
-        const ketLa = (ai, l) => {
-            if (!t.tay[ai].length) { t.pha = 'het'; if (ai) { loi[ai - 1] = 'Hết bài!'; nho = 9; api.thua(`${TEN[ai - 1]} hết bài trước`) } else { hat.them('tim', 200, 250, 14); api.thang() } return }
-            if (ai && t.tay[ai].length === 1) { loi[ai - 1] = 'Còn 1 lá!'; nho = 1.6 }
-            const ke = (ai + 1) % 3
-            if (l.s === '+2') { rutLa(ke, 2); if (!ke) rung = 0.4; hat.them('chu', [200, 90, 310][ke], [400, 120, 120][ke], 1, '+2'); sang(2) } else if (l.s === 'nghi') { hat.them('chu', [200, 90, 310][ke], [400, 120, 120][ke], 1, 'Mất lượt'); sang(2) } else sang()
-        }
-        t.danh = (ai, i, mau) => {
-            const l = t.tay[ai][i]; if (!l || !t.hop(l)) return false
-            t.tay[ai].splice(i, 1); t.giua = l; bay = { k: 0, tu: [[200, 420], [90, 80], [310, 80]][ai] }; api.keu(420 + ai * 60, 0.1)
-            if (l.s === 'mau') { if (!ai && mau === undefined && t.tay[0].length) { t.pha = 'mau'; t.mau = -1; bao(); return true } t.mau = mau === undefined ? 0 : mau } else t.mau = l.m
-            ketLa(ai, l); return true
-        }
-        t.chonMau = (m) => { if (t.pha !== 'mau') return; t.pha = 'choi'; t.mau = m; api.keu(660, 0.15); ketLa(0, t.giua) }
-        t.rutBai = () => { if (t.pha !== 'choi' || t.luot || t.rut) return; rutLa(0); t.rut = true; api.keu(260, 0.1); if (!t.tay[0].some(t.hop)) cho = 0.7 }
-        bo = taoBo(); rutLa(0, 5); rutLa(1, 7); rutLa(2, 7); do t.giua = bo.pop(); while (typeof t.giua.s !== 'number'); t.mau = t.giua.m; bao()
-        const W0 = 56, H0 = 80
-        const viTri = () => { const n = t.tay[0].length, hang = n > 7 ? 2 : 1, moi = Math.ceil(n / hang); return t.tay[0].map((l, i) => { const h = i / moi | 0, q = h === hang - 1 ? n - moi * h : moi, buoc = Math.min(W0 + 4, 380 / q); return { x: 200 + (i % moi - (q - 1) / 2) * buoc, y: (hang === 2 ? 352 : 410) + h * 88 } }) }
-        const veLa = (c, l, x, y, s = 1, mo = false, up = false) => {
-            c.save(); c.translate(x, y); c.scale(s, s); hopTron(c, -W0 / 2 + 2, -H0 / 2 + 4, W0, H0, 9, 'rgba(120,40,80,.22)'); hopTron(c, -W0 / 2, -H0 / 2, W0, H0, 9, '#fff')
-            if (up) { hopTron(c, -W0 / 2 + 4, -H0 / 2 + 4, W0 - 8, H0 - 8, 6, HONG); traiTim(c, 0, 2, 12, '#fff'); c.restore(); return }
-            const m = l.m < 0 ? (l === t.giua && t.mau >= 0 ? M[t.mau] : '#4a3426') : M[l.m]; hopTron(c, -W0 / 2 + 4, -H0 / 2 + 4, W0 - 8, H0 - 8, 6, m); c.save(); c.rotate(-0.35); bau(c, 0, 0, 19, 29, '#fff'); c.restore()
-            if (l.s === 'mau') M.forEach((q, i) => { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 15, i * TAU / 4, (i + 1) * TAU / 4); c.fillStyle = q; c.fill() }); else if (l.s === 'nghi') { vienTron(c, 0, 0, 12, m, 5); net(c, m, 5, () => { c.moveTo(-8, 8); c.lineTo(8, -8) }) } else { c.fillStyle = m; c.font = `${l.s === '+2' ? 24 : 32}px ${CHU_TO}`; c.fillText(l.s, 0, 2) }
-            if (mo) hopTron(c, -W0 / 2, -H0 / 2, W0, H0, 9, 'rgba(255,235,243,.62)'); c.restore()
-        }
-        moSan(400, 500, {
-            xuong(x, y) {
-                if (t.pha === 'mau') { const i = [0, 1, 2, 3].find(k => Math.hypot(x - (86 + k * 76), y - 300) < 36); if (i !== undefined) t.chonMau(i); return }
-                if (t.pha !== 'choi' || t.luot) return
-                if (Math.abs(x - 140) < 42 && Math.abs(y - 232) < 52) return t.rutBai()
-                const v = viTri(); for (let i = v.length - 1; i >= 0; i--) if (Math.abs(x - v[i].x) < W0 / 2 && Math.abs(y - v[i].y) < H0 / 2) { if (!t.danh(0, i)) { chonLa = t.tay[0][i]; rung = 0.3; api.keu(150, 0.12, 0, 'square', 0.08) } return }
-            },
-            ve(c, dt) {
-                gio += dt; nho -= dt; rung = Math.max(0, rung - dt); if (nho <= 0) loi = ['', '']; if (bay && (bay.k += dt * 4.5) >= 1) bay = null
-                if (t.pha === 'choi') {
-                    if (!t.luot && t.rut && !t.tay[0].some(t.hop) && (cho -= dt) <= 0) { hat.them('chu', 200, 330, 1, 'Qua lượt'); sang() }
-                    else if (t.luot && (cho -= dt) <= 0) {
-                        const ai = t.luot, ds = t.tay[ai].map((l, i) => [l, i]).filter(([l]) => t.hop(l))
-                        if (ds.length && (t.rut || Math.random() > 0.15)) { const thuong = ds.filter(([l]) => l.s !== 'mau'), [, i] = (thuong.length ? thuong : ds)[NGAU((thuong.length ? thuong : ds).length)], dem = [0, 0, 0, 0]; t.tay[ai].forEach(l => { if (l.m >= 0) dem[l.m]++ }); t.danh(ai, i, dem.indexOf(Math.max(...dem))) }
-                        else if (!t.rut) { rutLa(ai); t.rut = true; cho = 0.6; api.keu(230, 0.08) } else sang()
-                    }
+    /* Cây trồng, gốc ở (0, 0) */
+    const GOC = {
+        cai(c, chin) { [-1.25, 1.25, -0.65, 0.65, 0].forEach((g, i) => la(c, 0, 0, chin ? 18 : 13, 5.5, g, i % 2 ? '#5fae3c' : '#74c24c')); if (chin) { tron(c, 0, -9, 9, '#8fd968'); tron(c, -2, -11, 5.5, '#c3f0a4') } },
+        carot(c, chin) { if (chin) { bau(c, 0, -2, 7, 6, '#ff8a3d'); hopTron(c, -4, -2, 6, 1.6, 1, '#dd6a1c') } for (const g of [-0.7, -0.25, 0.25, 0.7]) la(c, 0, chin ? -5 : 0, chin ? 21 : 14, 3.2, g, g > 0 ? '#4fa53a' : '#68bb4b') },
+        dau(c, chin) { [-1.1, 1.1, -0.4, 0.4].forEach((g, i) => la(c, 0, 0, chin ? 17 : 13, 6, g, i % 2 ? '#4c9a3b' : '#62b04a')); if (chin) for (const [x, y] of [[-8, -3], [7, -4], [0, -9]]) { c.beginPath(); c.moveTo(x - 5, y - 3); c.quadraticCurveTo(x, y - 7, x + 5, y - 3); c.lineTo(x, y + 6); c.closePath(); c.fillStyle = '#e8323c'; c.fill(); tron(c, x - 1.5, y - 1, 0.9, '#ffe08a'); tron(c, x + 1.8, y, 0.9, '#ffe08a') } },
+        lua(c, chin) { for (const x of [-7, -3.5, 0, 3.5, 7]) { const h = (chin ? 34 : 22) - Math.abs(x), m = chin ? '#e0ad3c' : '#8cc152'; net(c, m, 1.8, () => { c.moveTo(x * 0.5, 0); c.lineTo(x, -h) }); if (chin) bau(c, x, -h, 2.8, 7, '#f4c950', x * 0.03) } },
+        ngo(c, chin) { const h = chin ? 48 : 28; hopTron(c, -1.7, -h, 3.4, h, 1, '#5d9a34'); [-1, 1, -0.7, 0.7].forEach((g, i) => la(c, 0, -h * (0.12 + i * 0.17), h * 0.45, 3.4, g, i % 2 ? '#6fb33f' : '#84c74d')); if (chin) { for (const g of [-0.4, 0, 0.4]) la(c, 0, -h + 2, 10, 1.3, g, '#e7c767'); bau(c, 5, -24, 4.4, 9, '#ffd23f', 0.25); bau(c, 7, -19, 3.4, 7, '#6fb33f', 0.35) } },
+        cachua(c, chin) { hopTron(c, -1.3, chin ? -44 : -30, 2.6, chin ? 44 : 30, 1, '#a8743f'); const h = chin ? 1 : 0.7; for (const [x, y, r] of [[-5, -8, 8], [6, -13, 8], [-4, -22, 8], [4, -31, 7]]) tron(c, x * h, y * h, r * h, y < -15 ? '#63b047' : '#4f993a'); if (chin) for (const [x, y] of [[-8, -11], [8, -18], [-6, -26], [3, -7]]) qua(c, x, y, 4.6, '#e8382f') },
+        huong(c, chin) { const h = chin ? 50 : 28; hopTron(c, -1.6, -h, 3.2, h, 1, '#5d9a34'); la(c, 0, -h * 0.25, 15, 5, -1, '#6fb33f'); la(c, 0, -h * 0.42, 15, 5, 1, '#84c74d'); if (chin) { for (let i = 0; i < 12; i++) { const g = i * TAU / 12; bau(c, Math.cos(g) * 9, -h + Math.sin(g) * 9, 5.4, 2.8, i % 2 ? '#ffc928' : '#ffb01f', g) } tron(c, 0, -h, 6.4, '#7a4a28') } else tron(c, 0, -h, 4.5, '#84c74d') },
+        bi(c, chin) { for (const [x, y] of [[-20, -3], [20, -2], [-11, 5], [12, 6], [0, -11]]) bau(c, x, y, 11, 6.5, x > 0 ? '#5fae3c' : '#4f993a'); if (chin) { for (const [x, m] of [[-13, '#e9741d'], [13, '#e9741d'], [-7, '#f58a2c'], [7, '#f58a2c'], [0, '#ff9f45']]) bau(c, x, -12, 9.5, 15, m); hopTron(c, -2.4, -33, 5, 9, 2, '#5d8a34') } else for (const x of [-8, 8]) hoa(c, x, -5, 4.5, '#ffb52e') },
+        dua(c, chin) { for (const [x, y] of [[-22, -2], [21, -3], [-10, 6], [13, 6], [0, -11]]) bau(c, x, y, 11, 6.5, x > 0 ? '#5fae3c' : '#4f993a'); if (chin) { bau(c, 0, -11, 21, 15, '#3f9a45'); c.save(); c.beginPath(); c.ellipse(0, -11, 21, 15, 0, 0, TAU); c.clip(); for (const x of [-15, -5, 5, 15]) net(c, '#24682f', 3.4, () => { c.moveTo(x, -28); c.quadraticCurveTo(x * 1.35, -11, x, 6) }); c.restore(); bau(c, -7, -18, 6, 3, 'rgba(255,255,255,.4)', -0.3) } else for (const x of [-8, 8]) hoa(c, x, -5, 4.5, '#ffe58a') },
+    }
+    const CAO = { cai: 24, carot: 28, dau: 22, lua: 42, ngo: 60, cachua: 46, huong: 66, bi: 42, dua: 36 }, TO = { bi: 1, dua: 1 }
+    // g: 0 mới gieo, 1 mầm, 2 đang lớn, 3 chín
+    function cayTrong(c, k, g, x, y) {
+        dan(c, `${k}${g}`, x, y, [96, 100, 48, 72], (d) => {
+            for (const [a, b] of TO[k] ? [[0, 2]] : [[0, -12], [-22, 0], [22, 0], [0, 12]]) {
+                d.save(); d.translate(a, b)
+                if (g === 0) { bau(d, 0, 0, 7, 3.6, '#6b4526'); tron(d, -2, -1, 1.5, '#f0d9a8'); tron(d, 2, 0, 1.5, '#f0d9a8') } else {
+                    bong(d, TO[k] ? 26 : 9, TO[k] ? 11 : 4)
+                    if (g === 1) { la(d, 0, 0, 11, 3.4, -0.7, '#7ccf57'); la(d, 0, 0, 11, 3.4, 0.7, '#68bb4b') } else GOC[k](d, g === 3)
                 }
-                hopTron(c, 0, 0, 400, 500, 12, '#c98a55'); hopTron(c, 9, 9, 382, 482, 10, '#a9d183'); bau(c, 200, 232, 165, 82, '#bfe09c')
-                LOAI.forEach((l, k) => { const x = k ? 310 : 90, luot = t.luot === k + 1 && t.pha === 'choi'; if (luot) tron(c, x, 72, 52 + Math.sin(gio * 6) * 2, '#fff'); c.save(); c.translate(x, 74 - (luot ? Math.abs(Math.sin(gio * 5)) * 5 : 0)); c.scale(0.8, 0.8); dauThu(c, l, t.tay[k + 1].length < 2 ? 'vui' : luot ? 'gian' : 'thuong', k ? -0.6 : 0.6, gio + k); c.restore()
-                    for (let i = 0; i < Math.min(8, t.tay[k + 1].length); i++) veLa(c, null, x - (Math.min(8, t.tay[k + 1].length) - 1) * 6 + i * 12, 136, 0.42, false, true); c.fillStyle = CHU_DAM; c.font = `700 15px ${CHU}`; c.fillText(`${t.tay[k + 1].length} lá`, x + (k ? -68 : 68), 136); if (loi[k]) chuVien(c, loi[k], x, 24, 19) })
-                const canRut = !t.luot && t.pha === 'choi' && !t.rut && !t.tay[0].some(t.hop); for (const k of [2, 1, 0]) veLa(c, null, 140 - k * 3, 232 - k * 3 - (canRut ? Math.abs(Math.sin(gio * 5)) * 7 : 0), 1.12, false, true); c.fillStyle = CHU_DAM; c.font = `700 15px ${CHU}`; c.fillText('Rút bài', 140, 292)
-                if (t.mau >= 0) hopTron(c, 217, 178, 86, 112, 16, M[t.mau]); const p = bay ? bay.k : 1; veLa(c, t.giua, bay ? bay.tu[0] + (260 - bay.tu[0]) * p : 260, bay ? bay.tu[1] + (234 - bay.tu[1]) * p : 234, 1.12)
-                const v = viTri(); t.tay[0].forEach((l, i) => { const duoc = !t.luot && t.pha === 'choi' && t.hop(l); veLa(c, l, v[i].x + (l === chonLa && rung ? Math.sin(rung * 50) * 5 : 0), v[i].y - (duoc ? 9 : 0), 1, !duoc) })
-                if (t.pha === 'mau') { hopTron(c, 34, 246, 332, 108, 16, '#fff'); M.forEach((m, k) => tron(c, 86 + k * 76, 300, 31, m)) }
-                hat.ve(c, dt)
-            },
+                d.restore()
+            }
         })
-        return t
-    },
-}
-
-TRO.pha = {
-    ten: 'Pha nước ép', cach: 'Chạm quả để thả vào cốc, pha cho giống màu khách gọi rồi bấm Mời khách.',
-    chay(api) {
-        const QUA = [{ ten: 'Dâu', mau: [240, 60, 110] }, { ten: 'Chuối', mau: [255, 222, 45] }, { ten: 'Việt quất', mau: [55, 160, 238] }, { ten: 'Sữa', mau: [255, 250, 246] }]
-        const DON = [[1, 0, 0, 1], [1, 1, 0, 0], [0, 1, 1, 0], [1, 0, 1, 0], [0, 0, 1, 1], [2, 1, 0, 0], [0, 1, 2, 0], [0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1]]
-        const KHACH = ['heo', 'bo', 'tho', 'cuu', 'ga', 'gau'], DICH = 5
-        const tron2 = (d) => { const n = d.reduce((a, b) => a + b, 0); if (!n) return null; return [0, 1, 2].map(k => Math.round(Math.exp(d.reduce((a, q, i) => a + q * Math.log(QUA[i].mau[k]), 0) / n))) }
-        const rgb = (m, a = 1) => `rgba(${m.join()},${a})`
-        const de = [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5).slice(0, 3), kho = [5, 6, 7, 8, 9].sort(() => Math.random() - 0.5).slice(0, 2)
-        const t = { don: [...de, ...kho].map(i => DON[i]), i: 0, coc: [0, 0, 0, 0], sai: 0, pha: 'vao' }, hat = taoHat()
-        let gio = 0, dem = 0.5, day = 0, mauHien = [255, 255, 255], roi = [], mat = 'thuong', goiY = false, bam = [0, 0, 0, 0, 0, 0]
-        const tong = () => t.coc.reduce((a, b) => a + b, 0), bao = () => api.tien(`Khách: ${Math.min(t.i, DICH)}/${DICH}. Nhầm ${t.sai}/3`)
-        t.tha = (k) => { if (t.pha !== 'pha' || tong() >= 4) { if (t.pha === 'pha') api.keu(150, 0.12, 0, 'square', 0.08); return } bam[k] = 1; t.coc[k]++; roi.push({ k, y: 0 }); api.keu(480 + k * 90, 0.12, 0, 'sine', 0.3) }
-        t.do = () => { if (t.pha !== 'pha') return; bam[4] = 1; t.coc = [0, 0, 0, 0]; roi = []; api.keu(240, 0.2, 0, 'sine', 0.3) }
-        t.moi = () => {
-            if (t.pha !== 'pha' || !tong()) return
-            bam[5] = 1; const d = t.don[t.i], n = tong(), nd = d.reduce((a, b) => a + b, 0)
-            if (t.coc.every((q, k) => q * nd === d[k] * n)) { mat = 'vui'; t.pha = 'uong'; dem = 1.3; hat.them('tim', 105, 90, 9); [659, 784, 988].forEach((q, i) => api.keu(q, 0.2, i * 0.08, 'square', 0.07)); t.i++; bao() }
-            else { t.sai++; mat = 'dau'; goiY = true; bao(); api.keu(180, 0.35); if (t.sai >= 3) { t.pha = 'het'; api.thua('Pha nhầm 3 lần rồi') } else { t.pha = 'nham'; dem = 1.2 } }
-        }
-        bao()
-        const coc = (c, x, y, s, mau, muc) => {
-            c.save(); c.translate(x, y); c.scale(s, s); const hinh = () => { c.beginPath(); c.moveTo(-40, -62); c.lineTo(-30, 54); c.quadraticCurveTo(-29, 62, -20, 62); c.lineTo(20, 62); c.quadraticCurveTo(29, 62, 30, 54); c.lineTo(40, -62); c.closePath() }
-            hinh(); c.fillStyle = 'rgba(255,255,255,.75)'; c.fill(); if (mau && muc > 0.01) { c.save(); c.clip(); c.fillStyle = mau; const h = 62 - 108 * muc; c.beginPath(); c.moveTo(-45, h); for (let q = -45; q <= 45; q += 9) c.lineTo(q, h + Math.sin(q / 9 + gio * 4) * 1.8); c.lineTo(45, 70); c.lineTo(-45, 70); c.fill(); c.restore() }
-            hinh(); c.strokeStyle = '#d99ab3'; c.lineWidth = 4; c.lineJoin = 'round'; c.stroke(); hopTron(c, -24, -44, 6, 74, 3, 'rgba(255,255,255,.6)'); c.restore()
-        }
-        const veNguyenLieu = (c, k, x, y, r) => {
-            c.save(); c.translate(x, y); c.scale(r / 20, r / 20)
-            if (k === 0) { c.beginPath(); c.moveTo(0, 20); c.bezierCurveTo(-26, 2, -18, -14, 0, -10); c.bezierCurveTo(18, -14, 26, 2, 0, 20); c.fillStyle = rgb(QUA[0].mau); c.fill(); for (const [a, b] of [[-8, -1], [0, 3], [8, -1], [-4, 9], [4, 9]]) bau(c, a, b, 1.3, 2, '#ffe08a'); for (const g of [-0.9, 0, 0.9]) bau(c, Math.sin(g) * 8, -12, 3.5, 7, '#4fa53a', g) }
-            if (k === 1) { net(c, '#e0a91c', 14, () => c.arc(0, -12, 20, 0.35, Math.PI - 0.35)); net(c, '#ffde2d', 11, () => c.arc(0, -12, 20, 0.35, Math.PI - 0.35)); tron(c, -19, -5, 3.5, '#8a5a2b') }
-            if (k === 2) for (const [a, b] of [[-9, 5], [9, 5], [0, -8]]) { tron(c, a, b, 11, '#3f7fd6'); tron(c, a - 3, b - 3, 3, 'rgba(255,255,255,.6)'); sao(c, a, b, 4, '#2c5ba3') }
-            if (k === 3) { hopTron(c, -11, -10, 22, 30, 5, '#fff'); hopTron(c, -7, -20, 14, 12, 3, '#ffb0cb'); c.strokeStyle = '#d99ab3'; c.lineWidth = 2; c.beginPath(); c.roundRect(-11, -10, 22, 30, 5); c.stroke(); hopTron(c, -11, 0, 22, 9, 0, HONG) } c.restore()
-        }
-        moSan(400, 500, {
-            xuong(x, y) { if (y > 318 && y < 414) t.tha(kep(Math.floor((x - 8) / 96), 0, 3)); else if (y > 424) x < 150 ? t.do() : t.moi() },
-            phim(m, xuong) { const k = ['Digit1', 'Digit2', 'Digit3', 'Digit4'].indexOf(m); if (k < 0 && m !== 'Enter' && m !== 'Backspace') return false; if (xuong) k >= 0 ? t.tha(k) : m === 'Enter' ? t.moi() : t.do(); return true },
-            ve(c, dt) {
-                gio += dt; bam = bam.map(q => Math.max(0, q - dt * 6))
-                if (t.pha !== 'pha' && t.pha !== 'het' && (dem -= dt) <= 0) { if (t.pha === 'uong') { t.coc = [0, 0, 0, 0]; roi = []; if (t.i >= DICH) { t.pha = 'het'; api.thang() } else { t.pha = 'vao'; dem = 0.5; goiY = false } } else { t.pha = 'pha'; mat = 'thuong' } if (t.pha === 'vao') mat = 'thuong' }
-                const m = tron2(t.coc); if (m) mauHien = tong() === 1 && day < 0.03 ? m : mauHien.map((q, k) => q + (m[k] - q) * Math.min(1, dt * 7)); day += ((t.pha === 'uong' && dem < 0.8 ? 0 : tong() / 4) - day) * Math.min(1, dt * 7)
-                hopTron(c, 0, 0, 400, 500, 12, '#fdf6e6'); c.save(); c.beginPath(); c.roundRect(0, 0, 400, 500, 12); c.clip()
-                for (let i = 0; i < 10; i++) { c.fillStyle = i % 2 ? '#fff' : HONG; c.beginPath(); c.roundRect(i * 40, -12, 40, 48, 12); c.fill() }
-                const d = t.don[Math.min(t.i - (t.pha === 'uong' || (t.pha === 'het' && t.i >= DICH) ? 1 : 0), DICH - 1)], x = 105 - (t.pha === 'vao' ? dem * 500 : 0), kh = KHACH[t.don.indexOf(d) % KHACH.length]
-                c.save(); c.translate(x, 214 - Math.abs(Math.sin(gio * (mat === 'vui' ? 9 : 2.5))) * (mat === 'vui' ? 12 : 3)); c.scale(kh === 'tho' ? 1 : 1.18, kh === 'tho' ? 1 : 1.18); veThu(c, kh, { mat, nhin: 0.5 }, gio); c.restore()
-                hopTron(c, 0, 204, 400, 100, 0, '#c98a55'); hopTron(c, 0, 204, 400, 14, 0, '#e0a872')
-                // Bóng nói: màu khách gọi
-                if (t.pha !== 'vao') { hopTron(c, 178, 52, 132, 138, 18, '#fff'); c.beginPath(); c.moveTo(182, 108); c.lineTo(160, 122); c.lineTo(182, 132); c.fillStyle = '#fff'; c.fill(); coc(c, 244, goiY ? 110 : 121, goiY ? 0.68 : 0.86, rgb(tron2(d)), 0.8); if (goiY) { const n = d.reduce((a, b) => a + b, 0); let i = 0; d.forEach((q, k) => { for (let j = 0; j < q; j++) veNguyenLieu(c, k, 244 + (i++ - (n - 1) / 2) * 34, 169, 12) }) } }
-                coc(c, 350, 232, 1.02, rgb(mauHien), day); for (const r of roi) { r.y += dt * 420; if (r.y < 120) veNguyenLieu(c, r.k, 350, 90 + r.y, 14) } roi = roi.filter(r => r.y < 120)
-                for (let i = 0; i < 4; i++) tron(c, 326 + i * 16, 312, 5, i < tong() ? HONG : '#ffd3e2')
-                QUA.forEach((q, k) => { const a = 8 + k * 97, s = bam[k] * 4; hopTron(c, a, 324 + s, 92, 88, 14, '#fff'); veNguyenLieu(c, k, a + 46, 357 + s, 21); c.fillStyle = CHU_DAM; c.font = `700 15px ${CHU}`; c.fillText(q.ten, a + 46, 397 + s) })
-                hopTron(c, 8, 428 + bam[4] * 4, 134, 60, 14, '#ffd3e2'); c.fillStyle = CHU_DAM; c.font = `700 19px ${CHU}`; c.fillText('Đổ đi', 75, 459 + bam[4] * 4); const duoc = tong() > 0 && t.pha === 'pha'; hopTron(c, 152, 428 + bam[5] * 4, 240, 60, 14, duoc ? '#d3266a' : '#f3b6cb'); c.fillStyle = '#fff'; c.fillText('Mời khách', 272, 459 + bam[5] * 4)
-                hat.ve(c, dt); c.restore()
-            },
+    }
+    function luongDat(c, uot, x, y) {
+        dan(c, `dat${uot ? 1 : 0}`, x, y, [100, 54, 50, 27], (d) => {
+            o(d, 0.48, uot ? '#5d3c22' : '#7c5230'); o(d, 0.44, uot ? '#744c2c' : '#a3714a')
+            for (const v of [-0.33, -0.11, 0.11, 0.33]) net(d, uot ? '#5f3d23' : '#875a37', 3, () => { d.moveTo(...P(-0.38, v)); d.lineTo(...P(0.38, v)) })
         })
-        return t
-    },
-}
+    }
 
-const THU_TU_TRO = ['cau', 'dua', 'dau', 'bong', 'bai', 'pha', 'ran', 'kim', 'so']
-const troCua = i => TRO[CAU_HINH.diem[i].tro] || TRO[THU_TU_TRO[i % THU_TU_TRO.length]]
+    /* Cây ăn quả và cây rừng */
+    const TAN = [['#4d9440', '#6bb350', '#8ccb6c'], ['#3f8537', '#569f45', '#76b95c'], ['#b8621f', '#dd8430', '#f3a84c'], ['#7f9f93', '#c5d8d5', '#f4f9fa']]
+    const vom = (c, x, y, r, m) => { tron(c, x, y + 3, r, m[0]); tron(c, x, y, r * 0.93, m[1]); tron(c, x - r * 0.24, y - r * 0.28, r * 0.52, m[2]) }
+    const MAU_QUA = { tao: '#e0342c', cam: '#ff8f1f', dao: '#ff9aa8', xoai: '#ffc22e' }
+    function than(c, m) { bong(c, 30, 13); hopTron(c, -5.5, -36, 11, 38, 4, '#8a5a30'); hopTron(c, -3.5, -36, 3, 36, 1, '#a8743f'); vom(c, -17, -48, 19, m); vom(c, 17, -48, 19, m); vom(c, 0, -67, 23, m) }
+    const cayQua = (c, k, chin, mua, x, y) => dan(c, `${k}${chin ? 1 : 0}${mua}`, x, y, [90, 116, 45, 98], (d) => {
+        than(d, TAN[mua]); if (chin) for (const [a, b] of [[-22, -42], [-8, -54], [9, -46], [24, -50], [-9, -72], [10, -66]]) qua(d, a, b, 5.4, MAU_QUA[k]); else if (mua === 0) for (const [a, b] of [[-20, -50], [12, -62], [22, -42], [-4, -76]]) hoa(d, a, b, 3.6, k === 'dao' ? '#ff9dbd' : '#fff')
+    })
+    const rung = (c, so, mua, x, y) => dan(c, `rung${so}${mua}`, x, y, [90, 116, 45, 98], (d) => {
+        if (so === 0) than(d, TAN[mua])
+        else if (so === 1) { bong(d, 24, 11); hopTron(d, -4, -14, 8, 15, 2, '#7a4a28'); const m = mua === 3 ? ['#9db9b3', '#cfe0dd', '#f4f9fa'] : ['#2f7340', '#3c874c', '#4d9c5c']; [[27, -10, -44], [22, -32, -64], [16, -54, -82]].forEach(([r, a, b], i) => { d.beginPath(); d.moveTo(-r, a); d.quadraticCurveTo(0, a + 9, r, a); d.lineTo(0, b); d.closePath(); d.fillStyle = m[i]; d.fill() }) }
+        else if (so === 2) { bong(d, 24, 10); vom(d, -11, -9, 12, TAN[mua]); vom(d, 11, -8, 11, TAN[mua]); vom(d, 0, -14, 13, TAN[mua]) }
+        else { bong(d, 20, 9); da(d, [[-18, 2], [-14, -13], [-3, -19], [11, -14], [18, 0], [6, 7], [-8, 7]], '#9a978f'); da(d, [[-14, -13], [-3, -19], [11, -14], [2, -8]], '#c2bfb6') }
+    })
+
+    /* Thú */
+    const CO_THU = { ga: 0.32, heo: 0.38, cuu: 0.38, bo: 0.43 }
+    function conVat(c, k, t, x, y, i) {
+        const s = CO_THU[k], lon = t * 0.5 + i, di = Math.sin(lon), xx = x + di * 13, yy = y + 6 + Math.sin(lon * 0.7) * 3, nhay = Math.abs(Math.sin(t * 4 + i)) * 2
+        c.save(); c.translate(xx, yy); bong(c, 62 * s, 22 * s, 0); c.translate(0, -nhay); c.scale(s, s); veThu(c, k, { nhin: Math.cos(lon) > 0 ? 1 : -1, mat: (t + i) % 9 < 1.4 ? 'vui' : 'thuong' }, t + i); c.restore()
+    }
+
+    /* Đồ trang trí */
+    const HOA = { hoado: '#ef4668', hoavang: '#fff', hoatim: '#a77be8' }
+    const DO = {
+        duong(c) { o(c, 0.5, '#c9a071'); o(c, 0.45, '#dbb989'); for (const [x, y, r] of [[-0.24, -0.2, 9], [0.2, -0.24, 8], [0, 0.05, 10], [-0.26, 0.24, 8], [0.27, 0.22, 9]]) { const p = P(x, y); bau(c, p[0], p[1] + 1.5, r, r * 0.5, '#a8855a'); bau(c, ...p, r, r * 0.5, '#eee0c6') } },
+        rao(c) { bong(c, 7, 3); hopTron(c, -4, -27, 8, 28, 3, '#9a673a'); hopTron(c, -2.5, -26, 3, 25, 1, '#bd8650') },
+        ghe(c) { bong(c, 30, 11); for (const x of [-20, 14]) hopTron(c, x, -13, 6, 15, 2, '#6f4524'); hopTron(c, -26, -30, 52, 6, 2, '#a8743f'); hopTron(c, -26, -22, 52, 6, 2, '#a8743f'); hopTron(c, -28, -14, 56, 8, 3, '#c98a55') },
+        den(c) { bong(c, 11, 5); hopTron(c, -6, -5, 12, 7, 2, '#4b4744'); hopTron(c, -2, -50, 4, 48, 1, '#5e5955'); da(c, [[-8, -52], [8, -52], [10, -66], [-10, -66]], '#ffe49a'); da(c, [[-13, -66], [13, -66], [0, -76]], '#4b4744') },
+        bunhin(c) { bong(c, 16, 6); hopTron(c, -2.5, -42, 5, 44, 1, '#8a5a30'); hopTron(c, -26, -38, 52, 5, 2, '#8a5a30'); hopTron(c, -13, -42, 26, 28, 6, '#3f7fc4'); for (const s of [-1, 1]) hopTron(c, s * 17 - 8, -42, 16, 11, 4, '#3f7fc4'); hopTron(c, 1, -26, 9, 9, 1, VANG); tron(c, 0, -51, 11, '#ffe3b0'); for (const s of [-1, 1]) tron(c, s * 4, -52, 1.6, DEM); net(c, DEM, 1.4, () => c.arc(0, -49, 4, 0.3, 2.8)); bau(c, 0, -59, 18, 4.5, '#e2ae3a'); hopTron(c, -9, -72, 18, 13, 5, '#f4c542') },
+        phun(c) { bong(c, 38, 17); bau(c, 0, -4, 36, 17, '#a59d90'); bau(c, 0, -10, 36, 17, '#d6d0c4'); bau(c, 0, -10, 29, 13, '#4fa9dc'); hopTron(c, -4, -38, 8, 29, 2, '#c4bdb0'); bau(c, 0, -38, 15, 6.5, '#d6d0c4'); bau(c, 0, -39.5, 11, 4.5, '#7cc8ee') },
+        coixay(c) { bong(c, 30, 13); da(c, [[-22, 2], [22, 2], [13, -76], [-13, -76]], '#fff3dc'); da(c, [[4, 6], [22, 2], [13, -76], [4, -76]], '#e6d3b0'); bau(c, 0, 2, 22, 7, '#e6d3b0'); da(c, [[-18, -74], [18, -74], [0, -100]], '#cf4a3c'); hopTron(c, -7, -21, 13, 25, 5, '#8a5230'); hopTron(c, -5, -50, 10, 12, 3, '#6fb6dc') },
+        aoca(c) { bau(c, 0, 1, 42, 20, '#b99a68'); bau(c, 0, 0, 38, 17.5, '#4fa9dc'); bau(c, -4, -2, 27, 11, '#76c4ea'); for (const [x, y] of [[-24, 5], [23, -6]]) { bau(c, x, y, 8, 4, '#5fae3c'); tron(c, x, y - 2, 2.6, '#ff9dbd') } for (const x of [-37, -33, 35]) hopTron(c, x, -19, 2, 20, 1, '#5d9a34') },
+    }
+    for (const k in HOA) DO[k] = (c) => { [[0, -11], [-20, -1], [20, -1], [0, 9], [-10, 3], [11, 4]].forEach(([x, y]) => { la(c, x, y, 14, 2.6, -0.5, '#4f993a'); la(c, x, y, 14, 2.6, 0.5, '#6bb350'); if (k === 'hoatim') for (let i = 0; i < 4; i++) bau(c, x, y - 11 - i * 3.6, 3.6 - i * 0.6, 2.6, HOA[k]); else hoa(c, x, y - 14, 5, HOA[k]) }) }
+    // ke: hàng rào nối sang bốn ô bên cạnh nào
+    function doVat(c, k, t, x, y, i, chin, mua, ke) {
+        if (MAU_QUA[k]) return cayQua(c, k, chin, mua, x, y)
+        if (CO_THU[k]) return conVat(c, k, t, x, y, i)
+        if (k === 'rao') for (const [a, b] of ke) { const p = P(a / 2, b / 2); for (const z of [9, 19]) { net(c, '#8a5a30', 5, () => { c.moveTo(x, y - z); c.lineTo(x + p[0], y + p[1] - z) }); net(c, '#b98350', 3, () => { c.moveTo(x, y - z - 0.6); c.lineTo(x + p[0], y + p[1] - z - 0.6) }) } }
+        dan(c, `do${k}`, x, y, [104, 134, 52, 106], DO[k])
+        if (k === 'phun') for (let j = 0; j < 14; j++) { const q = (t * 0.9 + j / 14) % 1, g = j * 2.4; tron(c, x + Math.cos(g) * q * 24, y - 42 - Math.sin(q * Math.PI) * 20 + q * 32 + Math.sin(g) * q * 8, 2.2, 'rgba(225,246,255,.9)') }
+        if (k === 'coixay') { c.save(); c.translate(x, y - 74); c.rotate(t * 0.9); for (let j = 0; j < 4; j++) { c.rotate(TAU / 4); hopTron(c, -1.5, -42, 3, 42, 1, '#8a5a30'); hopTron(c, 1, -42, 11, 32, 1, 'rgba(255,250,235,.95)') } tron(c, 0, 0, 4, '#8a5a30'); c.restore() }
+        if (k === 'aoca') { const q = (t * 0.35 + i * 0.3) % 1; if (q < 0.25) { const u = q / 0.25; c.save(); c.translate(x - 14 + u * 28, y - Math.sin(u * Math.PI) * 24); c.rotate(-0.9 + u * 1.8); veCa(c, { mau: '#ff9a6b', r: 8, h: 1 }, t); c.restore() } }
+    }
+    // Thứ thu được, vẽ trong bong bóng trên đầu
+    function sanPham(c, k) {
+        if (MAU_QUA[k]) { qua(c, 0, 1, 8, MAU_QUA[k]); la(c, 1, -6, 7, 2.4, 0.9, '#4fa53a') }
+        else if (k === 'ga') { bau(c, 0, 0, 7, 9, '#fff1dc'); vienTron(c, 0, 0, 0.1, '#fff', 0.1); net(c, '#dcb98a', 1.3, () => c.ellipse(0, 0, 7, 9, 0, 0, TAU)) }
+        else if (k === 'bo') { hopTron(c, -3, -10, 6, 5, 1, '#4a8cff'); hopTron(c, -5.5, -6, 11, 16, 3, '#fff'); net(c, '#9fb6c9', 1.4, () => c.roundRect(-5.5, -6, 11, 16, 3)); hopTron(c, -5.5, 0, 11, 5, 0, '#8fc4ff') }
+        else if (k === 'cuu') { tron(c, 0, 0, 9, '#f3e3d4'); for (const r of [3, 6]) net(c, '#d3b69b', 1.4, () => c.arc(0, 0, r, r, r + 4.5)) }
+        else if (k === 'heo') { hopTron(c, -3.5, -1, 7, 10, 3, '#fff1dc'); c.beginPath(); c.arc(0, 0, 9, Math.PI, 0); c.closePath(); c.fillStyle = '#b5703c'; c.fill(); tron(c, -3, -4, 1.6, '#e8c29a'); tron(c, 4, -3, 1.4, '#e8c29a') }
+        else if (k === 'aoca') { c.save(); c.translate(2, 0); veCa(c, { mau: '#ff9a6b', r: 7.5, h: 1 }, 0); c.restore() }
+        else if (GOC[k]) { const s = 20 / CAO[k]; c.translate(0, 9); c.scale(s, s); GOC[k](c, true) }
+    }
+    function bongBong(c, k, t, x, y) { y += Math.sin(t * 3 + x) * 2.5; dan(c, `bb${k}`, x, y, [38, 44, 19, 38], (d) => { d.translate(0, -19); da(d, [[-6, 11], [6, 11], [0, 19]], '#fff'); tron(d, 0, 0, 16, '#fff'); vienTron(d, 0, 0, 15, '#ffd23f', 2); sanPham(d, k) }) }
+    const giot = (c, x, y) => { c.beginPath(); c.moveTo(x, y - 8); c.quadraticCurveTo(x + 7, y + 1, x, y + 5); c.quadraticCurveTo(x - 7, y + 1, x, y - 8); c.fillStyle = '#4fb3ee'; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1.6; c.stroke() }
+
+    /* Nhà kho, góc trên cùng ở (0, 0), rộng 3 x 3 ô */
+    function nha(c, mua, t, x, y) {
+        dan(c, `nha${mua === 3 ? 1 : 0}`, x, y, [320, 300, 160, 146], (d) => {
+            const a = 0.28, b = 2.72, m = 1.5, z = 64, n = 130, e = 54
+            da(d, [P(a, a), P(b + 0.35, a), P(b + 0.35, b + 0.2), P(a, b + 0.2)], 'rgba(45,65,20,.25)')
+            da(d, [P(a, b), P(b, b), P(b, b, z), P(a, b, z)], '#d9503f'); da(d, [P(b, a), P(b, b), P(b, b, z), P(b, m, n), P(b, a, z)], '#b93c30')
+            for (let i = 1; i < 9; i++) { const q = a + (b - a) * i / 9; net(d, 'rgba(255,255,255,.2)', 1.5, () => { d.moveTo(...P(q, b)); d.lineTo(...P(q, b, z)); d.moveTo(...P(b, q)); d.lineTo(...P(b, q, z)) }) }
+            const cua = (ds, m1) => { da(d, ds, m1); net(d, '#fff', 3.4, () => { ds.forEach(p => d.lineTo(...p)); d.closePath() }) }
+            cua([P(b, 1.02), P(b, 1.98), P(b, 1.98, 46), P(b, 1.02, 46)], '#8a5230'); net(d, '#fff', 2.6, () => { d.moveTo(...P(b, 1.02)); d.lineTo(...P(b, 1.98, 46)); d.moveTo(...P(b, 1.98)); d.lineTo(...P(b, 1.02, 46)) })
+            cua([P(b, 1.3, 74), P(b, 1.7, 74), P(b, 1.7, 98), P(b, 1.3, 98)], '#ffe49a')
+            for (const q of [0.62, 1.62]) cua([P(q, b, 22), P(q + 0.62, b, 22), P(q + 0.62, b, 46), P(q, b, 46)], '#ffe49a')
+            const mai = mua === 3 ? '#eef4f6' : '#7b5a48'
+            da(d, [P(a - 0.15, b + 0.2, e), P(b + 0.15, b + 0.2, e), P(b + 0.15, m, n + 2), P(a - 0.15, m, n + 2)], mai)
+            for (let i = 1; i < 5; i++) { const q = b + 0.2 - (b + 0.2 - m) * i / 5, zz = e + (n + 2 - e) * i / 5; net(d, mua === 3 ? '#d3e0e4' : '#674839', 2, () => { d.moveTo(...P(a - 0.15, q, zz)); d.lineTo(...P(b + 0.15, q, zz)) }) }
+            net(d, '#fff', 6, () => { d.moveTo(...P(b + 0.15, a - 0.2, e)); d.lineTo(...P(b + 0.15, m, n + 2)); d.lineTo(...P(b + 0.15, b + 0.2, e)) })
+            const k = P(0.95, 1.95, 106); hopTron(d, k[0] - 8, k[1] - 32, 16, 34, 2, '#a59d90'); hopTron(d, k[0] - 10, k[1] - 35, 20, 7, 2, '#c4bdb0')
+        })
+        const k = P(0.95, 1.95, 142); for (let i = 0; i < 4; i++) { const q = (t * 0.25 + i / 4) % 1; tron(c, x + k[0] + Math.sin(q * 5) * 8 + q * 14, y + k[1] - q * 44, 4 + q * 9, `rgba(255,255,255,${0.55 * (1 - q)})`) }
+    }
+
+    /* Người và máy cày. h: 1 nhìn phải, -1 nhìn trái */
+    function muRom(c) { bau(c, 0, -31, 44, 11, '#d99a24'); bau(c, 0, -33, 44, 10.5, '#f7cf57'); c.beginPath(); c.moveTo(-24, -34); c.quadraticCurveTo(-21, -61, 0, -61); c.quadraticCurveTo(21, -61, 24, -34); c.closePath(); c.fillStyle = '#ffe08a'; c.fill(); net(c, '#e5483d', 6, () => { c.moveTo(-22, -37); c.quadraticCurveTo(0, -31, 22, -37) }) }
+    // viec: đang làm gì, p: 0 đến 1
+    function nguoi(c, loai, h, di, viec, p, t, mu) {
+        bong(c, 21, 9, 0); const nhip = di ? Math.abs(Math.sin(t * 11)) * 5 : 0
+        c.save(); c.translate(0, -nhip); c.scale(0.4, 0.4)
+        veThu(c, loai, { nhin: h, mat: viec === 'thu' || viec === 'vuot' ? 'vui' : 'thuong', dam: viec ? Math.sin(p * Math.PI) : 0, dep: di ? 0 : Math.sin(t * 3) * 0.02 }, t)
+        if (mu) { c.save(); c.translate(0, -84); muRom(c); c.restore() }
+        c.restore()
+        if (viec === 'cuoc' || viec === 'gieo' || viec === 'don') { c.save(); c.translate(h * 18, -20); c.rotate(h * (-0.7 + Math.sin(p * Math.PI) * 1.9)); hopTron(c, -1.5, -26, 3, 34, 1, '#8a5a30'); hopTron(c, h > 0 ? -2 : -10, -28, 12, 5, 1, '#8d9aa3'); c.restore() }
+        if (viec === 'tuoi') { c.save(); c.translate(h * 26, -24); c.scale(h, 1); c.rotate(0.45); binhTuoi(c); c.restore(); for (let i = 0; i < 6; i++) { const q = (p * 2 + i / 6) % 1; tron(c, h * (42 + i % 3 * 4 + q * 5), -20 + q * 22, 1.9, '#7cc8ff') } }
+    }
+    function binhTuoi(c) { net(c, '#3b74b8', 3, () => c.arc(-6, -2, 8, 1.6, 4.9)); net(c, '#4a8cff', 4, () => { c.moveTo(6, 3); c.lineTo(17, -6) }); hopTron(c, -8, -8, 16, 16, 3, '#4a8cff'); bau(c, 0, -8, 8, 2.6, '#2f62a5'); bau(c, 18, -7, 2.6, 4.4, '#8fc4ff', -0.6) }
+    function mayCay(c, loai, h, di, t) {
+        bong(c, 44, 15, 0); c.save(); c.scale(h, 1); if (di) c.translate(0, Math.sin(t * 30) * 0.8)
+        const banh = (x, r) => { tron(c, x, -r, r, '#3b3431'); vienTron(c, x, -r, r * 0.8, '#5b514c', 2); tron(c, x, -r, r * 0.52, '#ffd23f'); c.save(); c.translate(x, -r); c.rotate(di ? t * 160 / r : 0); for (let i = 0; i < 4; i++) { c.rotate(TAU / 4); hopTron(c, -1, 0, 2, r * 0.5, 0, '#c9961a') } c.restore() }
+        for (let i = 0; i < 3; i++) { const q = (t * 1.2 + i / 3) % 1; tron(c, 20 - q * 14, -58 - q * 16, 3 + q * 5, `rgba(255,255,255,${0.6 * (1 - q)})`) }
+        hopTron(c, 18, -56, 4, 24, 1, '#4b4744')
+        c.save(); c.translate(-13, -24); c.scale(0.36, 0.36); veThu(c, loai, { nhin: 1, mat: di ? 'vui' : 'thuong' }, t); c.translate(0, -84); muRom(c); c.restore()
+        hopTron(c, 0, -37, 38, 24, 7, '#a92c24'); hopTron(c, 0, -37, 38, 19, 7, '#e5483d'); hopTron(c, 5, -33, 24, 4, 2, 'rgba(255,255,255,.4)'); tron(c, 36, -26, 4, '#ffe45c'); hopTron(c, -30, -26, 34, 12, 4, '#a92c24')
+        banh(-16, 18); net(c, '#e5483d', 6, () => c.arc(-16, -18, 21, Math.PI * 1.05, Math.PI * 1.85)); banh(26, 11); c.restore()
+    }
+
+    /* Hình nhỏ cho nút bấm */
+    function icon(k, co = 48) {
+        const cv = document.createElement('canvas'), c = cv.getContext('2d'); cv.width = cv.height = co * 3; c.scale(co / 16, co / 16) // vẽ trong khung 48
+        c.translate(24, 44)
+        const ti2 = (s) => c.scale(s, s)
+        if (GOC[k]) { ti2(38 / CAO[k]); GOC[k](c, true) }
+        else if (MAU_QUA[k]) { ti2(0.45); than(c, TAN[1]); for (const [a, b] of [[-22, -42], [-8, -54], [9, -46], [24, -50], [0, -72]]) qua(c, a, b, 7, MAU_QUA[k]) }
+        else if (THU[k]) { ti2(k === 'tho' ? 0.44 : 0.52); c.translate(0, -36); dauThu(c, k, 'vui', 0, 1) }
+        else if (DO[k]) { const s = { duong: 0.46, rao: 1.1, ghe: 0.8, den: 0.52, bunhin: 0.54, phun: 0.62, coixay: 0.4, aoca: 0.54 }[k] || 0.85; c.translate(0, ['duong', 'aoca', 'phun', 'hoado', 'hoavang', 'hoatim'].includes(k) ? -11 : -2); ti2(s); if (k === 'rao') { for (const z of [9, 19]) hopTron(c, -19, -z - 2, 38, 4, 1, '#b98350'); for (const x of [-13, 13]) { c.save(); c.translate(x, 0); DO.rao(c); c.restore() } } else DO[k](c); if (k === 'coixay') { c.translate(0, -74); c.rotate(0.6); for (let j = 0; j < 4; j++) { c.rotate(TAU / 4); hopTron(c, -1.5, -42, 3, 42, 1, '#8a5a30'); hopTron(c, 1, -42, 11, 32, 1, '#fff') } } }
+        else if (k === 'tay') { c.translate(-2, -17); ti2(1.25); binhTuoi(c) }
+        else if (k === 'cuoc') { c.translate(-9, -2); c.rotate(0.5); hopTron(c, -2, -38, 4.5, 40, 2, '#a8743f'); hopTron(c, -4, -42, 18, 7, 2, '#8d9aa3') }
+        else if (k === 'xay') { ti2(0.92); da(c, [[-15, 0], [15, 0], [15, -20], [-15, -20]], '#e5483d'); da(c, [[-20, -19], [20, -19], [0, -39]], '#7b5a48'); hopTron(c, -5, -14, 10, 14, 1, '#fff3dc') }
+        else if (k === 'don') { c.translate(-7, -4); c.rotate(0.55); hopTron(c, -2, -36, 4.5, 26, 2, '#a8743f'); hopTron(c, -6, -40, 12, 5, 2, '#a8743f'); hopTron(c, -8, -13, 16, 17, 6, '#8d9aa3') }
+        else if (k === 'may') { ti2(0.5); c.translate(0, -4); mayCay(c, 'meo', 1, false, 0.1) }
+        return cv
+    }
+    return { R, C, P, da, o, datTi, cayTrong, luongDat, rung, doVat, bongBong, giot, nha, nguoi, mayCay, icon, phang: (c, k, x, y) => dan(c, `do${k}`, x, y, [104, 134, 52, 106], DO[k]) }
+})()
