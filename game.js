@@ -69,7 +69,6 @@ const phim = {}, cham = { giu: false, x: 0, y: 0 }
 let phimNitro = false, nutNitro = false
 const HUONG = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] }
 addEventListener('keydown', (e) => {
-    if (e.code === 'Escape' && !$('xem-anh').hidden) return dongAnh()
     if (!dangChoi) return
     if (HUONG[e.code]) { phim[e.code] = true; e.preventDefault() }
     if (e.code === 'Space') { phimNitro = true; e.preventDefault() }
@@ -83,7 +82,17 @@ san.addEventListener('pointermove', (e) => { if (!cham.giu || e.pointerId === ch
 for (const s of ['pointerup', 'pointercancel']) san.addEventListener(s, (e) => { if (e.pointerId === cham.id) cham.giu = false })
 $('nitro').addEventListener('pointerdown', (e) => { e.preventDefault(); nutNitro = true; $('nitro').classList.add('bam'); $('nitro').setPointerCapture(e.pointerId) })
 for (const s of ['pointerup', 'pointercancel']) $('nitro').addEventListener(s, () => { nutNitro = false; $('nitro').classList.remove('bam') })
-addEventListener('contextmenu', e => e.preventDefault())
+// Khoá các cử chỉ của trình duyệt điện thoại (phóng to, kéo trang, bôi chữ, vuốt quay lại). Cử chỉ trong game dùng pointer nên không ảnh hưởng
+for (const s of ['contextmenu', 'dblclick', 'selectstart', 'dragstart', 'gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(s, e => e.preventDefault(), { passive: false })
+const cuonDuoc = (e) => { const m = e.target.closest && !e.target.closest('canvas, #nen') && e.target.closest('.man'); return m && m.scrollHeight > m.clientHeight + 1 }
+document.addEventListener('touchstart', (e) => { if (e.cancelable && (e.touches.length > 1 && !e.target.closest('button') || e.target.closest('canvas'))) e.preventDefault() }, { passive: false })
+document.addEventListener('touchmove', (e) => { if (e.cancelable && (e.touches.length > 1 || !cuonDuoc(e))) e.preventDefault() }, { passive: false })
+let chamTruoc = 0
+document.addEventListener('touchend', (e) => { const nay = Date.now(); if (e.cancelable && nay - chamTruoc < 350 && !e.target.closest('button')) e.preventDefault(); chamTruoc = nay }, { passive: false })
+addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault() }, { passive: false })
+// Vuốt hoặc bấm quay lại thì vẫn ở trong game, muốn thoát thì bấm X của webview
+function giuTrang() { try { history.pushState({ game: 1 }, '') } catch {} }
+addEventListener('popstate', giuTrang)
 
 function huongLai() {
     let x = 0, y = 0
@@ -301,7 +310,7 @@ $('tro-lai').onclick = () => moTro(diemDangMo)
 $('tro-bo').onclick = () => { dongTro(); moAnh(diemDangMo) }
 $('choi-tiep').onclick = () => { $('banh').hidden = true; dangChoi = true }
 $('choi-lai').onclick = () => location.reload()
-$('bat-dau').onclick = () => { moTieng(); $('mo-dau').hidden = true; $('thanh').hidden = $('nitro').hidden = false; $('bat-dau').blur(); hienAnh(); dangChoi = true; reo() }
+$('bat-dau').onclick = () => { moTieng(); giuTrang(); $('mo-dau').hidden = true; $('thanh').hidden = $('nitro').hidden = false; $('bat-dau').blur(); hienAnh(); dangChoi = true; reo() }
 $('tieng').onclick = () => { coTieng = !coTieng; if (loa) loa.gain.value = coTieng ? 0.5 : 0; $('tieng').textContent = `Tiếng: ${coTieng ? 'bật' : 'tắt'}`; $('tieng').setAttribute('aria-pressed', coTieng); $('tieng').blur() }
 document.querySelectorAll('.ten').forEach((e) => { e.textContent = CAU_HINH.ten })
 document.querySelector('.so-diem-dung').textContent = diem.length

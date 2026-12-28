@@ -1,6 +1,6 @@
 :root { --hong: #ff4f8f; --hong-dam: #d3266a; --vang: #ffd23f; --dem: #fff; --dem2: #f1e6cd; --kem: #4a3426; --mo: #75624e; --cam-dam: #b84a06; }
-* { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #9ccb6b; color: var(--kem); font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-weight: 500; overscroll-behavior: none; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; touch-action: none; }
+html, body { position: fixed; inset: 0; width: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; margin: 0; height: 100%; overflow: hidden; background: #9ccb6b; color: var(--kem); font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif; font-weight: 500; overscroll-behavior: none; }
 [hidden] { display: none !important; }
 h1, h2, p, figure, dl, dd { margin: 0; }
 h1, h2 { font-family: 'Bungee', 'Be Vietnam Pro', sans-serif; font-weight: 400; line-height: 1.25; text-wrap: balance; }
@@ -23,6 +23,9 @@ button:focus-visible { outline: 3px solid var(--vang); outline-offset: 3px; }
 #nitro.bam { border-color: var(--vang); }
 
 .man { position: fixed; inset: 0; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 16px; overflow-y: auto; background: rgb(50 75 30 / 48%); }
+.man { overscroll-behavior: contain; }
+.man, .man * { touch-action: pan-y; }
+.man canvas, #nen, #nen * { touch-action: none; }
 .hop { width: min(480px, 100%); padding: 28px 26px; border-radius: 18px; background: var(--dem); text-align: center; }
 .hop h2 { font-size: clamp(23px, 6.4vw, 29px); }
 .hop p { margin-top: 12px; font-size: 17px; line-height: 1.5; }
