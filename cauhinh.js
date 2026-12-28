@@ -38,6 +38,15 @@ const CAU_HINH = {
         phun: { nhom: 'do', ten: 'Đài phun nước', gia: 400, cap: 5, cao: 60 },
         coixay: { nhom: 'do', ten: 'Cối xay gió', gia: 900, cap: 6, cao: 110 },
     },
+    // Máy cày trong Xây > Xe. nhanh: tốc độ chạy, xang: xăng tốn cho một lần làm 9 ô (bình đầy là 100)
+    xe: {
+        codien: { ten: 'Đỏ Cổ Điển', gia: 0, nhanh: 6, xang: 4, cap: 1 },
+        cam: { ten: 'Cam Đời Mới', gia: 400, nhanh: 6.6, xang: 3.6, cap: 3 },
+        ngoc: { ten: 'Ngọc Hoàng Hôn', gia: 900, nhanh: 6.8, xang: 3.2, cap: 5 },
+        keo: { ten: 'Kẹo Ngọt', gia: 1600, nhanh: 7, xang: 2.8, cap: 7 },
+        tim: { ten: 'Tím Lướt Gió', gia: 2800, nhanh: 8, xang: 2.8, cap: 9 },
+        lua: { ten: 'Ngọn Lửa', gia: 5000, nhanh: 9, xang: 2.4, cap: 11 },
+    },
     // Các bạn phụ việc: tự đi tưới và hái khi đang mở game
     giup: [{ thu: 'cun', gia: 300, cap: 3 }, { thu: 'tho', gia: 1200, cap: 6 }, { thu: 'gau', gia: 3500, cap: 9 }],
 }

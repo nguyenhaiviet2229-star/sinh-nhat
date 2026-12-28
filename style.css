@@ -58,6 +58,7 @@ button:focus-visible { outline: 3px solid var(--vang); outline-offset: 2px; }
 .nho .mon { justify-content: center; min-height: 58px; padding: 4px; }
 .the { display: flex; gap: 6px; margin-bottom: 10px; }
 .the button { flex: 1; min-height: 46px; padding: 4px; border-radius: 12px; background: var(--kem2); font-size: 15px; font-weight: 700; }
+.be-xe { display: block; width: min(300px, 100%); margin: 0 auto 8px; }
 .the button.chon { background: var(--hong); color: #fff; }
 .don { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 9px 10px; border-radius: 14px; background: #f8f0dc; box-shadow: 0 2px 0 #dccba0; }
 .don > canvas { flex: none; width: 52px; height: 52px; }
