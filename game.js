@@ -334,8 +334,12 @@ function muc(loai, ten, ghi, lop, bam) { const b = document.createElement('butto
 function moMenu() {
     const ds = diem.map((d, i) => { const c = CAU_HINH.diem[i], ten = troCua(i).ten; return muc(THU[c.ban] ? c.ban : 'meo', ten, d.xong ? 'Đã thắng' : c.tieuDe, d.xong ? 'xong' : '', () => chayToi(d, ten, () => moTro(i))) })
     if (diem.every(d => d.xong) && !daThoi) ds.unshift(muc('meo', 'Lễ hội thu hoạch', 'Cả trại đang đợi bạn', 'rong', () => chayToi({ x: 1400, y: 1165 }, 'lễ hội', () => { oBanh = true; moBanh() })))
+    if (typeof ANH_GOP === 'undefined') ds.unshift(muc('heo', 'Cờ tỷ phú', 'Mua ruộng, xây nhà, thu tiền thuê', 'rong', () => chayToi(MANG[ganNhat({ x: 2300, y: 700 })], 'cối xay chơi cờ tỷ phú', moTyPhu)))
     $('ds-tro').replaceChildren(...ds); $('menu').hidden = false; $('menu').scrollTop = 0; $('nut-menu').textContent = 'Đóng menu'; $('nut-menu').setAttribute('aria-expanded', true); thaTay()
 }
+// Cờ tỷ phú là trang riêng, mở đè lên nông trại
+function moTyPhu() { dung(); const f = document.createElement('iframe'); f.id = 'ty-phu'; f.title = 'Cờ tỷ phú'; f.allow = 'web-share; clipboard-write; autoplay'; f.src = 'typhu.html?v=adb85ed9'; document.body.append(f); f.focus() }
+addEventListener('message', (e) => { const f = $('ty-phu'); if (!f || e.source !== f.contentWindow || e.data !== 've-trai') return; f.remove(); dangChoi = true; moMenu() })
 function dongMenu() { $('menu').hidden = true; $('nut-menu').textContent = 'Trò chơi'; $('nut-menu').setAttribute('aria-expanded', false) }
 $('nut-menu').onclick = () => { $('nut-menu').blur(); $('menu').hidden ? moMenu() : dongMenu() }
 function thoi(b) { if (!b || b.disabled) return; b.disabled = true; b.classList.add('nho'); not(300 + [...$('nen').children].indexOf(b) * 50, 0.25, 0, 'sine', 0.3); if (!document.querySelector('.cu-rot:not(.nho)')) thoiXong() }
@@ -382,7 +386,7 @@ function vong(nay) {
     const cx = nua * 2 > W ? W / 2 : kep(xe.x + xe.vx * 0.3, nua, W - nua), cy = (nuaC * 2 > H ? H / 2 : kep(xe.y + xe.vy * 0.3, nuaC, H - nuaC)) + ($('mo-dau').hidden ? 0 : cao * 0.24 / zoom)
     cam.x += (cx - cam.x) * k; cam.y += (cy - cam.y) * k
     // Đang chơi trò thì cảnh phía sau đứng yên, đỡ nặng máy
-    if ($('tro').hidden) veKhung()
+    if ($('tro').hidden && !$('ty-phu')) veKhung()
     veGiay(dt); requestAnimationFrame(vong)
 }
 requestAnimationFrame(vong)
