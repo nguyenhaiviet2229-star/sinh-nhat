@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Đường đua sinh nhật</title>
+    <title>Nông Trại Vui</title>
     <meta name="robots" content="noindex">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛵</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐷</text></svg>">
     <link rel="stylesheet" href="font/font.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -14,19 +14,19 @@
 
     <header id="thanh" hidden>
         <div class="so-lieu">
-            <p><span>Ảnh</span><b id="so-anh"></b></p>
+            <p><span>Bạn</span><b id="so-anh"></b></p>
             <p><span>Điểm</span><b id="so-diem">0</b></p>
             <p><span>Giờ</span><b id="so-gio">0:00</b></p>
         </div>
         <button id="tieng" type="button" aria-pressed="true">Tiếng: bật</button>
     </header>
-    <p id="bao" aria-live="polite" hidden>Đủ ảnh rồi! Về bánh kem ở giữa bản đồ</p>
+    <p id="bao" aria-live="polite" hidden>Đủ bạn rồi! Về giữa trại dự lễ hội thu hoạch</p>
     <button id="nitro" type="button" hidden><i></i><span>Nitro</span></button>
 
     <section id="mo-dau" class="man">
         <div class="hop">
-            <h1><small>Đường đua sinh nhật</small><span class="ten"></span></h1>
-            <p>Săn đủ <b class="so-diem-dung"></b> tấm ảnh. Mỗi điểm dừng có một trò chơi, thắng là mở được ảnh.</p>
+            <h1><small>Lái máy cày đi đón bạn</small><span class="ten"></span></h1>
+            <p><b class="so-diem-dung"></b> bạn thú đang đợi quanh trại. Thắng trò chơi ở mỗi điểm dừng để đón bạn ấy về.</p>
             <button id="bat-dau" class="nut" type="button">Xuất phát</button>
             <p id="ky-luc" hidden></p>
             <p class="cach may-tinh">Lái: phím mũi tên hoặc giữ chuột. Nitro: phím cách.</p>
@@ -39,7 +39,7 @@
             <div class="tro-dau"><h2 id="tro-ten"></h2><p id="tro-tien" aria-live="polite"></p></div>
             <p id="tro-cach"></p>
             <div class="tro-san"><div id="san-tro"></div><div id="tro-thua" hidden><p></p><button id="tro-lai" class="nut" type="button">Thử lại</button></div></div>
-            <button id="tro-bo" class="nut phu" type="button">Bỏ qua, xem ảnh luôn</button>
+            <button id="tro-bo" class="nut phu" type="button">Bỏ qua, đón bạn luôn</button>
         </div>
     </section>
 
@@ -58,11 +58,11 @@
         <div class="hop">
             <h2 id="banh-tieu-de"></h2>
             <p id="banh-chu" aria-live="polite"></p>
-            <div class="banh-kem"><div id="nen"></div><div class="tang tren"></div><div class="tang duoi"></div><div class="dia"></div></div>
+            <div class="luong-rot"><div id="nen"></div><div class="dat"></div></div>
             <div id="ket-qua" hidden>
                 <dl><div><dt>Điểm</dt><dd id="kq-diem"></dd></div><div><dt>Sao</dt><dd id="kq-sao"></dd></div><div><dt>Thời gian</dt><dd id="kq-gio"></dd></div></dl>
                 <p id="kq-ky-luc"></p>
-                <div class="hai-nut"><button id="choi-lai" class="nut" type="button">Đua lại</button><button id="choi-tiep" class="nut phu" type="button">Chạy tự do</button></div>
+                <div class="hai-nut"><button id="choi-lai" class="nut" type="button">Chơi lại</button><button id="choi-tiep" class="nut phu" type="button">Chạy tự do</button></div>
             </div>
         </div>
     </section>
@@ -73,6 +73,7 @@
     <script src="ve.js"></script>
     <script src="tro.js"></script>
     <script src="thu.js"></script>
+    <script src="tromoi.js"></script>
     <script src="game.js"></script>
 </body>
 </html>

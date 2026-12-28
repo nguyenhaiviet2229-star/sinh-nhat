@@ -1,21 +1,22 @@
 // CHỈ CẦN SỬA FILE NÀY
-// Ảnh: bỏ vào thư mục "anh" với tên 1.jpg, 2.jpg ... 9.jpg (hoặc .png). Chưa có ảnh nào thì hiện ảnh mặc định.
+// Mỗi điểm dừng có một bạn thú. Muốn hiện ảnh riêng thay cho hình thú thì bỏ 1.jpg ... 9.jpg vào thư mục "anh".
 const CAU_HINH = {
-    ten: 'Thị Cà', // dùng trong câu "Chúc mừng sinh nhật ..."
-    loiChao: 'Xin Chào Thị Cà!!!', // chữ to ở màn mở đầu và các ô chữ trên đường
-    tuoi: 10,
-    loiChuc: 'Chúc mừng tuổi mới! Chúc con luôn tự tin, học giỏi, chơi hết mình và có thật nhiều bạn tốt. Cả nhà yêu con!',
-    // Mỗi dòng là một điểm dừng, theo thứ tự ảnh 1 đến 9
-    // tro: khoi (xếp khối), dau (võ đài thú), dua (đua xe thú), cau (câu cá), ran (rắn), kim (kim cương), gach (phá gạch), tranh (ghép tranh), so (2048)
+    ten: 'Nông Trại Vui', // chữ to ở màn mở đầu
+    loiChao: 'Nông Trại Vui', // các ô chữ trên đường
+    loiChuc: 'Cả nông trại đã đông đủ và mùa này bội thu. Cảm ơn bạn đã đón mọi người về nhà!',
+    soCaRot: 10,
+    // Mỗi dòng là một điểm dừng, theo thứ tự 1 đến 9
+    // tro: cau (câu cá), dua (đua xe thú), dau (võ đài), bong (đá bóng), bai (đánh bài), pha (pha nước ép), ran (sâu ăn táo), kim (hái nông sản), so (gộp thú), khoi (xếp luống rau), gach (phá đống rơm), tranh (ghép tranh)
+    // ban: meo, cun, tho, gau, truc, ech, heo, ga, bo, cuu
     diem: [
-        { tro: 'khoi', tieuDe: 'Điểm số 1', chu: 'Viết vài dòng về tấm ảnh này nhé.' },
-        { tro: 'dau', tieuDe: 'Điểm số 2', chu: 'Viết vài dòng về tấm ảnh này nhé.' },
-        { tro: 'dua', tieuDe: 'Điểm số 3', chu: 'Viết vài dòng về tấm ảnh này nhé.' },
-        { tro: 'cau', tieuDe: 'Điểm số 4', chu: 'Viết vài dòng về tấm ảnh này nhé.' },
-        { tro: 'ran', tieuDe: 'Điểm số 5', chu: 'Viết vài dòng về tấm ảnh này nhé.' },
-        { tro: 'kim', tieuDe: 'Điểm số 6', chu: 'Viết vài dòng về tấm ảnh này nhé.' },
-        { tro: 'gach', tieuDe: 'Điểm số 7', chu: 'Viết vài dòng về tấm ảnh này nhé.' },
-        { tro: 'tranh', tieuDe: 'Điểm số 8', chu: 'Viết vài dòng về tấm ảnh này nhé.' },
-        { tro: 'so', tieuDe: 'Điểm số 9', chu: 'Viết vài dòng về tấm ảnh này nhé.' },
+        { tro: 'cau', ban: 'ech', tieuDe: 'Ếch Xanh', chu: 'Canh ao cả ngày, hát cả đêm.' },
+        { tro: 'dua', ban: 'tho', tieuDe: 'Thỏ Trắng', chu: 'Chạy nhanh nhất trại, mê cà rốt nhất làng.' },
+        { tro: 'dau', ban: 'gau', tieuDe: 'Gấu Mật', chu: 'Nhìn to vậy thôi chứ hiền lắm.' },
+        { tro: 'bong', ban: 'cun', tieuDe: 'Cún Nâu', chu: 'Ném gì cũng nhặt về, kể cả quả bóng.' },
+        { tro: 'bai', ban: 'heo', tieuDe: 'Heo Hồng', chu: 'Thua bài là đòi ăn thêm bữa nữa.' },
+        { tro: 'pha', ban: 'bo', tieuDe: 'Bò Sữa', chu: 'Sữa tươi mỗi sáng là nhờ bạn này.' },
+        { tro: 'ran', ban: 'ga', tieuDe: 'Gà Con', chu: 'Dậy sớm nhất, gọi cả trại dậy theo.' },
+        { tro: 'kim', ban: 'cuu', tieuDe: 'Cừu Bông', chu: 'Ôm một cái là buồn ngủ ngay.' },
+        { tro: 'so', ban: 'meo', tieuDe: 'Mèo Cam', chu: 'Phụ trách nằm phơi nắng trên nóc kho.' },
     ],
 }
