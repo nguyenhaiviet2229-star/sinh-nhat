@@ -48,3 +48,4 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 .game #cu button:not(.chon){padding-top:3px;font-size:12px;line-height:17px}.game #cu button:not(.chon) svg{width:33px;height:33px}
 @media (orientation:landscape){.game #tao{left:auto;right:0;top:0;height:auto;width:min(430px,52%);border-radius:22px 0 0 22px;border-bottom:5px solid #7a4119}.game .tieude{left:12px;transform:rotate(-1deg)}}
 @media (hover:hover) and (pointer:fine){#can2{display:none}}
+#zoom{position:absolute;left:14px;top:112px;display:flex;flex-direction:column;gap:7px}#zoom button{width:44px;height:44px;padding:0;border-radius:12px;color:#fff;font-size:26px;line-height:1;font-weight:700;text-shadow:0 1px 2px #3a1602}#zoom button:active{transform:translateY(2px)}#zoom button:disabled{filter:grayscale(.7) brightness(.8)}
