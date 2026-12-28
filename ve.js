@@ -189,19 +189,46 @@ function veAnh(c, d, img, so, xong, t) {
     c.fillStyle = '#4a3426'; c.font = `700 17px ${CHU}`; c.fillText(xong ? CAU_HINH.diem[so].tieuDe : troCua(so).ten, 0, 91, 172); c.restore()
 }
 
-// Máy cày hồng, quay mặt sang phải (+x). cao: độ cao khi bay qua dốc
+// Máy cày đỏ, thân quay theo hướng chạy (+x là mũi xe), Mèo Cam luôn ngồi thẳng cho thấy mặt. cao: độ cao khi bay qua dốc
+function banhXe(c, a, b, w, h) { hopTron(c, a - w / 2, b - h / 2, w, h, h * 0.36, '#3b3431'); c.fillStyle = '#5b514c'; for (let i = 5; i < w - 4; i += 7) c.fillRect(a - w / 2 + i, b - h / 2 + 1, 3, h - 2); hopTron(c, a - w * 0.2, b - h * 0.16, w * 0.4, h * 0.32, 3, '#ffd23f') }
 function veXe(c, x, y, g, lai, nghieng, cao, nitro, t) {
-    c.save(); c.translate(x + 7 + cao * 0.5, y + 10 + cao * 0.8); c.rotate(g); hopTron(c, -50, -32, 100, 64, 16, BONG); c.restore()
-    c.save(); c.translate(x, y); c.rotate(g); c.scale(1 + cao / 170, 1 + cao / 170)
-    if (nitro) for (const [d, r, m] of [[34, 13, CAM], [24, 9, VANG], [13, 5, KEM]]) { const k = d + Math.sin(t * 60) * 7; c.beginPath(); c.moveTo(-46, -r); c.quadraticCurveTo(-50 - k, 0, -46, r); c.fillStyle = m; c.fill() }
-    const banh = (a, b, w, h) => { hopTron(c, a - w / 2, b - h / 2, w, h, 6, '#5b3247'); c.fillStyle = '#7d4d64'; for (let i = 0; i < w - 6; i += 8) c.fillRect(a - w / 2 + 4 + i, b - h / 2, 3, h) }
-    for (const s of [-1, 1]) { banh(-24, s * 28, 46, 18); c.save(); c.translate(32, s * 20); c.rotate(lai); banh(0, 0, 25, 11); c.restore() }
-    hopTron(c, -44, -19, 40, 38, 9, '#d3266a'); hopTron(c, -8, -14, 56, 28, 9, HONG); hopTron(c, -2, -9, 40, 6, 3, 'rgba(255,255,255,.45)'); for (const s of [-1, 1]) { tron(c, 46, s * 8, 4, '#fff3b0'); hopTron(c, -44, s * 19 - 5, 42, 10, 5, '#ff8fb6') }
-    hopTron(c, 14, -4, 9, 9, 3, '#8a4a68'); c.save(); c.translate(0, nghieng * 5)
-    // Mèo Cam đội mũ rơm
-    c.strokeStyle = '#ffb45e'; c.lineWidth = 9; c.lineCap = 'round'; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(-20, s * 12); c.lineTo(-1, s * 9); c.stroke() }
-    c.beginPath(); c.moveTo(-34, 0); c.quadraticCurveTo(-52, Math.sin(t * 6) * 12, -60, Math.sin(t * 6) * 9); c.strokeStyle = '#ee9238'; c.lineWidth = 7; c.stroke()
-    for (const s of [-1, 1]) { c.beginPath(); c.moveTo(-14, s * 10); c.lineTo(-19, s * 27); c.lineTo(-28, s * 12); c.closePath(); c.fillStyle = '#ffb45e'; c.fill() }
-    tron(c, -20, 0, 21, '#e2a92f'); tron(c, -20, 0, 19, '#f7cf57'); tron(c, -20, 0, 12, HONG); tron(c, -20, 0, 10, '#ffe08a'); c.restore()
+    const S = 1.16, k = S * (1 + cao / 170)
+    c.save(); c.translate(x + 8 + cao * 0.5, y + 11 + cao * 0.8); c.rotate(g); c.scale(S, S); hopTron(c, -46, -40, 62, 80, 14, BONG); hopTron(c, 4, -25, 60, 50, 14, BONG); c.restore()
+    c.save(); c.translate(x, y); c.rotate(g); c.scale(k, k)
+    if (nitro) for (const [d, r, m] of [[36, 13, CAM], [25, 9, VANG], [13, 5, '#fff']]) { const q = d + Math.sin(t * 60) * 7; c.beginPath(); c.moveTo(-44, -r); c.quadraticCurveTo(-48 - q, 0, -44, r); c.fillStyle = m; c.fill() }
+    // Trục và bánh: sau to, trước nhỏ quay theo tay lái
+    hopTron(c, -25, -32, 8, 64, 3, '#6d625c'); hopTron(c, 37, -22, 6, 44, 3, '#6d625c')
+    for (const s of [-1, 1]) { banhXe(c, -21, s * 33, 50, 19); c.save(); c.translate(40, s * 23); c.rotate(lai); banhXe(c, 0, 0, 27, 12); c.restore() }
+    // Mũi xe
+    hopTron(c, 0, -17, 60, 34, 11, '#a92c24'); hopTron(c, 0, -15, 57, 30, 10, '#e5483d'); hopTron(c, 6, -10, 42, 7, 3.5, 'rgba(255,255,255,.4)'); hopTron(c, 2, -2.5, 50, 5, 2, '#fff3dc')
+    hopTron(c, 53, -12, 7, 24, 3, '#fff3dc'); c.fillStyle = '#a92c24'; for (const b of [-7, -1.5, 4]) c.fillRect(54, b, 5, 3); for (const s of [-1, 1]) { tron(c, 55, s * 14, 5.5, '#fff3dc'); tron(c, 56, s * 14, 3.6, '#ffe45c') }
+    // Ống khói
+    for (let i = 0; i < 3; i++) { const q = (t * 1.3 + i / 3) % 1; tron(c, 27 - q * 26, 9 + Math.sin(q * 5 + i) * 3, 4 + q * 7, `rgba(255,255,255,${0.55 * (1 - q)})`) }
+    tron(c, 28, 9, 6, '#6d625c'); tron(c, 28, 9, 3.4, '#2f2927')
+    // Thân sau, chắn bùn, ghế, vô lăng
+    hopTron(c, -44, -23, 48, 46, 9, '#a92c24'); hopTron(c, -42, -21, 45, 42, 8, '#e5483d'); for (const s of [-1, 1]) { hopTron(c, -45, s * 28 - 8, 46, 16, 8, '#a92c24'); hopTron(c, -43, s * 28 - 6.5, 42, 12, 6, '#f2675c'); hopTron(c, -36, s * 28 - 4.5, 26, 3.5, 2, 'rgba(255,255,255,.45)') }
+    hopTron(c, -39, -14, 30, 28, 9, '#7a4a28'); vienTron(c, 2, 0, 9, '#3b3431', 3.5)
     c.restore()
+    // Mèo Cam đội mũ rơm
+    c.save(); c.translate(x - Math.cos(g) * 20 * k - Math.sin(g) * nghieng * 5, y - Math.sin(g) * 20 * k + Math.cos(g) * nghieng * 5 - 7); c.rotate(nghieng * 0.16); c.scale(k * 0.47, k * 0.47)
+    bau(c, 0, 30, 34, 20, '#4f8fd6'); for (const s of [-1, 1]) hopTron(c, s * 15 - 4, 16, 8, 26, 3, '#3b74b8'); dauThu(c, 'meo', cao > 0 || nitro ? 'vui' : 'thuong', Math.cos(g), t)
+    bau(c, 0, -31, 44, 11, '#d99a24'); bau(c, 0, -33, 44, 10.5, '#f7cf57'); c.beginPath(); c.moveTo(-24, -34); c.quadraticCurveTo(-21, -61, 0, -61); c.quadraticCurveTo(21, -61, 24, -34); c.closePath(); c.fillStyle = '#ffe08a'; c.fill(); c.beginPath(); c.moveTo(-24, -34); c.lineTo(-23, -43); c.quadraticCurveTo(0, -37, 23, -43); c.lineTo(24, -34); c.quadraticCurveTo(0, -28, -24, -34); c.fillStyle = '#e5483d'; c.fill()
+    c.restore()
+}
+// Thùng gỗ kéo sau xe, chở các bạn đã đón
+const mooc = { x: 0, y: 0, g: 0, co: false }
+function veMooc(c, xe, ds, t) {
+    const S = 1.16, n = Math.min(ds.length, 4), hx = xe.x - Math.cos(xe.g) * 54, hy = xe.y - Math.sin(xe.g) * 54, D = 62
+    let dx = hx - mooc.x, dy = hy - mooc.y, d = Math.hypot(dx, dy)
+    if (!mooc.co || d > 220 || d < 1) { dx = Math.cos(xe.g); dy = Math.sin(xe.g); d = 1; mooc.co = true }
+    mooc.x = hx - dx / d * D; mooc.y = hy - dy / d * D; mooc.g = Math.atan2(dy, dx)
+    const k = S * (1 + xe.cao / 200)
+    c.save(); c.translate(mooc.x + 7 + xe.cao * 0.4, mooc.y + 10 + xe.cao * 0.6); c.rotate(mooc.g); hopTron(c, -42, -36, 84, 72, 10, BONG); c.restore()
+    c.save(); c.translate(mooc.x, mooc.y); c.rotate(mooc.g); c.scale(k, k)
+    hopTron(c, 30, -3, 26, 6, 3, '#6d625c'); for (const s of [-1, 1]) banhXe(c, -2, s * 30, 30, 13)
+    hopTron(c, -36, -27, 72, 54, 6, '#8a5a30'); hopTron(c, -31, -22, 62, 44, 4, '#c98a55'); c.fillStyle = '#b87642'; for (let i = 1; i < 4; i++) c.fillRect(-31, -22 + i * 11, 62, 2)
+    for (let i = 0; i < 16; i++) { c.strokeStyle = i % 2 ? '#f7d774' : '#e2ae3a'; c.lineWidth = 2.5; c.lineCap = 'round'; const a = -26 + (i * 23) % 50, b = -17 + (i * 13) % 33; c.beginPath(); c.moveTo(a, b); c.lineTo(a + 6, b + (i % 3 - 1) * 4); c.stroke() }
+    c.restore()
+    const cho = n === 1 ? [[0, 0]] : n === 2 ? [[-14, 0], [14, 0]] : [[-15, -12], [15, -12], [-15, 12], [15, 12]]
+    ds.slice(-4).map((l, i) => { const [a, b] = cho[i], cs = Math.cos(mooc.g), sn = Math.sin(mooc.g); return { l, i, x: mooc.x + (a * cs - b * sn) * k, y: mooc.y + (a * sn + b * cs) * k } }).sort((p, q) => p.y - q.y).forEach((p) => { c.save(); c.translate(p.x, p.y - 6 - Math.abs(Math.sin(t * 5 + p.i * 1.4)) * Math.min(4, Math.hypot(xe.vx, xe.vy) / 60)); c.scale(k * 0.33, k * 0.33); dauThu(c, p.l, 'vui', 0, t + p.i); c.restore() })
 }

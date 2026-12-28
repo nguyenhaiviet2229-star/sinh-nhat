@@ -223,6 +223,7 @@ function veKhung() {
         for (let q = 0; q < 3; q++) { ct.globalAlpha = 0.3 + q * 0.3; ct.beginPath(); for (let j = q * 11; j <= Math.min(q * 11 + 11, duoi.length - 1); j++) ct.lineTo(duoi[j].x - Math.sin(duoi[j].g) * le, duoi[j].y + Math.cos(duoi[j].g) * le); ct.stroke() }
         ct.globalAlpha = 1
     })
+    veMooc(ct, xe, diem.map((d, i) => d.xong && CAU_HINH.diem[i].ban).filter(l => THU[l]), thoiGian)
     veXe(ct, xe.x, xe.y, xe.g, xe.lai, kep(xe.truot / 400 + xe.lai * 0.6, -1, 1), xe.cao, dangNitro || dayThem > 0, thoiGian)
     ct.textAlign = 'center'; ct.textBaseline = 'middle'; ct.lineJoin = 'round'
     for (const b of chuBay) { ct.globalAlpha = Math.min(1, b.s * 2); ct.font = `${b.chu.length > 4 ? 34 : 24}px ${CHU_TO}`; ct.lineWidth = 8; ct.strokeStyle = DEM; const y = b.y - (1 - b.s) * 50; ct.strokeText(b.chu, b.x, y); ct.fillStyle = VANG; ct.fillText(b.chu, b.x, y) }
