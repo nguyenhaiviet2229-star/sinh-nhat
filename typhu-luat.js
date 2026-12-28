@@ -57,7 +57,7 @@ const LUAT = (() => {
             const p = nguoi(a.p)
             if (p) { if (s.gd !== 'cho') { if (!p.treo) return null; p.treo = p.roi = false; return xong() } } else if (s.gd !== 'cho' || s.ng.length >= TOI_DA) return null
             const q = p || { id: a.p }, ban = s.ng.filter(x => x !== q)
-            q.ten = String(a.ten || 'Bạn').slice(0, 14); q.thu = DS_THU.includes(a.thu) && !ban.some(x => x.thu === a.thu) ? a.thu : DS_THU.find(t => !ban.some(x => x.thu === t))
+            q.ten = String(a.ten || 'Bạn').slice(0, 16); q.thu = DS_THU.includes(a.thu) && !ban.some(x => x.thu === a.thu) ? a.thu : DS_THU.find(t => !ban.some(x => x.thu === t))
             if (!p) { q.mau = [0, 1, 2, 3].find(m => !ban.some(x => x.mau === m)); s.ng.push(q) }
             return xong()
         }

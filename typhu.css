@@ -6,84 +6,124 @@ h1, h2, h3, p, ul { margin: 0; }
 h1, h2 { font: 400 30px/1.2 'Bungee', 'Be Vietnam Pro', sans-serif; text-wrap: balance; }
 h2 { font-size: 21px; }
 button, input { font: inherit; color: inherit; }
-button { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 12px; background: var(--kem); font-weight: 700; cursor: pointer; }
-button:active { transform: scale(0.97); }
+button { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 14px; background: linear-gradient(#fffaf0, #f1e0bb); box-shadow: 0 3px 0 #cdb27c, inset 0 1px 0 #fff; font-weight: 700; line-height: 1.25; cursor: pointer; }
+button:active { transform: translateY(2px); box-shadow: 0 1px 0 #cdb27c; }
 button:disabled { opacity: 0.45; }
 button:focus-visible, input:focus-visible { outline: 3px solid #2f7fd6; outline-offset: 2px; }
-.chinh { background: var(--chinh); color: #fff; }
-.nhat { background: none; text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+.chinh { background: linear-gradient(#ef4a8b, #cf2467); box-shadow: 0 4px 0 #96134a, inset 0 1px 0 rgb(255 255 255 / 45%); color: #fff; }
+.chinh:active { box-shadow: 0 1px 0 #96134a; }
+.nhat { background: none; box-shadow: none; text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
 small { font-size: 13px; font-weight: 500; color: var(--mo); }
+.xu { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.xu::before { content: ''; display: inline-block; width: 0.78em; height: 0.78em; margin-right: 0.25em; border-radius: 50%; background: radial-gradient(circle, #f2ae1b 38%, #ffd650 42%); box-shadow: 0 0 0 1px #b9780c; vertical-align: -0.04em; }
+#canh { position: fixed; inset: 0; width: 100%; height: 100%; }
 
-#cua { position: fixed; inset: 0; overflow-y: auto; padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)); }
+/* Màn vào và phòng chờ */
+#cua { position: fixed; inset: 0; display: grid; overflow-y: auto; padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
 #cua, #cua *, .cuon, .cuon * { touch-action: pan-y; }
-.to { width: min(430px, 100%); margin: 0 auto; padding: 22px 18px; border-radius: 18px; background: var(--giay); }
-.to > * + * { margin-top: 14px; }
-.to h1 { color: var(--chinh); }
+.to { width: min(430px, 100%); margin: auto; padding: clamp(12px, 4vw, 20px); border: 4px solid #d99a56; border-radius: 24px; background: var(--giay); box-shadow: 0 6px 0 #8d5a2c, 0 14px 30px rgb(40 60 15 / 35%); }
+.cot { min-width: 0; }
+.cot > * + *, .cot + .cot { margin-top: 13px; }
+.bia { display: block; width: 100%; aspect-ratio: 390 / 170; border-radius: 14px; }
+.dau { text-align: center; }
+.to h1 { color: var(--chinh); font-size: clamp(23px, 7.4vw, 31px); }
+.to h1 span { white-space: nowrap; }
 .to label { display: block; font-size: 14px; color: var(--mo); }
-.to input { -webkit-user-select: text; user-select: text; touch-action: auto; width: 100%; min-height: 48px; margin-top: 4px; padding: 8px 12px; border: 2px solid #d9c9a3; border-radius: 10px; background: #fff; font-size: 17px; font-weight: 700; }
-.to .chinh { width: 100%; min-height: 54px; font-size: 18px; }
-.chon-thu { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.chon-thu button { padding: 4px 0; background: #f8f2e2; }
-.chon-thu button[aria-pressed=true] { background: var(--vang); }
-.chon-thu canvas { display: block; width: 46px; height: 46px; margin: 0 auto; }
+.to input { -webkit-user-select: text; user-select: text; touch-action: auto; width: 100%; min-height: 48px; margin-top: 4px; padding: 8px 12px; border: 2px solid #d9c9a3; border-radius: 12px; background: #fff; font-size: 17px; font-weight: 700; }
+.to input::placeholder { color: #8b7b66; font-weight: 500; text-transform: none; }
+.cot > button { width: 100%; }
+.cot > .chinh { min-height: 54px; font-size: 18px; }
+.chon-thu { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.chon-thu button { padding: 3px 0; background: #f8f2e2; box-shadow: none; }
+.chon-thu button[aria-pressed=true] { background: var(--vang); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--chinh); }
+.chon-thu canvas { display: block; width: min(46px, 90%); aspect-ratio: 1; margin: 0 auto; }
 .ngang { display: flex; gap: 8px; }
 .ngang > * { flex: 1; min-width: 0; }
 .ngang input { margin: 0; text-transform: uppercase; }
-.ma { display: block; font: 400 40px/1.1 'Bungee', sans-serif; letter-spacing: 0.08em; }
-.ghe { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0; }
-.ghe > div { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 62px; padding: 6px 8px; border-radius: 12px; background: #f8f2e2; font-weight: 700; }
-.ghe > div.trong { justify-content: center; color: var(--mo); font-weight: 500; font-size: 14px; }
-.ghe span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ghe small { display: block; }
-.ghe button { min-height: 44px; padding: 4px 8px; font-size: 13px; }
-.ghe canvas { flex: none; width: 40px; height: 40px; }
+.ma { display: block; font: 400 clamp(32px, 11vw, 42px)/1.1 'Bungee', sans-serif; letter-spacing: 0.08em; color: var(--chinh); }
+.ghe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ghe > div { position: relative; min-width: 0; min-height: 118px; padding: 4px 8px 8px; border-radius: 16px; background: linear-gradient(#dff3fd, #e4f5cd); text-align: center; }
+.ghe > div.trong { display: grid; place-content: center; border: 2px dashed #cdb27c; background: #f8f2e2; color: var(--mo); font-size: 14px; }
+.ghe canvas { display: block; width: 72px; height: 76px; margin: 0 auto -2px; }
+.ghe b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; line-height: 1.3; }
+.ghe small { display: block; line-height: 1.2; }
+.ghe .bo { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; background: none; box-shadow: none; font-size: 24px; color: #8a4a2a; }
 .lua { display: flex; gap: 6px; margin-top: 4px; }
-.lua button { flex: 1; padding: 6px 2px; font-size: 15px; background: #f8f2e2; }
-.lua button[aria-pressed=true] { background: var(--vang); }
+.lua button { flex: 1 1 auto; padding: 6px 4px; font-size: 15px; white-space: nowrap; background: #f8f2e2; box-shadow: none; }
+.lua button[aria-pressed=true] { background: var(--vang); box-shadow: 0 3px 0 #d9a514; }
 .loi { color: #b3261e; font-weight: 700; }
+@media (min-width: 640px) and (orientation: landscape) and (max-height: 720px) { .to.hai { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 22px; align-items: center; width: min(820px, 100%); } .cot + .cot { margin-top: 0; } .to h1 { font-size: 27px; } }
 
-#van { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: max(6px, env(safe-area-inset-top)) 6px max(6px, env(safe-area-inset-bottom)); }
-#ds-nguoi { display: flex; gap: 5px; width: var(--rong); }
-.ng { position: relative; flex: 1; min-width: 0; display: grid; grid-template-columns: 32px 1fr; align-items: center; column-gap: 3px; height: 56px; padding: 3px 4px; border-radius: 11px; background: var(--giay); border: 3px solid var(--m); line-height: 1.15; }
-.ng canvas { width: 32px; height: 32px; }
-.ng b, .ng span { display: block; overflow: hidden; white-space: nowrap; }
-.ng b { font-size: 12px; text-overflow: ellipsis; }
-.ng span { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.ng em { position: absolute; right: 4px; bottom: -9px; padding: 0 6px; border-radius: 6px; background: var(--muc); color: #fff; font: 700 11px/17px 'Be Vietnam Pro', sans-serif; white-space: nowrap; }
-.ng.luot { background: var(--vang); }
-.ng.chet { opacity: 0.45; }
-.ng q { position: absolute; top: calc(100% + 6px); left: 0; z-index: 6; width: max-content; max-width: 150px; padding: 7px 11px; border-radius: 12px; background: var(--muc); color: #fff; font-size: 15px; font-weight: 700; quotes: none; }
+/* Ván chơi: mọi cỡ chữ tính theo em, --chu đổi theo cỡ bàn cờ */
+#van { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); font-size: var(--chu); }
+#ds-nguoi { position: relative; z-index: 2; display: flex; gap: 0.35em; width: var(--rong); }
+.ng { position: relative; flex: 1 1 0; min-width: 0; height: 3.4em; margin-top: 1.05em; padding: 1.15em 0.2em 0; border: 0.16em solid #fff; border-radius: 0.8em; background: linear-gradient(var(--m) 1.05em, #fffaf0 1.05em); box-shadow: 0 0.2em 0 rgb(70 45 10 / 40%); line-height: 1.2; text-align: center; }
+.ng canvas { position: absolute; left: 50%; top: -1.2em; width: 2.35em; height: 2.35em; margin-left: -1.175em; border: 0.13em solid #fff; border-radius: 50%; background: var(--m); }
+.ng b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.74em; }
+.ng .xu { display: block; font-size: 0.86em; font-weight: 700; }
+.ng em { position: absolute; left: 50%; bottom: -0.75em; z-index: 2; transform: translateX(-50%); padding: 0 0.5em; border-radius: 0.5em; background: var(--muc); color: #fff; font: 700 0.68em/1.5 'Be Vietnam Pro', sans-serif; white-space: nowrap; }
+.ng.luot { background: linear-gradient(var(--m) 1.05em, #ffe27a 1.05em); box-shadow: 0 0 0 0.2em var(--vang), 0 0.35em 0.7em rgb(70 45 10 / 45%); }
+.ng.chet { filter: grayscale(1); opacity: 0.6; }
+.ng q { position: absolute; top: calc(100% + 0.5em); left: 0; z-index: 6; width: max-content; max-width: 10em; padding: 0.45em 0.75em; border-radius: 0.8em; background: var(--muc); color: #fff; font-size: 0.95em; font-weight: 700; quotes: none; }
 .ng:nth-child(n+3) q { left: auto; right: 0; }
-#khung { position: relative; width: var(--rong); height: var(--cao); }
-#ban { position: absolute; inset: 0; width: 100%; height: 100%; }
-#giua { position: absolute; left: calc(var(--o) + 7px); right: calc(var(--o) + 7px); top: calc(var(--o) * 4.35); bottom: calc(var(--o) + 7px); display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; pointer-events: none; }
-#tin { padding: 6px 10px; border-radius: 10px; background: var(--muc); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.3; text-align: center; text-wrap: balance; }
+#khung { position: relative; flex: none; width: var(--rong); height: var(--cao); }
+#ban { position: absolute; left: var(--le); top: var(--le); width: calc(var(--rong) - var(--le) * 2); height: calc(var(--cao) - var(--le) * 2); }
+#giua { position: absolute; left: calc(var(--o) + 6px); right: calc(var(--o) + 6px); top: calc(var(--o) * 4.02); bottom: calc(var(--o) + 6px); display: flex; flex-direction: column; gap: 0.45em; pointer-events: none; }
+#tin { flex: none; align-self: center; max-width: 100%; padding: 0.35em 0.9em; border-radius: 1em; background: rgb(60 40 25 / 92%); color: #fff; font-size: 0.86em; font-weight: 700; line-height: 1.3; text-align: center; text-wrap: balance; }
 #tin:empty { display: none; }
-#bang > div { max-height: calc(var(--o) * 5); overflow-y: auto; padding: 12px; border-radius: 14px; background: var(--giay); text-align: center; pointer-events: auto; box-shadow: 0 4px 0 rgb(60 40 10 / 25%); }
-#bang h2 { font-size: 18px; }
-#bang p { margin-top: 2px; font-size: 14px; line-height: 1.35; }
-#bang button { width: 100%; margin-top: 8px; }
-#bang .cap { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
-#bang .cap button { margin: 0; padding: 6px 4px; font-size: 14px; line-height: 1.25; background: #dcefc2; }
-#bang .cap small { display: block; font-size: 12px; color: #4b4030; }
-#bang .cap .mot { grid-column: 1 / -1; }
-#bang .noi { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-#bang .noi button { margin: 0; padding: 6px 2px; font-size: 14px; }
-#chan { display: flex; gap: 6px; width: var(--rong); }
-#chan button { flex: 1; min-height: 44px; padding: 4px; font-size: 14px; background: var(--giay); }
+#bang { flex: 1; min-height: 0; }
+#bang > div { max-height: 100%; overflow-y: auto; padding: 0.7em; border: 0.2em solid #d99a56; border-radius: 1.1em; background: var(--giay); text-align: center; pointer-events: auto; box-shadow: 0 0.25em 0 #8d5a2c, 0 0.6em 1.2em rgb(40 50 10 / 40%); }
+#bang > .rong { margin: 0 calc(var(--o) * -0.62); }
+#bang > .tran { padding: 0.2em 0.2em 0.5em; border: 0; background: none; box-shadow: none; overflow: visible; }
+#bang h2 { font-size: 1.1em; }
+#bang .dau-de { margin: -0.64em -0.64em 0; padding: 0.35em 0.5em; border-radius: 0.75em 0.75em 0 0; background: var(--n); color: #fff; font-size: 1.05em; }
+#bang p { margin-top: 0.35em; font-size: 0.88em; line-height: 1.35; }
+#bang small { font-size: 0.92em; }
+#bang button { width: 100%; min-height: max(38px, 2.6em); margin-top: 0.5em; padding: 0.35em 0.6em; font-size: 0.95em; }
+#bang .to-nut { min-height: 3em; border-radius: 1.5em; font-size: 1.15em; animation: moi 1s ease-in-out infinite alternate; }
+@keyframes moi { to { transform: scale(1.04); } }
+#bang .cap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45em; margin-top: 0.5em; }
+#bang .cap button { display: flex; align-items: center; gap: 0.2em; margin: 0; padding: 0.25em 0.3em 0.25em 0.1em; background: linear-gradient(#f2fbe2, #cfeaa9); box-shadow: 0 0.2em 0 #92bb60; text-align: left; }
+#bang .cap canvas { flex: none; width: 2.9em; height: 2.9em; }
+#bang .cap span { min-width: 0; }
+#bang .cap b, #bang .cap .xu, #bang .cap small { display: block; font-size: 0.84em; line-height: 1.32; white-space: nowrap; }
+#bang .cap small { color: #4b4030; }
+#bang .cap .mot { grid-column: 1 / -1; justify-content: center; }
+#bang .noi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4em; }
+#bang .noi button { margin: 0; padding: 0.3em 0.2em; font-size: 0.86em; }
+#chan { position: relative; z-index: 2; display: flex; gap: 0.35em; width: var(--rong); }
+#chan button { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; min-height: max(44px, 2.7em); padding: 2px; }
+#chan svg { width: 1.3em; height: 1.3em; fill: none; stroke: #8a4a1c; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#chan span { font-size: max(11px, 0.72em); line-height: 1.2; white-space: nowrap; }
+#nut-tieng[aria-pressed=true] .cheo, #nut-tieng[aria-pressed=false] .song { display: none; }
 
-#phu { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; padding: 16px; background: rgb(50 75 30 / 62%); }
-#phu > div { width: min(420px, 100%); max-height: 100%; overflow-y: auto; padding: 22px 18px; border-radius: 18px; background: var(--giay); }
-#phu > div > * + * { margin-top: 12px; }
+/* Màn ngang: người chơi bên trái, bàn cờ giữa, nút bên phải */
+.ngang-man#van { flex-direction: row; gap: 14px; }
+.ngang-man #ds-nguoi, .ngang-man #chan { flex: none; flex-direction: column; justify-content: center; width: var(--ben); }
+.ngang-man #ds-nguoi { gap: 0.5em; }
+.ngang-man .ng, .ngang-man #chan button { flex: none; }
+.ngang-man .ng:nth-child(n+3) q { left: 0; right: auto; }
+.ngang-man #giua { left: calc(var(--o) * 5.05); right: calc(var(--o) * 0.75); top: calc(var(--o) + 4px); bottom: calc(var(--o) * 0.8); justify-content: center; }
+.ngang-man #bang { flex: 0 1 auto; font-size: 0.93em; display: flex; flex-direction: column; }
+.ngang-man #bang > div { min-height: 0; }
+.ngang-man #bang > .rong { margin: 0; }
+.ngang-man #bang .cap canvas { width: 2.3em; height: 2.3em; }
+.ngang-man #bang .cap button { padding-right: 0; }
+
+#phu { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; padding: 14px; background: rgb(40 60 20 / 66%); }
+#phu > div { width: min(420px, 100%); max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); overflow-y: auto; padding: 20px 16px; border: 4px solid #d99a56; border-radius: 22px; background: var(--giay); }
+#phu > div > * + * { margin-top: 11px; }
+#phu h2 { color: var(--chinh); text-align: center; }
 #phu button { width: 100%; }
 #phu ul { padding-left: 20px; }
 #phu li + li { margin-top: 6px; }
 #phu table { width: 100%; border-collapse: collapse; }
 #phu td { padding: 5px 0; border-bottom: 1px solid #eadfc4; }
 #phu td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
-.hang { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 12px; background: #f8f2e2; font-weight: 700; }
-.hang canvas { width: 44px; height: 44px; }
-.hang span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hang.nhat-ban { background: var(--vang); }
+.hang { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 14px; background: #f8f2e2; font-weight: 700; white-space: nowrap; }
+.hang canvas { flex: none; width: 42px; height: 42px; }
+.hang span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hang.nhat-ban { background: linear-gradient(#ffe88f, #ffc928); }
 #mat-mang { position: fixed; left: 50%; bottom: 60px; z-index: 10; transform: translateX(-50%); padding: 8px 14px; border-radius: 10px; background: #b3261e; color: #fff; font-weight: 700; white-space: nowrap; }
-@media (max-height: 640px) { .ng { height: 48px; } #bang h2 { font-size: 16px; } #bang button { margin-top: 5px; min-height: 40px; } #bang > div { padding: 8px; } }
+@media (prefers-reduced-motion: reduce) { #bang .to-nut { animation: none; } }
+@media (max-width: 359px) { .ghe b { font-size: 13px; } }

@@ -305,7 +305,7 @@ let diemDangMo = 0, troChoi = null, luotTro = 0
 function moTro(i) {
     const luot = ++luotTro, tro = troCua(i)
     dung(); diemDangMo = i
-    $('tro-ten').textContent = tro.ten; $('tro-cach').textContent = tro.cach
+    $('tro-ten').textContent = tro.ten; $('tro-cach').textContent = tro.cach; $('tro-tien').textContent = ''
     $('tro-thua').hidden = true; $('tro').hidden = false; $('xem-anh').hidden = true; $('tro-bo').textContent = diem[i].xong ? 'Quay lại' : 'Bỏ qua, đón bạn luôn'
     if (document.activeElement) document.activeElement.blur()
     let het = false
@@ -335,12 +335,12 @@ function moMenu() {
     const ds = diem.map((d, i) => { const c = CAU_HINH.diem[i], ten = troCua(i).ten; return muc(THU[c.ban] ? c.ban : 'meo', ten, d.xong ? 'Đã thắng' : c.tieuDe, d.xong ? 'xong' : '', () => chayToi(d, ten, () => moTro(i))) })
     if (diem.every(d => d.xong) && !daThoi) ds.unshift(muc('meo', 'Lễ hội thu hoạch', 'Cả trại đang đợi bạn', 'rong', () => chayToi({ x: 1400, y: 1165 }, 'lễ hội', () => { oBanh = true; moBanh() })))
     if (typeof ANH_GOP === 'undefined') ds.unshift(muc('heo', 'Cờ tỷ phú', 'Mua ruộng, xây nhà, thu tiền thuê', 'rong', () => chayToi(MANG[ganNhat({ x: 2300, y: 700 })], 'cối xay chơi cờ tỷ phú', moTyPhu)))
-    $('ds-tro').replaceChildren(...ds); $('menu').hidden = false; $('menu').scrollTop = 0; $('nut-menu').textContent = 'Đóng menu'; $('nut-menu').setAttribute('aria-expanded', true); thaTay()
+    $('ds-tro').replaceChildren(...ds); $('menu').hidden = false; $('menu').scrollTop = 0; $('nitro').classList.add('an'); $('nut-menu').textContent = 'Đóng'; $('nut-menu').setAttribute('aria-expanded', true); thaTay()
 }
 // Cờ tỷ phú là trang riêng, mở đè lên nông trại
-function moTyPhu() { dung(); const f = document.createElement('iframe'); f.id = 'ty-phu'; f.title = 'Cờ tỷ phú'; f.allow = 'web-share; clipboard-write; autoplay'; f.src = 'typhu.html?v=adb85ed9'; document.body.append(f); f.focus() }
+function moTyPhu() { dung(); const f = document.createElement('iframe'); f.id = 'ty-phu'; f.title = 'Cờ tỷ phú'; f.allow = 'web-share; clipboard-write; autoplay'; f.src = 'typhu.html?v=30397879'; document.body.append(f); f.focus() }
 addEventListener('message', (e) => { const f = $('ty-phu'); if (!f || e.source !== f.contentWindow || e.data !== 've-trai') return; f.remove(); dangChoi = true; moMenu() })
-function dongMenu() { $('menu').hidden = true; $('nut-menu').textContent = 'Trò chơi'; $('nut-menu').setAttribute('aria-expanded', false) }
+function dongMenu() { $('menu').hidden = true; $('nitro').classList.remove('an'); $('nut-menu').textContent = 'Trò chơi'; $('nut-menu').setAttribute('aria-expanded', false) }
 $('nut-menu').onclick = () => { $('nut-menu').blur(); $('menu').hidden ? moMenu() : dongMenu() }
 function thoi(b) { if (!b || b.disabled) return; b.disabled = true; b.classList.add('nho'); not(300 + [...$('nen').children].indexOf(b) * 50, 0.25, 0, 'sine', 0.3); if (!document.querySelector('.cu-rot:not(.nho)')) thoiXong() }
 function moBanh() {
@@ -378,7 +378,7 @@ addEventListener('resize', coLai); coLai()
 let truoc = performance.now()
 const thanhNitro = $('nitro').firstElementChild
 function vong(nay) {
-    const dt = Math.min(0.04, (nay - truoc) / 1000); truoc = nay; thoiGian += dt
+    const dt = Math.max(0, Math.min(0.04, (nay - truoc) / 1000)); truoc = nay; thoiGian += dt
     if (dangChoi) { capNhat(dt); const g = doiGio(gio); if ($('so-gio').textContent !== g) $('so-gio').textContent = g; thanhNitro.style.transform = `scaleY(${binh})` }
     for (const b of chuBay) b.s -= dt * 1.1
     chuBay = chuBay.filter(b => b.s > 0)
