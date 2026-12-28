@@ -84,7 +84,7 @@ $('nitro').addEventListener('pointerdown', (e) => { e.preventDefault(); nutNitro
 for (const s of ['pointerup', 'pointercancel']) $('nitro').addEventListener(s, () => { nutNitro = false; $('nitro').classList.remove('bam') })
 // Khoá các cử chỉ của trình duyệt điện thoại (phóng to, kéo trang, bôi chữ, vuốt quay lại). Cử chỉ trong game dùng pointer nên không ảnh hưởng
 for (const s of ['contextmenu', 'dblclick', 'selectstart', 'dragstart', 'gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(s, e => e.preventDefault(), { passive: false })
-const cuonDuoc = (e) => { const m = e.target.closest && !e.target.closest('canvas, #nen') && e.target.closest('.man'); return m && m.scrollHeight > m.clientHeight + 1 }
+const cuonDuoc = (e) => { const m = e.target.closest && !e.target.closest('canvas, #nen') && e.target.closest('.man, #menu'); return m && m.scrollHeight > m.clientHeight + 1 }
 document.addEventListener('touchstart', (e) => { if (e.cancelable && (e.touches.length > 1 && !e.target.closest('button') || e.target.closest('canvas'))) e.preventDefault() }, { passive: false })
 document.addEventListener('touchmove', (e) => { if (e.cancelable && (e.touches.length > 1 || !cuonDuoc(e))) e.preventDefault() }, { passive: false })
 let chamTruoc = 0
@@ -94,7 +94,45 @@ addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault() }, { passiv
 function giuTrang() { try { history.pushState({ game: 1 }, '') } catch {} }
 addEventListener('popstate', giuTrang)
 
+/* Tự lái: chọn trò trong menu là máy cày chạy dọc đường đất tới đó */
+let tuLai = null
+const MANG = [] // các điểm trên đường, nối với nhau thành mạng
+{
+    const N = 12, n = DUONG.length * N
+    for (let i = 0; i < n; i++) { const p = trenDuong(i / N | 0, i % N / N); MANG.push({ x: p.x, y: p.y, ke: [(i + 1) % n, (i + n - 1) % n] }) }
+    // Lối tắt qua vòng xoay giữa trại
+    const tat = [[1400, 700], [1400, 810], [1290, 880], [1235, 1000], [1290, 1115], [1400, 1165], [1400, 1300]], dau = [5 * N, ...tat.map((_, i) => n + i), 12 * N]
+    tat.forEach(([x, y]) => MANG.push({ x, y, ke: [] }))
+    for (let i = 1; i < dau.length; i++) { MANG[dau[i]].ke.push(dau[i - 1]); MANG[dau[i - 1]].ke.push(dau[i]) }
+}
+const ganNhat = o => MANG.reduce((a, p, i) => xa(p, o) < xa(MANG[a], o) ? i : a, 0)
+function timDuong(tu, den) {
+    const a = ganNhat(tu), b = ganNhat(den), xaT = MANG.map(() => Infinity), truocDo = [], xet = new Set(MANG.keys()); xaT[a] = 0
+    while (xet.size) {
+        let u = -1; for (const i of xet) if (u < 0 || xaT[i] < xaT[u]) u = i
+        xet.delete(u); if (u === b) break
+        for (const v of MANG[u].ke) { const d = xaT[u] + xa(MANG[u], MANG[v]); if (d < xaT[v]) { xaT[v] = d; truocDo[v] = u } }
+    }
+    const ds = [{ x: den.x, y: den.y }]; for (let i = b; i !== undefined; i = truocDo[i]) ds.unshift(MANG[i])
+    return ds
+}
+function chayToi(den, ten, toi) {
+    thaTay(); $('xem-anh').hidden = true; dongMenu(); dangChoi = true
+    tuLai = { ds: timDuong(xe, den), i: 0, den, toi, gio: 0, ket: 0 }
+    $('bao').textContent = `Đang tới ${ten}`; $('bao').hidden = false
+}
+function toiNoi() { const t = tuLai; tuLai = null; hienAnh(); t.toi() }
+function buocTuLai(dt) {
+    const t = tuLai; t.gio += dt
+    t.ket = Math.hypot(xe.vx, xe.vy) < 60 && t.gio > 0.6 ? t.ket + dt : 0
+    if (t.ket > 0.7) t.xuyen = true // kẹt thì cho đi xuyên qua vật cản
+    if (t.gio > 20) { xe.x = t.den.x; xe.y = t.den.y }
+    while (t.i < t.ds.length - 1 && xa(t.ds[t.i], xe) < 105) t.i++
+    if (xa(t.den, xe) < 58) toiNoi()
+}
+
 function huongLai() {
+    if (tuLai) { const p = tuLai.ds[tuLai.i]; return { g: Math.atan2(p.y - xe.y, p.x - xe.x), manh: kep(xa(tuLai.den, xe) / 260, 0.45, 1) } }
     let x = 0, y = 0
     for (const k in phim) { x += HUONG[k][0]; y += HUONG[k][1] }
     if (x || y) return { g: Math.atan2(y, x), manh: 1 }
@@ -117,6 +155,7 @@ const keu = (...a) => { if (thoiGian > lucKeu) { not(...a); lucKeu = thoiGian + 
 
 function capNhat(dt) {
     if (!daThoi) gio += dt
+    if (tuLai) { buocTuLai(dt); if (!dangChoi) return }
     const h = huongLai(), duoiDat = xe.cao <= 0
     // Nitro
     dangNitro = (phimNitro || nutNitro) && binh > 0.02 && !!h
@@ -125,12 +164,12 @@ function capNhat(dt) {
     const nhanh = dangNitro || dayThem > 0
 
     let lai = 0, dich = 0
-    if (h) { const lech = gocGon(h.g - xe.g); lai = kep(lech, -0.6, 0.6); if (duoiDat) xe.g += kep(lech * 9, -4.6, 4.6) * dt; dich = (nhanh ? 450 : 285) * h.manh }
+    if (h) { const lech = gocGon(h.g - xe.g); lai = kep(lech, -0.6, 0.6); if (duoiDat) xe.g += kep(lech * 9, -4.6, 4.6) * dt; dich = (tuLai ? 600 : nhanh ? 450 : 285) * h.manh }
     xe.lai += (lai - xe.lai) * Math.min(1, dt * 10)
     // Tách vận tốc thành phần tiến và phần trượt ngang, bám đường kém thì thành drift
     const cx = Math.cos(xe.g), sx = Math.sin(xe.g)
     xe.toc = xe.vx * cx + xe.vy * sx; xe.truot = -xe.vx * sx + xe.vy * cx
-    if (duoiDat) { xe.toc += (dich - xe.toc) * Math.min(1, dt * (nhanh ? 4 : h ? 2.4 : 2)); xe.truot *= Math.exp(-dt * (nhanh ? 2.1 : 3.6)) }
+    if (duoiDat) { xe.toc += (dich - xe.toc) * Math.min(1, dt * (nhanh ? 4 : h ? 2.4 : 2)); xe.truot *= Math.exp(-dt * (tuLai ? 9 : nhanh ? 2.1 : 3.6)) }
     xe.vx = xe.toc * cx - xe.truot * sx; xe.vy = xe.toc * sx + xe.truot * cx
     xe.x += xe.vx * dt; xe.y += xe.vy * dt
     if (xe.x < 50 || xe.x > W - 50) xe.vx *= -0.4
@@ -140,18 +179,18 @@ function capNhat(dt) {
 
     // Bay qua dốc
     if (xe.cao > 0 || xe.bay > 0) { xe.bay -= 620 * dt; xe.cao += xe.bay * dt; if (xe.cao <= 0) { xe.cao = xe.bay = 0; keu(110, 0.18, 0, 'sine', 0.5); for (let i = 0; i < 8; i++) bui.push({ x: xe.x + Math.cos(i) * 26, y: xe.y + Math.sin(i) * 26, s: 1 }) } }
-    else if (tocDo > 200) for (const d of DOC) if (xa(d, xe) < 48) { xe.bay = 130 + tocDo * 0.36; xe.cao = 1; congDiem(100, 'Bay +100'); not(300, 0.3, 0, 'triangle', 0.2); not(600, 0.35, 0.08, 'triangle', 0.2) }
-    if (duoiDat) for (const p of TANG_TOC) if (xa(p, xe) < 58 && dayThem < 0.5) { dayThem = 1; binh = Math.min(1, binh + 0.25); keu(220, 0.4, 0, 'sawtooth', 0.12) }
+    else if (tocDo > 200 && !tuLai) for (const d of DOC) if (xa(d, xe) < 48) { xe.bay = 130 + tocDo * 0.36; xe.cao = 1; congDiem(100, 'Bay +100'); not(300, 0.3, 0, 'triangle', 0.2); not(600, 0.35, 0.08, 'triangle', 0.2) }
+    if (duoiDat && !tuLai) for (const p of TANG_TOC) if (xa(p, xe) < 58 && dayThem < 0.5) { dayThem = 1; binh = Math.min(1, binh + 0.25); keu(220, 0.4, 0, 'sawtooth', 0.12) }
 
     // Va chạm
-    if (xe.cao < 26) {
+    if (xe.cao < 26 && !(tuLai && tuLai.xuyen)) {
         for (const b of CHAN) { const n = day(xe, 27, b); if (n) { const k = xe.vx * n.x + xe.vy * n.y; if (k < 0) { if (k < -150) keu(120, 0.16, 0, 'sine', 0.5); xe.vx -= 1.35 * k * n.x; xe.vy -= 1.35 * k * n.y; diemDrift = 0 } } }
         for (const b of COC) { const n = day(xe, 27, b); if (n) { xe.vx = n.x * 400; xe.vy = n.y * 400; b.nay = 1; congDiem(25, '+25', b.x, b.y - 50); keu(700, 0.15, 0, 'square', 0.12) } }
     }
     for (const b of COC) b.nay = Math.max(0, b.nay - dt * 4)
 
     // Drift
-    if (duoiDat && Math.abs(xe.truot) > 78 && xe.toc > 60) {
+    if (duoiDat && !tuLai && Math.abs(xe.truot) > 78 && xe.toc > 60) {
         diemDrift += dt * 90; nghiDrift = 0.25
         for (const s of [-46, 34]) vet.push({ x: xe.x + cx * s, y: xe.y + sx * s, vx: xe.vx * dt, vy: xe.vy * dt, s: 1 })
         if (Math.random() < dt * 40) bui.push({ x: xe.x - cx * 44, y: xe.y - sx * 44, s: 1 })
@@ -192,9 +231,9 @@ function capNhat(dt) {
 
     if (tiengNo) { mayNo.frequency.setTargetAtTime(52 + tocDo * 0.17 + (nhanh ? 35 : 0), am.currentTime, 0.06); tiengNo.gain.setTargetAtTime(tocDo > 15 ? 0.05 + tocDo / 9000 : 0.025, am.currentTime, 0.1) }
 
-    diem.forEach((d, i) => { const o = xa(d, xe); if (o < 62 && !d.trong) { d.trong = true; if (!d.xong) moTro(i); else if (tocDo < 120) moAnh(i) } else if (o > 100) d.trong = false })
+    diem.forEach((d, i) => { const o = xa(d, xe); if (o < 62 && !d.trong) { d.trong = true; if (tuLai) return; if (!d.xong) moTro(i); else if (tocDo < 120) moAnh(i) } else if (o > 100) d.trong = false })
     const ob = xa(TAM, xe)
-    if (ob < 175 && !oBanh && !daThoi && diem.every(d => d.xong)) { oBanh = true; moBanh() } else if (ob > 230) oBanh = false
+    if (ob < 175 && !oBanh && !tuLai && !daThoi && diem.every(d => d.xong)) { oBanh = true; moBanh() } else if (ob > 230) oBanh = false
 }
 
 // Ngoài khung nhìn thì khỏi vẽ, đỡ nặng máy
@@ -231,8 +270,8 @@ function veKhung() {
 
     if (!dangChoi) return
     // Mũi tên chỉ tới bạn gần nhất, đủ bạn thì chỉ về giữa trại
-    if (!(du && daThoi)) {
-        const toi = du ? TAM : diem.filter(d => !d.xong).reduce((a, b) => xa(a, xe) < xa(b, xe) ? a : b)
+    if (tuLai || !(du && daThoi)) {
+        const toi = tuLai ? tuLai.den : du ? TAM : diem.filter(d => !d.xong).reduce((a, b) => xa(a, xe) < xa(b, xe) ? a : b)
         if (xa(toi, xe) > 220) { const g = Math.atan2(toi.y - xe.y, toi.x - xe.x); ct.save(); ct.translate(xe.x + Math.cos(g) * 105, xe.y + Math.sin(g) * 105); ct.rotate(g); ct.beginPath(); ct.moveTo(20, 0); ct.lineTo(-12, -17); ct.lineTo(-4, 0); ct.lineTo(-12, 17); ct.closePath(); ct.lineWidth = 7; ct.strokeStyle = DEM; ct.stroke(); ct.fillStyle = VANG; ct.fill(); ct.restore() }
     }
     // Bản đồ nhỏ
@@ -260,8 +299,8 @@ const ghiKyLuc = (n) => { try { localStorage.setItem('nong-trai-ky-luc', n) } ca
 const doiGio = s => `${s / 60 | 0}:${String(s % 60 | 0).padStart(2, '0')}`
 
 /* Các màn */
-function hienAnh() { const n = diem.filter(d => d.xong).length; $('so-anh').textContent = `${n}/${diem.length}`; $('bao').hidden = n < diem.length || daThoi }
-function dung() { dangChoi = false; thaTay(); xe.vx = xe.vy = xe.toc = xe.truot = 0; xe.cao = xe.bay = 0; dangNitro = false; dayThem = 0; duoi = []; if (tiengNo) tiengNo.gain.setTargetAtTime(0, am.currentTime, 0.05) }
+function hienAnh() { const n = diem.filter(d => d.xong).length; $('so-anh').textContent = `${n}/${diem.length}`; $('bao').textContent = 'Đủ bạn rồi! Chọn Lễ hội trong menu nhé'; $('bao').hidden = n < diem.length || daThoi }
+function dung() { dangChoi = false; tuLai = null; dongMenu(); thaTay(); xe.vx = xe.vy = xe.toc = xe.truot = 0; xe.cao = xe.bay = 0; dangNitro = false; dayThem = 0; duoi = []; if (tiengNo) tiengNo.gain.setTargetAtTime(0, am.currentTime, 0.05) }
 let diemDangMo = 0, troChoi = null, luotTro = 0
 function moTro(i) {
     const luot = ++luotTro, tro = troCua(i)
@@ -287,7 +326,18 @@ function moAnh(i) {
     $('anh-tieu-de').textContent = CAU_HINH.diem[i].tieuDe; $('anh-chu').textContent = CAU_HINH.diem[i].chu
     hienAnh(); $('xem-anh').hidden = false; $('di-tiep').focus({ preventScroll: true })
 }
-function dongAnh() { $('xem-anh').hidden = true; dangChoi = true }
+function dongAnh() { $('xem-anh').hidden = true; dangChoi = true; moMenu() }
+
+/* Menu trò chơi ở góc phải */
+function hinhMuc(loai) { const c = document.createElement('canvas'), k = 2; c.width = c.height = 44 * k; const x = c.getContext('2d'); x.scale(k, k); x.translate(22, loai === 'tho' ? 30 : 25); x.scale(loai === 'tho' ? 0.31 : 0.38, loai === 'tho' ? 0.31 : 0.38); dauThu(x, loai, 'vui', 0, 1); return c }
+function muc(loai, ten, ghi, lop, bam) { const b = document.createElement('button'), s = document.createElement('span'), g = document.createElement('small'); b.type = 'button'; b.className = `muc ${lop}`; s.textContent = ten; g.textContent = ghi; s.append(g); b.append(hinhMuc(loai), s); b.onclick = bam; return b }
+function moMenu() {
+    const ds = diem.map((d, i) => { const c = CAU_HINH.diem[i], ten = troCua(i).ten; return muc(THU[c.ban] ? c.ban : 'meo', ten, d.xong ? 'Đã thắng' : c.tieuDe, d.xong ? 'xong' : '', () => chayToi(d, ten, () => moTro(i))) })
+    if (diem.every(d => d.xong) && !daThoi) ds.unshift(muc('meo', 'Lễ hội thu hoạch', 'Cả trại đang đợi bạn', 'rong', () => chayToi({ x: 1400, y: 1165 }, 'lễ hội', () => { oBanh = true; moBanh() })))
+    $('ds-tro').replaceChildren(...ds); $('menu').hidden = false; $('menu').scrollTop = 0; $('nut-menu').textContent = 'Đóng menu'; $('nut-menu').setAttribute('aria-expanded', true); thaTay()
+}
+function dongMenu() { $('menu').hidden = true; $('nut-menu').textContent = 'Trò chơi'; $('nut-menu').setAttribute('aria-expanded', false) }
+$('nut-menu').onclick = () => { $('nut-menu').blur(); $('menu').hidden ? moMenu() : dongMenu() }
 function thoi(b) { if (!b || b.disabled) return; b.disabled = true; b.classList.add('nho'); not(300 + [...$('nen').children].indexOf(b) * 50, 0.25, 0, 'sine', 0.3); if (!document.querySelector('.cu-rot:not(.nho)')) thoiXong() }
 function moBanh() {
     dung()
@@ -311,7 +361,7 @@ $('tro-lai').onclick = () => moTro(diemDangMo)
 $('tro-bo').onclick = () => { dongTro(); moAnh(diemDangMo) }
 $('choi-tiep').onclick = () => { $('banh').hidden = true; dangChoi = true }
 $('choi-lai').onclick = () => location.reload()
-$('bat-dau').onclick = () => { moTieng(); giuTrang(); $('mo-dau').hidden = true; $('thanh').hidden = $('nitro').hidden = false; $('bat-dau').blur(); hienAnh(); dangChoi = true; reo() }
+$('bat-dau').onclick = () => { moTieng(); giuTrang(); $('mo-dau').hidden = true; $('thanh').hidden = $('nitro').hidden = false; $('bat-dau').blur(); hienAnh(); dangChoi = true; reo(); moMenu() }
 $('tieng').onclick = () => { coTieng = !coTieng; if (loa) loa.gain.value = coTieng ? 0.5 : 0; $('tieng').textContent = `Tiếng: ${coTieng ? 'bật' : 'tắt'}`; $('tieng').setAttribute('aria-pressed', coTieng); $('tieng').blur() }
 document.querySelectorAll('.ten').forEach((e) => { e.textContent = CAU_HINH.ten })
 document.querySelector('.so-diem-dung').textContent = diem.length

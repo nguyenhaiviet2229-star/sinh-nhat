@@ -10,7 +10,7 @@
     <meta name="robots" content="noindex">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐷</text></svg>">
     <link rel="stylesheet" href="font/font.css?v=141c2413">
-    <link rel="stylesheet" href="style.css?v=4165c8ad">
+    <link rel="stylesheet" href="style.css?v=41f52f42">
 </head>
 <body>
     <canvas id="san"></canvas>
@@ -21,19 +21,23 @@
             <p><span>Điểm</span><b id="so-diem">0</b></p>
             <p><span>Giờ</span><b id="so-gio">0:00</b></p>
         </div>
-        <button id="tieng" type="button" aria-pressed="true">Tiếng: bật</button>
+        <button id="nut-menu" type="button" aria-expanded="false" aria-controls="menu">Trò chơi</button>
     </header>
+    <nav id="menu" aria-label="Chọn trò chơi" hidden>
+        <div id="ds-tro"></div>
+        <button id="tieng" type="button" aria-pressed="true">Tiếng: bật</button>
+    </nav>
     <p id="bao" aria-live="polite" hidden>Đủ bạn rồi! Về giữa trại dự lễ hội thu hoạch</p>
     <button id="nitro" type="button" hidden><i></i><span>Nitro</span></button>
 
     <section id="mo-dau" class="man">
         <div class="hop">
             <h1><small>Lái máy cày đi đón bạn</small><span class="ten"></span></h1>
-            <p><b class="so-diem-dung"></b> bạn thú đang đợi quanh trại. Thắng trò chơi ở mỗi điểm dừng để đón bạn ấy về.</p>
+            <p><b class="so-diem-dung"></b> bạn thú đang đợi quanh trại. Chọn trò trong menu, máy cày tự chở bạn tới chỗ đó.</p>
             <button id="bat-dau" class="nut" type="button">Xuất phát</button>
             <p id="ky-luc" hidden></p>
-            <p class="cach may-tinh">Lái: phím mũi tên hoặc giữ chuột. Nitro: phím cách.</p>
-            <p class="cach dien-thoai">Lái: chạm và giữ về hướng muốn chạy. Nitro: giữ nút góc phải.</p>
+            <p class="cach may-tinh">Muốn tự lái dạo: phím mũi tên hoặc giữ chuột.</p>
+            <p class="cach dien-thoai">Muốn tự lái dạo: chạm và giữ về hướng muốn chạy.</p>
         </div>
     </section>
 
@@ -53,7 +57,7 @@
                 <h2 id="anh-tieu-de"></h2>
                 <p id="anh-chu"></p>
             </figcaption>
-            <div class="hai-nut"><button id="di-tiep" class="nut" type="button">Chạy tiếp</button><button id="choi-tro" class="nut phu" type="button">Chơi lại trò này</button></div>
+            <div class="hai-nut"><button id="di-tiep" class="nut" type="button">Chọn trò khác</button><button id="choi-tro" class="nut phu" type="button">Chơi lại trò này</button></div>
         </figure>
     </section>
 
@@ -77,6 +81,6 @@
     <script src="tro.js?v=6be413ab"></script>
     <script src="thu.js?v=a99159a8"></script>
     <script src="tromoi.js?v=53fc0911"></script>
-    <script src="game.js?v=16dace0c"></script>
+    <script src="game.js?v=3d868cc1"></script>
 </body>
 </html>
