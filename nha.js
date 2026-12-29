@@ -3,7 +3,7 @@ import { T, ng, vl, vatThat, VL, luoi, nhom, hoaTiet } from './chung.js'
 import { RoundedBoxGeometry } from './three/RoundedBoxGeometry.js'
 import { TEN_GAME } from './luat.js'
 try { await Promise.race([document.fonts.load('700 90px "Be Vietnam Pro"', TEN_GAME), new Promise(f => setTimeout(f, 3000))]) } catch { }
-const TUONG = vatThat('tuong', 1, 1, { roughness: 0.9, color: '#dcc3bd' }, '#cf9d9d'), CHAN = vatThat('chan', 1, 1, { roughness: 0.95, color: '#d8ccbf' }, '#cbbca9'), SAN = vatThat('san', 1, 1, { roughness: 0.7, color: '#c9aea4' }, '#b58a80'), NGOI = ['#b5908c', '#a5807f', '#c29a92'].map(color => vatThat('ngoi', 1, 1, { roughness: 0.75, side: T.DoubleSide, color }, '#9c5f59'))
+const TUONG = vatThat('tuong', 1, 1, { roughness: 0.9, color: '#dcc3bd' }, '#cf9d9d'), CHAN = vatThat('chan', 1, 1, { roughness: 0.95, color: '#d8ccbf' }, '#cbbca9'), SAN = vatThat('san', 1, 1, { roughness: 0.7, color: '#c9aea4' }, '#b58a80'), NGOI = ['#a39b95', '#958c88', '#b0a59d'].map(color => vatThat('ngoi', 1, 1, { roughness: 0.75, side: T.DoubleSide, color }, '#9c5f59'))
 /* Hộp có vân tính theo mét, to nhỏ thế nào vân cũng không bị kéo giãn */
 export function hopM(w, h, d, m, x, y, z, k = 1, bo = 0.02) {
     const g = new RoundedBoxGeometry(w, h, d, 1, Math.min(bo, w / 2.1, h / 2.1, d / 2.1)), p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv, dung = m === VL.go && h > w && h > d

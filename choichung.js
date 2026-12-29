@@ -12,10 +12,10 @@ export function taoMang() {
     let tk = doc('nt-tai-khoan'), the = '', hetThe = 0, dangLay = null, lech = 0, daLech = false
     const nhanThe = j => { the = j.idToken || j.id_token; hetThe = Date.now() + (+(j.expiresIn || j.expires_in) - 300) * 1000; tk.rt = j.refreshToken || j.refresh_token; ghi('nt-tai-khoan', tk) }
     /* Cả nhà chung một trại: mỗi nhân vật là một tài khoản dựng sẵn, chọn là vào. Chạy thử trên máy mà không có máy chủ giả thì tắt, để không đụng vào trại thật */
-    const NHA = MAY_CHU.nha, nha = !!C.url && (THU || !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)); let may = doc('nt3d-may') || ''; if (!may) ghi('nt3d-may', may = 'm' + Math.random().toString(36).slice(2, 8))
+    const traiThu = hoi.get('trai') === 'thu', NHA = { ...MAY_CHU.nha, ma: traiThu ? MAY_CHU.nha.maThu : MAY_CHU.nha.ma }, phien = Math.random().toString(36).slice(2, 10), nha = !!C.url && (THU || !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)); let may = doc('nt3d-may') || ''; if (!may) ghi('nt3d-may', may = 'm' + Math.random().toString(36).slice(2, 8))
     async function vaoTk(so) {
         if (tk?.so === so) return; let j = null; for (const kieu of ['signInWithPassword', 'signUp', 'signInWithPassword']) { const r = await tai(`${C.id}/v1/accounts:${kieu}?key=${C.khoa}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: `${NHA.tk}${so}@nongtrai.example`, password: NHA.mk, returnSecureToken: true }) }), q = await r.json().catch(() => ({})); if (r.ok) { j = q; break } if (!/^(EMAIL_NOT_FOUND|INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_EXISTS)/.test(q.error?.message || '')) break }
-        if (!j) throw new Loi('Máy chủ đang bận, thử lại nhé'); if (tk && !tk.so) ghi('nt-tai-khoan-cu', tk); tk = { uid: j.localId, ten: NHA.ten[so - 1], so }; nhanThe(j)
+        if (!j) throw new Loi('Máy chủ đang bận, thử lại nhé'); if (tk && !tk.so) ghi('nt-tai-khoan-cu', tk); tk = { uid: j.localId, ten: tk?.ten || '', so }; nhanThe(j)
     }
     async function layThe() {
         if (!tk) throw new Loi('Bạn cần đăng nhập'); if (the && Date.now() < hetThe) return the
@@ -31,26 +31,28 @@ export function taoMang() {
             try { v = await goi(`trai/${ma}/ng/${uid}`) } catch (e) { if (!(e instanceof TuChoi)) throw e; try { await goi(`trai/${ma}/chu`, 'PUT', uid) } catch (e2) { if (!(e2 instanceof TuChoi)) throw e2; const cho = await goi(`trai/${ma}/cho`); if (cho) continue } await Promise.all([0, 1, 2, 3].map(n => goi(`trai/${ma}/cho/n${n}`, 'PUT', uid).catch(e3 => { if (!(e3 instanceof TuChoi)) throw e3 }))); v = await goi(`trai/${ma}/ng/${uid}`) }
             tk.luu = ma; ghi('nt-tai-khoan', tk); try { return v?.luu ? { luc: v.luc, ban: JSON.parse(v.luu) } : null } catch { return null } } throw new Loi('Chưa mở được chỗ lưu trên mạng')
     }
-    /* Trại của cả nhà */
-    async function docNha() { // 4 nhân vật đang ra sao: tên, hình dáng, có ai đang chơi không
-        if (!tk?.so) await vaoTk(1); const g = `trai/${NHA.ma}`, k = 'n' + (tk.so - 1); let cho = await goi(g + '/cho')
-        if (cho?.[k] !== tk.uid) { if (!cho) try { await goi(g + '/chu', 'PUT', tk.uid) } catch (e) { if (!(e instanceof TuChoi)) throw e } await goi(`${g}/cho/${k}`, 'PUT', tk.uid); cho = { ...cho, [k]: tk.uid } }
-        if (!daLech) { const a = Date.now(); await goi(`nguoi/${tk.uid}/luc`, 'PUT', GIO); const b = Date.now(), v = await goi(`nguoi/${tk.uid}/luc`); if (typeof v === 'number') { lech = v - (a + b) / 2; daLech = true } }
-        const ng = await goi(g + '/ng') || {}; return NHA.ten.map((ten, i) => { const v = ng[cho['n' + i]]; return v ? { nv: v.nv, ten: String(v.ten || ten).slice(0, 20), may: v.m, ban: v.luc > Date.now() + lech - 40000 } : null })
+    /* Trại của cả nhà. Nhân vật nhớ theo tên ở d/don/d1/nv, viết hoa hay thiếu dấu vẫn nhận ra. Chỗ ngồi thì lấy chỗ nào đang trống, tối đa 4 người cùng lúc */
+    const khoaTen = s => [...s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, '')].map(k => /[a-z0-9]/.test(k) ? k : '_' + k.codePointAt(0).toString(16)).join(''), gonTen = s => String(s || '').trim().replace(/\s+/g, ' ').slice(0, 20)
+    async function vaoTen(s) {
+        const ten = gonTen(s), k = khoaTen(ten), g = `trai/${NHA.ma}`; if (!ten) throw Object.assign(new Loi('Bạn nhập tên đã nhé'), { ban: true })
+        const giuCho = async cho => { const n = 'n' + (tk.so - 1); if (cho?.[n] === tk.uid) return cho; if (!cho) try { await goi(g + '/chu', 'PUT', tk.uid) } catch (e) { if (!(e instanceof TuChoi)) throw e } await goi(`${g}/cho/${n}`, 'PUT', tk.uid); return { ...cho, [n]: tk.uid } }
+        if (!tk?.so) await vaoTk(1); let cho = await giuCho(await goi(g + '/cho')); if (!daLech) { const a = Date.now(); await goi(`nguoi/${tk.uid}/luc`, 'PUT', GIO); const b = Date.now(), v = await goi(`nguoi/${tk.uid}/luc`); if (typeof v === 'number') { lech = v - (a + b) / 2; daLech = true } }
+        const ng = await goi(g + '/ng') || {}, ban = i => { const v = ng[cho['n' + i]]; return v?.luc > Date.now() + lech - 40000 && v.m !== phien }, i = [tk.so - 1, 0, 1, 2, 3].find(i => !ban(i)); if (i === undefined) throw Object.assign(new Loi(`Trại đang đủ ${TOI_DA} người rồi, đợi một bạn thoát ra nhé`), { ban: true })
+        await vaoTk(i + 1); await giuCho(cho); const v = await goi(`${g}/d/don/d1/nv/${k}`) || Object.values(ng).find(v => v?.nv && khoaTen(gonTen(v.ten)) === k); tk.ten = v?.ten ? gonTen(v.ten) : ten; tk.k = k; ghi('nt-tai-khoan', tk); dongPhong(); phong = moPhong(NHA.ma); return v?.nv ? { ten: tk.ten, nv: v.nv } : null
     }
-    async function chonNv(so) { await vaoTk(so); const v = (await docNha())[so - 1]; if (v?.ban && v.may !== may) throw Object.assign(new Loi('Nhân vật này đang chơi ở máy khác, chọn nhân vật khác nhé'), { ban: true }); tk.ten = v?.ten || NHA.ten[so - 1]; ghi('nt-tai-khoan', tk); dongPhong(); phong = moPhong(NHA.ma); return v }
+    const luuNv = nv => goi(`trai/${NHA.ma}/d/don/d1/nv/${tk.k}`, 'PUT', { ten: tk.ten, nv })
     let phong = null; function dongPhong(im) { phong?.dong(im); phong = null }
     function moPhong(ma) {
         const uid = tk.uid; let lan = 0, dau = 0, S = {}, no = 0, dangCong = false, nguon = null, dong = false, noi = false, luc = Date.now(), choLau = 1500, hen = 0, dangGui = false, cuoi = '', guiLuc = 0, nvCu = '', dangMo = false, noiLuc = 0
         function nhan(e, patch) { luc = Date.now(); const { path, data } = JSON.parse(e.data), k = path.split('/').filter(Boolean); if (!k.length && !patch) S = data || {}; else { let o = S; for (const a of patch ? k : k.slice(0, -1)) o = o[a] && typeof o[a] === 'object' ? o[a] : (o[a] = {}); if (patch) for (const [q, v] of Object.entries(data)) { let c = o; const ds = q.split('/').filter(Boolean); for (const a of ds.slice(0, -1)) c = c[a] && typeof c[a] === 'object' ? c[a] : (c[a] = {}); if (v === null) delete c[ds.at(-1)]; else c[ds.at(-1)] = v } else if (data === null) delete o[k.at(-1)]; else o[k.at(-1)] = data } if (!k.length) dau++; lan++; noi = true; noiLuc ||= Date.now(); choLau = 1500 }
         async function nghe() { if (dong || dangMo) return; dangMo = true; nguon?.close(); let n; try { const u = await duong(`trai/${ma}`); if (dong) return; n = nguon = new EventSource(u); luc = Date.now() } catch { return mat() } finally { dangMo = false } n.addEventListener('put', e => n === nguon && nhan(e, false)); n.addEventListener('patch', e => n === nguon && nhan(e, true)); n.addEventListener('keep-alive', () => { luc = Date.now() }); n.addEventListener('auth_revoked', () => { hetThe = 0; if (n === nguon) nghe() }); n.addEventListener('cancel', () => { if (n === nguon) mat() }); n.onerror = () => { if (n === nguon) mat() } }
         function mat() { nguon?.close(); noi = false; if (dong) return; clearTimeout(hen); hen = setTimeout(nghe, choLau); choLau = Math.min(choLau * 1.6, 15000) }
-        async function gui(p, nv) { const s = JSON.stringify(p) + tk?.ten, n = Date.now(); if (dong || !noi || dangGui || n - guiLuc < 200 || s === cuoi && nv === nvCu && n - guiLuc < 15000) return; dangGui = true; guiLuc = n; cuoi = s; try { await goi(`trai/${ma}/ng/${uid}`, 'PATCH', { ...p, ten: tk.ten, m: may, luc: GIO, ...(nv !== nvCu ? { nv } : {}) }); nvCu = nv } catch { cuoi = '' } finally { dangGui = false } }
+        async function gui(p, nv) { const s = JSON.stringify(p) + tk?.ten, n = Date.now(); if (dong || !noi || dangGui || n - guiLuc < 200 || s === cuoi && nv === nvCu && n - guiLuc < 15000) return; dangGui = true; guiLuc = n; cuoi = s; try { await goi(`trai/${ma}/ng/${uid}`, 'PATCH', { ...p, ten: tk.ten, m: phien, luc: GIO, ...(nv !== nvCu ? { nv } : {}) }); nvCu = nv } catch { cuoi = '' } finally { dangGui = false } }
         const nhip = setInterval(async () => { if (!no || dangCong || !noi) return; const n = no; no = 0; dangCong = true; try { await goi(`trai/${ma}/d`, 'PATCH', { xp: { '.sv': { increment: n } } }) } catch { no += n } finally { dangCong = false } }, 1000), bao0 = () => { if (the) fetch(`${C.url}/trai/${ma}/ng/${uid}/luc.json?auth=${the}${C.ns}`, { method: 'PUT', body: '0', keepalive: true }).catch(() => { }) }, thuc = () => { if (document.hidden) bao0(); else { noi = false; clearTimeout(hen); choLau = 1500; cuoi = ''; nghe() } }, canh = setInterval(() => { if (Date.now() - luc > 70000) mat() }, 8000)
         document.addEventListener('visibilitychange', thuc); addEventListener('online', thuc); addEventListener('pagehide', bao0); nghe()
         return { ma, uid, gui, daVao: false, get lau() { return noiLuc ? Date.now() - noiLuc : 0 }, get S() { return S }, get lan() { return lan }, get dau() { return dau }, get laChu() { return S.chu === uid }, guiTrai: b => goi(`trai/${ma}/d/don/d0`, 'PATCH', b), noiLai: mat, cong(n) { no += n }, datXp: n => goi(`trai/${ma}/d`, 'PATCH', { xp: n }).catch(() => { }), get xp() { return S.d?.xp }, get noi() { return noi }, nguoi: () => Object.entries(S.ng || {}).filter(([k, v]) => k !== uid && v?.luc > Date.now() + lech - 40000), dong(im) { dong = true; nguon?.close(); clearInterval(canh); clearInterval(nhip); clearTimeout(hen); document.removeEventListener('visibilitychange', thuc); removeEventListener('online', thuc); removeEventListener('pagehide', bao0); if (!im) bao0() } }
     }
-    return { nha, NHA, THU, get may() { return may }, set may(v) { may = v }, get tk() { return tk }, get phong() { return phong }, get lech() { return lech }, docNha, chonNv, dongPhong, doiTen(v) { if (tk) { tk.ten = v.trim().replace(/\s+/g, ' ').slice(0, 20) || NHA.ten[(tk.so || 1) - 1]; ghi('nt-tai-khoan', tk) } }, taiBan }
+    return { nha, NHA, THU, traiThu, phien, khoaTen, get may() { return may }, set may(v) { may = v }, get tk() { return tk }, get phong() { return phong }, get lech() { return lech }, vaoTen, luuNv, dongPhong, taiBan }
 }
 export function taoChoiChung(X) {
     const { t, s, T, N, NV0, toi, cam, tin, h, nut, moBang, reo, mayCay, hienSo } = X, M = X.M || taoMang(), ban = new Map(), MAU_XE = ['#8fbfe0', '#a3c98a', '#c3a6dc'], trai = taoTraiChung({ t, may: () => M.tk?.uid + '_' + M.may, cat: X.catCu, ap: X.apChung, tong: X.tong, datTong: X.datTong, nay: X.nay, giayNgay: X.giayNgay }), so = (v, a, b) => Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : 0
@@ -58,16 +60,18 @@ export function taoChoiChung(X) {
     function sachNv(c) { let v = {}; try { v = JSON.parse(c) || {} } catch { } const r = { ...NV0 }, chon = (k, ds) => { if (ds.includes(v[k])) r[k] = v[k] }; chon('kieuToc', Object.keys(N.TOC)); chon('kieuMu', Object.keys(N.MU)); chon('doMac', Object.keys(N.DO)); chon('da', N.DA.map((_, i) => i)); for (const k of ['mauToc', 'mat', 'mauDo', 'mauAo', 'mauMu']) if (/^#[0-9a-f]{6}$/i.test(v[k])) r[k] = v[k]; for (const k of ['gang', 'tan', 'kinh', 'rau', 'balo']) r[k] = !!v[k]; return r }
     const boBong = o => o.traverse(m => { if (m.isMesh && (m.geometry.boundingSphere || m.geometry.computeBoundingSphere(), m.geometry.boundingSphere.radius < 0.45)) m.castShadow = false }), bo = o => { o.removeFromParent(); o.traverse(m => m.isMesh && m.geometry.dispose()) }, veGoc = n => n.traverse(o => { const g = o.userData.goc0; if (g && o !== n) { o.position.copy(g[0]); o.rotation.copy(g[1]) } }), vt = new T.Vector3()
     function xoa(k) { const b = ban.get(k); if (!b) return; bo(b.goc); if (b.xe) bo(b.xe); b.nhan.remove(); ban.delete(k) }
-    let dsNguoi = null, tenCu = '', dangVao = false, soNv = 0, thuLai = 8, xpThay = -1
-    const vaoLai = () => { dangVao = true; M.chonNv(soNv).catch(e => { if (e.ban) biThay() }).finally(() => { dangVao = false }) }, biThay = () => { soNv = 0; M.dongPhong(true); X.veChon('Nhân vật này vừa được chọn ở máy khác') }
+    let dsNguoi = null, tenCu = '', dangVao = false, tenVao = '', nvLuu = '', thuLai = 8, xpThay = -1
+    // Hai máy lỡ lấy cùng một chỗ ngồi thì máy tới trước nhường, đợi một chút rồi tự tìm chỗ khác, người chơi không phải làm gì
+    const vaoLai = () => { dangVao = true; M.vaoTen(tenVao).catch(() => { }).finally(() => { dangVao = false }) }, biThay = () => { thuLai = 0.5 + Math.random() * 2.5; M.dongPhong(true) }
     function chay(dt, g) {
         const p = M.phong, ds = p ? p.nguoi() : [], co = new Set(ds.map(([k]) => k)); for (const k of [...ban.keys()]) if (!co.has(k)) { tin(`${ban.get(k).ten} đã rời trại`); xoa(k) }
         // Cấp là của cả trang trại: điểm cộng dồn trên máy chủ. t.xpMang là số điểm trên máy chủ lần cuối thấy, phần hơn ra là điểm kiếm lúc mất mạng
-        if (!p) { trai.bo(); if (soNv && !dangVao && (thuLai -= dt) < 0) { thuLai = 8; vaoLai() } }
-        if (p?.noi) { const q = p.S.ng?.[p.uid]; if (q?.m && q.m !== M.may && q.luc > Date.now() + M.lech - 40000) return biThay() }
+        if (!p) { trai.bo(); if (tenVao && !dangVao && (thuLai -= dt) < 0) { thuLai = 8; vaoLai() } }
+        if (p?.noi) { const q = p.S.ng?.[p.uid]; if (q?.m && q.m !== M.phien && q.luc > Date.now() + M.lech - 40000) return biThay() }
         if (p?.noi && X.san()) {
             if (!p.daVao) { const quen = t.trai === p.ma; if (trai.vao(p)) { p.daVao = true; if (p.xp === undefined) { p.datXp(X.tong()); t.xpMang = X.tong() } else { const du = quen && p.xp >= t.xpMang ? Math.max(0, X.tong() - t.xpMang) : 0; X.datTong(p.xp + du); if (du) p.cong(du); t.xpMang = p.xp } hienSo() } }
             else if (p.xp !== undefined) { if (p.xp < t.xpMang) { X.datTong(p.xp); hienSo() } else if (p.xp > X.tong() && p.xp !== xpThay) { xpThay = p.xp; X.themXp(p.xp - X.tong(), true); hienSo() } t.xpMang = p.xp }
+            if (p.daVao && t.coNv) { const c = JSON.stringify(t.nv); if (c !== nvLuu) { nvLuu = c; M.luuNv(c).catch(() => { nvLuu = '' }) } }
         }
         if (p && X.choi()) p.gui({ x: +toi.x.toFixed(2), z: +toi.z.toFixed(2), g: +Math.atan2(Math.sin(toi.g), Math.cos(toi.g)).toFixed(2), a: X.viec(), xe: X.xeBat() ? 1 : 0 }, JSON.stringify(t.nv))
         trai.nhip(dt, X.muaChung)
@@ -82,12 +86,12 @@ export function taoChoiChung(X) {
         }
         const c = [...ban.values()].map(b => b.ten).join(', '); if (dsNguoi?.isConnected && c !== tenCu) hienNguoi(c); tenCu = c
     }
-    const hienNguoi = c => { dsNguoi.textContent = c ? `Đang chơi cùng: ${c}` : 'Chưa có ai vào cùng. Mở game này ở máy khác, chọn nhân vật khác là gặp nhau.' }
+    const hienNguoi = c => { dsNguoi.textContent = c ? `Đang chơi cùng: ${c}` : 'Chưa có ai vào cùng. Mở game này ở máy khác, nhập tên là gặp nhau.' }
     function moChung() {
         if (!M.nha) return moBang('Chơi chung', h('p', '', 'Bản chạy thử trên máy này không nối mạng.')); const p = M.phong, luuRoi = p?.daVao && p.noi && trai.yen; dsNguoi = h('p', ''); hienNguoi([...ban.values()].map(b => b.ten).join(', '))
         const moi = nut('Gửi link game', 'muc xanh', async () => { const link = location.origin + location.pathname; try { if (navigator.share) return await navigator.share({ title: document.title, url: link }) } catch (e) { if (e.name === 'AbortError') return } try { await navigator.clipboard.writeText(link); tin('Đã chép link') } catch { tin(link, 8) } })
-        moBang('Chơi chung', h('p', '', `Bạn đang là ${M.tk?.ten || M.NHA.ten[soNv - 1] || 'khách'}. Cả nhà chung một nông trại: ruộng, xu, kho, đồ vật và vật nuôi là của mọi người.`), dsNguoi, h('p', 'da-luu', luuRoi ? 'Mọi thứ đã được lưu lên mạng.' : p?.noi ? 'Đang lưu lên mạng…' : 'Chưa nối được mạng. Bạn vẫn chơi được, có mạng sẽ tự lưu lên.'), moi, nut('Đổi nhân vật', 'muc', () => X.veChon()), ...(X.dsCu().length ? [nut('Nông trại cũ trên máy này', 'muc', X.moCu)] : []))
+        moBang('Chơi chung', h('p', '', `Bạn đang là ${M.tk?.ten || tenVao || 'khách'}. Cả nhà chung một nông trại: ruộng, xu, kho, đồ vật và vật nuôi là của mọi người.`), dsNguoi, h('p', 'da-luu', luuRoi ? 'Mọi thứ đã được lưu lên mạng.' : p?.noi ? 'Đang lưu lên mạng…' : 'Chưa nối được mạng. Bạn vẫn chơi được, có mạng sẽ tự lưu lên.'), moi, nut('Đổi người chơi', 'muc', () => X.veChon()), ...(X.dsCu().length ? [nut('Nông trại cũ trên máy này', 'muc', X.moCu)] : []))
     }
     const congXp = n => { if (M.phong?.daVao) M.phong.cong(n) }
-    return { M, ban, trai, phang, sachNv, congXp, chay, moChung, vaoVai(so) { soNv = so } }
+    return { M, ban, trai, phang, sachNv, congXp, chay, moChung, vaoVai(ten, nv) { tenVao = ten; nvLuu = nv || '' } }
 }
