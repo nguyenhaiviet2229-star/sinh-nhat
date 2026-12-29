@@ -4,6 +4,7 @@ import { dungCho, CUA, DAT_SAP, COT, CHAU, KHACH, DI_DAO, DAO } from './cho-lang
 import { thuCung, dangThu } from './thucung.js'
 import { PET, DO_MUA, NV0, giaDo, coDoMac, so } from './luat.js'
 import { TOC, DO, MU, GIAY, MAU_MU } from './nguoi.js'
+import { banCao } from './nhay.js'
 const NEN = 0.05, BK = 11.7, VAO = { x: 0, z: 7.4, g: Math.PI }
 // Hộp của mỗi tiệm (nửa rộng, sâu trước, sâu sau) để chặn người và nhận chạm
 const HOP = { quanao: [2.8, 2.5, 1.95], thucung: [2.8, 2.5, 1.95], trochoi: [2.8, 2.5, 1.95], nongsan: [3.1, 1.95, 2.5] }
@@ -19,7 +20,7 @@ export function taoCho(X) {
     function dungCanh() {
         canh = new T.Scene(); canh.background = hoaTiet(4, 256, (g, w, q) => { const m = g.createLinearGradient(0, 0, 0, q); m.addColorStop(0, '#8ecbf2'); m.addColorStop(0.55, '#cfeafb'); m.addColorStop(1, '#fdf1ee'); g.fillStyle = m; g.fillRect(0, 0, w, q) }); canh.fog = new T.Fog('#dff0fa', 26, 62); canh.environment = X.phanChieu; canh.environmentIntensity = 0.45
         nang = new T.DirectionalLight('#fff0d8', 2.5); nang.castShadow = true; nang.shadow.mapSize.set(1536, 1536); nang.shadow.normalBias = 0.04; nang.shadow.bias = -0.0008; Object.assign(nang.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 60 }); canh.add(new T.HemisphereLight('#fff6f2', '#e8c4ac', 1.35), nang, nang.target)
-        cho = gopKhoi(dungCho()); for (const k in CUA) { const c = CUA[k], b = bienTen(c.bien), ns = k === 'nongsan', [x, z] = raTiem(k, 0, ns ? 1.37 : 1.79); b.position.set(x, (ns ? 4.12 : 3.42) + 0.03, z); b.rotation.y = c.g; cho.add(b) } canh.add(cho)
+        cho = gopKhoi(dungCho()); for (const k in CUA) { const c = CUA[k], b = bienTen(c.bien), ns = k === 'nongsan', [x, z] = raTiem(k, 0, ns ? 1.37 : 1.79); b.position.set(x, (ns ? 4.12 : 3.42) + 0.03, z); b.rotation.y = c.g; cho.add(b) } canh.add(cho); napCao()
     }
     // Người đứng chợ: tạo dáng xong gộp cả người thành một khối nên rất nhẹ. Người đi dạo thì giữ khớp để bước chân
     function dungKhach([x, z, g, k, o]) { const cu = NET.game; NET.game = false; try { return dungGon(() => { const n = N.nguoi({ ...NV0, gang: false, ...o }), b = new T.Group(); N.tuThe(n, k, 1.1); b.add(n); gopKhoi(b); b.position.set(x, o.cao || NEN, z); b.rotation.y = g; canh.add(b); dung.push({ b, y: b.position.y, g, i: dung.length }); return b }) } finally { NET.game = cu } }
@@ -29,7 +30,7 @@ export function taoCho(X) {
     /* Đi và về */
     async function vao() {
         if (oCho || dangDi || !X.duocDi()) return; dangDi = true; const man = $('man-cho'); man.textContent = 'Đang ra phố…'; man.hidden = false; await nghi(40)
-        try { await chuan(); traiCu = { x: toi.x, z: toi.z, g: toi.g }; oCho = true; Object.assign(toi, VAO, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.add('o-cho'); not(523, 0.12, 0, 'triangle', 0.12, 784); if (!t.daCho) { t.daCho = 1; luu(); } } catch (e) { console.error(e); tin('Chưa ra phố được, thử lại nhé') } finally { man.hidden = true; dangDi = false }
+        try { await chuan(); X.dap(); traiCu = { x: toi.x, z: toi.z, g: toi.g }; oCho = true; Object.assign(toi, VAO, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.add('o-cho'); not(523, 0.12, 0, 'triangle', 0.12, 784); if (!t.daCho) { t.daCho = 1; luu(); } } catch (e) { console.error(e); tin('Chưa ra phố được, thử lại nhé') } finally { man.hidden = true; dangDi = false }
     }
     function ve() { if (!oCho || dangDi) return; oCho = false; Object.assign(toi, traiCu, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.remove('o-cho'); X.dongBang(); not(784, 0.12, 0, 'triangle', 0.12, 523) }
     /* Mở tiệm */
@@ -50,6 +51,9 @@ export function taoCho(X) {
             khungXem(anh(hinhNv(soi(v), GOC[n])), ten[v], mac ? 'Bạn đang mặc' : co ? 'Đã là của bạn' : `Giá ${so(g)} xu`, mac ? nut('Đổi màu', 'muc', X.moTao) : co ? nut('Mặc vào', 'muc xanh', dat) : nut(`Mua ${so(g)} xu`, 'muc xanh', () => { if (!tra(g)) return; nv.co = [...(nv.co || []), n + ':' + v]; dat() })),
             h('div', 'luoi ba', ...ds.map(q => the(anh(hinhNv(soi(q), GOC[n])), ten[q], nv[n] === q ? 'Đang mặc' : coDoMac(nv, n, q) ? 'Đã có' : so(giaDo(n, q)) + ' xu', q === v ? 'chon' : '', () => { xemDo[n] = q; not(620, 0.07); moQuanAo() }))), h('p', '', 'Mua rồi là của riêng bạn. Đồ có sẵn vẫn miễn phí.'), nut('Mở tủ đồ của bạn', 'muc', X.moTao))
     }
+    /* Chiều cao để nhảy: đo từ hình thật của cả khu phố, bỏ qua dây cờ treo cao. Khách và các tiệm thì không nhảy qua */
+    let cao0 = null; const TRAN = 4.1; function napCao() { cao0 = banCao(cho, { tran: TRAN, o: 0.15 }) }
+    const cao = (x, z) => { for (const [a, b] of KHACH) if (Math.hypot(a - x, b - z) < 0.45) return 99; for (const k in HOP) { const [a, tr, sa] = HOP[k], [u, v] = trongTiem(k, x, z); if (Math.abs(u) < a && v < tr && v > -sa) return 99 } const h = cao0 ? cao0.tai(x, z) - NEN : 0; return h < 0.16 ? 0 : h }
     /* Đi lại trong chợ */
     function chan(p, R) {
         for (let lan = 0; lan < 2; lan++) { for (const k in HOP) { const [a, tr, sa] = HOP[k], [u, v] = trongTiem(k, p.x, p.z), A = a + R, B = tr + R, C = sa + R; if (Math.abs(u) >= A || v >= B || v <= -C) continue; const ds = [[A - u, A, v], [A + u, -A, v], [B - v, u, B], [k === 'trochoi' ? 99 : v + C, u, -C]].sort((x, y) => x[0] - y[0])[0]; [p.x, p.z] = raTiem(k, ds[1], ds[2]) }
@@ -69,5 +73,5 @@ export function taoCho(X) {
         
     }
     function veHinh() { const sang = r.toneMappingExposure; r.toneMappingExposure = 0.92; r.render(canh, cam); r.toneMappingExposure = sang }
-    return { vao, ve, mo, chan, cham, chay, mayQuay, veHinh, CUA, NEN, get o() { return oCho }, get canh() { return canh }, get dangDi() { return dangDi }, get traiCu() { return traiCu } }
+    return { vao, ve, mo, chan, cao, CAO_MAX: TRAN - 1.85, get vatCan() { return [['Đài phun nước', 0, -2.2, 1.72], ...DAT_SAP.map(([k, x, z]) => ['Sạp ' + k, x, z, 1.25]), ...COT.map(([x, z]) => ['Cột đèn', x, z, 0.16]), ...CHAU.map(([x, z]) => ['Chậu cây', x, z, 0.42]), ...KHACH.slice(1).map(([x, z]) => ['Khách', x, z, 0.32]), ...Object.keys(HOP).map(k => ['Tiệm ' + k, CUA[k].x, CUA[k].z, 2.8])] }, cham, chay, mayQuay, veHinh, CUA, NEN, get o() { return oCho }, get canh() { return canh }, get dangDi() { return dangDi }, get traiCu() { return traiCu } }
 }

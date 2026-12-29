@@ -105,6 +105,8 @@ export function dangThu(n, k, p = 0, g = 0) {
 // Thú đi theo chủ: xa thì chạy, gần thì đứng, chủ đứng lâu thì ngồi rồi ngủ. p nhớ chỗ và dáng, chu là {x, z, g}
 export const choThu = (x, z) => ({ x: x + 0.95, z: z + 0.2, g: 0, v: 0, pha: 0, yen: 0, mung: 0 })
 export function theoChu(n, p, chu, dt, g, nen = 0) {
+    const c = chu.nhay; if (c && c.t > 0.12 && p.theo !== c) { p.theo = c; const ben = chu.ben || 0.95, k = Math.atan2(c.x1 - c.x0, c.z1 - c.z0); p.nhay = { x: p.x, z: p.z, x1: c.x1 - Math.cos(k) * ben * 0.6, z1: c.z1 + Math.sin(k) * ben * 0.6, g: k, t: 0 } } // chủ nhảy qua vật cản thì thú nhảy theo
+    if (p.nhay) { const q = p.nhay, T = p.theo.T; q.t += dt; const u = Math.min(1, q.t / T); p.x = q.x + (q.x1 - q.x) * u; p.z = q.z + (q.z1 - q.z) * u; p.g += Math.atan2(Math.sin(q.g - p.g), Math.cos(q.g - p.g)) * Math.min(1, dt * 12); p.yen = 0; p.v = 2; n.position.set(p.x, nen + 4 * p.theo.H * u * (1 - u), p.z); n.rotation.y = p.g; dangThu(n, 'chay', 1.6, g); if (u >= 1) p.nhay = null; return n }
     const ben = chu.ben || 0.95, dx = chu.x - Math.cos(chu.g) * ben - p.x, dz = chu.z + Math.sin(chu.g) * ben - p.z, d = Math.hypot(dx, dz); // chỗ của thú là bên cạnh chủ, không đứng khuất sau lưng
     if (d > 14) { Object.assign(p, choThu(chu.x, chu.z)); return theoChu(n, p, chu, 0, g, nen) }
     const muon = d > (p.v > 0.1 ? 0.2 : 1.05) ? Math.min(9, 0.7 + d * 2.8) : 0; p.v += (muon - p.v) * Math.min(1, dt * 9); if (p.v < 0.12 && !muon) p.v = 0
