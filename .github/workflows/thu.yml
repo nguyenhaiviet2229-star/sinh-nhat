@@ -35,6 +35,22 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: ket-qua-nhay, path: ket-qua, retention-days: 3 }
+  luu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: cong-cu/package-lock.json }
+      - run: npm ci --prefix cong-cu
+      - run: node cong-cu/dong.mjs "$PWD/" "$PWD/ban-chay/"
+      - run: mkdir -p ket-qua && PHAN=luu CHROME="$(which google-chrome)" timeout 300 node cong-cu/thu.mjs ban-chay ket-qua 2>&1 | tee ket-qua/ketqua-luu.txt; test ${PIPESTATUS[0]} -eq 0
+        shell: bash
+      - if: always()
+        run: sleep 1; rm -rf ket-qua/hoso-* || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ket-qua-luu, path: ket-qua, retention-days: 3 }
   chung:
     runs-on: ubuntu-latest
     timeout-minutes: 8
