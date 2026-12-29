@@ -66,7 +66,7 @@ export function taoTroChoi(X) {
             if (!g.m && online(g)) { delete choMay[tc]; continue } const lai = b.ghe.find(q => !q.m && online(q)); if (!lai || lai.k !== toi() || lai.s !== phien || dangGhi) continue
             const c = choMay[tc]?.v === b.v ? choMay[tc] : (choMay[tc] = { v: b.v, luc: Math.max(Date.now(), xem === tc ? chieu : 0) + (tc === 'lat' ? 1300 : tc === 'ngua' ? 700 : 1000) * TOC }); if (Date.now() >= c.luc) { delete choMay[tc]; di(tc, b, b.van.luot, TRO[tc].may(b.van, 0.2)) }
         }
-        chip.hidden = !moi || !man.hidden || !X.san(); if (moi) { chip.textContent = moi[1]; chip.dataset.tc = moi[0] } if (!man.hidden) capNhat()
+        chip.hidden = !moi || !man.hidden || !X.san() || !X.duoc(); if (moi) { chip.textContent = moi[1]; chip.dataset.tc = moi[0] } if (!man.hidden) capNhat()
     }
     /* Nói chuyện bằng hình */
     function noi(c) { bong.set(toi(), { c, luc: Date.now(), l: 0 }); p()?.ghiGop('d/don/d2/noi', { [toi()]: JSON.stringify({ c, l: Math.round(nay()) }) }).catch(() => { }); capNhat() }
@@ -131,7 +131,7 @@ export function taoTroChoi(X) {
         if (!xem) return datRuot('sanh', veSanh()); if (dangLuat) return datRuot('luat', [...LUAT[xem].map(c => h('p', '', c)), nut('Hiểu rồi', 'tc-nut chinh', () => { dangLuat = false; dau = ''; capNhat() })])
         if (b.tt === 'choi' || b.tt === 'xong') veBan(xem, b); else datRuot('cho', veCho(xem, b))
     }
-    function mo(tc = null) { if (!X.san()) return; if (man.hidden) X.khiMo?.(); xem = TRO[tc] ? tc : null; dangLuat = false; chonO = null; chieu = 0; dau = ''; if (xem) daThay[xem] = doc(xem); man.hidden = false; chip.hidden = true; veDau(); capNhat() }
+    function mo(tc = null) { if (!X.san() || X.khoaMo()) return; if (man.hidden) X.khiMo?.(); xem = TRO[tc] ? tc : null; dangLuat = false; chonO = null; chieu = 0; dau = ''; if (xem) daThay[xem] = doc(xem); man.hidden = false; chip.hidden = true; veDau(); capNhat() }
     /* Đóng là rời bàn luôn, máy chơi nốt cho người còn lại. Đang gửi dở nước đi thì đợi gửi xong rồi rời */
     async function roiHet() { for (let lan = 0; lan < 30 && man.hidden; lan++) { const ds = Object.keys(TRO).filter(tc => gheToi(doc(tc)) >= 0); if (!ds.length) return; for (const tc of ds) { const b = doc(tc); boQua.add(b.id); await roi(tc) } await new Promise(f => setTimeout(f, 200)) } }
     function dong() { man.hidden = true; xem = null; X.khiDong?.(); return roiHet() }

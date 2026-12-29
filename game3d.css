@@ -139,3 +139,17 @@ body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellips
 .gui-don:active{transform:scale(.97)}.game #don .gui-don+.than-don{margin-top:7px}
 .xu-bay{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#ffc928;border:2px solid #9a6410;box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){.gui-don.sang::after{animation:none}}
+
+/* Nút chưa mở: mờ, có ổ khoá và cấp mở. Chữ vẫn đậm cho dễ đọc */
+.khoa-nut{position:relative}.khoa-nut svg,.khoa-nut>span{filter:grayscale(.85);opacity:.45}.khoa-nut::before{content:'🔒';position:absolute;z-index:1;right:2px;top:0;font-size:13px;line-height:1.2;text-shadow:none}
+.game .tabs button.khoa-nut,.game .tabcon button.khoa-nut{background:#efe3df;color:#7a5564}.game #cu button.khoa-nut{background:#f1e6e2;border-color:#dcc6c6;color:#7a5564}.game #zoom .khoa-nut b{background:#8d6a77}.game #zoom .khoa-nut>span{opacity:.6}#z-cho[hidden]{display:none!important}
+.game #don .dau-don.khoa-nut{padding-left:30px;background:#f1e6e2;border-color:#dcc6c6;color:#7a5564}.game #don .dau-don.khoa-nut::before{left:10px;right:auto;top:50%;transform:translateY(-50%)}.dau-don.khoa-nut em{margin-left:auto;font-style:normal;font-weight:700}
+.trong .muc.khoa{background:#efe3df;color:#7a5564}
+/* Hướng dẫn: vòng sáng, mũi tên, ô chữ. Chạm xuyên qua được, trừ các nút trong ô chữ */
+#hd{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none;font-family:'Be Vietnam Pro',sans-serif}#hd>*{position:absolute;left:0;top:0;box-sizing:border-box}#hd[hidden],#hd [hidden]{display:none!important}
+.hd-vong{border:4px solid #ffd54a;box-shadow:0 0 0 200vmax rgb(70 25 45/.34),0 0 18px 4px rgb(255 213 74/.75)}
+.hd-mui{width:38px;height:38px}.hd-mui svg{display:block;width:38px;height:38px;animation:hd-nhun .8s ease-in-out infinite alternate}@keyframes hd-nhun{from{transform:translateY(-5px)}to{transform:translateY(3px)}}
+.hd-chu{width:min(276px,calc(100vw - 24px));padding:11px 13px 10px;border:3px solid #ffd54a;border-radius:20px;background:#fffaf5;color:#5c2f40;box-shadow:0 4px 14px rgb(70 25 45/.35)}.hd-chu p{margin:0;font-size:16px;line-height:1.4;font-weight:600}.hd-dem{float:right;margin:0 0 2px 8px;font-size:13px;line-height:22px;color:#9a5a70}.hd-dem:empty{display:none}
+.hd-nut{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;margin-top:8px}.hd-nut button{min-height:40px;padding:4px 14px;border:0;border-radius:14px;background:#f3dad6;color:#5c2f40;font:700 14px/1.2 'Be Vietnam Pro',sans-serif;pointer-events:auto;touch-action:manipulation;cursor:pointer}.hd-nut .hd-tiep{background:#3f7d2b;color:#fff}
+@media (prefers-reduced-motion:reduce){.hd-mui svg{animation:none}}
+.mo-moi{display:grid;gap:7px;margin:0 0 10px}.mo-moi>div{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:9px;align-items:center;padding:7px 10px;border-radius:15px;background:#fff;color:var(--man)}.mo-moi .bt{grid-row:1/3;text-align:center}.mo-moi b{font-size:16px}.mo-moi small{font-size:13px;font-weight:500;color:#7a4a5c}

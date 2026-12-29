@@ -29,12 +29,12 @@ export function taoCho(X) {
     async function chuan() { if (canh) return; dungCanh(); await nghi(10); for (const [i, k] of KHACH.entries()) { dungKhach(k); if (i % 3 === 2) await nghi(10) } if (!t.nhe) DI_DAO.forEach(dungDao); await nghi(10); r.compile(canh, cam) }
     /* Đi và về */
     async function vao() {
-        if (oCho || dangDi || !X.duocDi()) return; dangDi = true; const man = $('man-cho'); man.textContent = 'Đang ra phố…'; man.hidden = false; await nghi(40)
+        if (oCho || dangDi || !X.duocDi() || X.khoaMo('pho')) return; dangDi = true; const man = $('man-cho'); man.textContent = 'Đang ra phố…'; man.hidden = false; await nghi(40)
         try { await chuan(); X.dap(); traiCu = { x: toi.x, z: toi.z, g: toi.g }; oCho = true; Object.assign(toi, VAO, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.add('o-cho'); not(523, 0.12, 0, 'triangle', 0.12, 784); if (!t.daCho) { t.daCho = 1; luu(); } } catch (e) { console.error(e); tin('Chưa ra phố được, thử lại nhé') } finally { man.hidden = true; dangDi = false }
     }
     function ve() { if (!oCho || dangDi) return; oCho = false; Object.assign(toi, traiCu, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.remove('o-cho'); X.dongBang(); not(784, 0.12, 0, 'triangle', 0.12, 523) }
     /* Mở tiệm */
-    const mo = k => { toi.dich = null; if (k === 'nongsan') return X.moCho(); if (k === 'quanao') return moQuanAo(); if (k === 'thucung') return moThuCung(); const g = window.NT?.TROCHOI; g?.mo ? g.mo() : tin('Casino sắp mở, quay lại sau nhé') }
+    const mo = k => { toi.dich = null; if (k === 'nongsan') return X.moCho(); if (k === 'quanao') return X.khoaMo('quanao') || moQuanAo(); if (k === 'thucung') return moThuCung(); const g = window.NT?.TROCHOI; g?.mo ? g.mo() : tin('Casino sắp mở, quay lại sau nhé') }
     function tra(g) { if (t.xu < g) return tin(`Cần ${so(g)} xu, bạn chưa đủ`), false; t.xu -= g; hienSo(); luu(); reo(); return true }
     const the = (hinh, ten, dong, lop, f) => { const b = h('button', lop, hinh, ten, h('small', '', dong)); b.onclick = f; return b }
     let xemThu = 'cho', nhomDo = 'doMac'; const xemDo = {}
@@ -53,7 +53,7 @@ export function taoCho(X) {
     function moQuanAo(n = nhomDo) {
         nhomDo = n; const nv = t.nv, ds = Object.keys(DO_MUA[n]), v = xemDo[n] ??= ds[0], [, , ten] = NHOM[n], co = coDoMac(nv, n, v), mac = nv[n] === v, g = giaDo(n, v), soi = q => ({ ...nv, ...(n === 'kieuToc' ? { kieuMu: 'khong' } : {}), ...khoac(nv, n, q) }), dat = () => { Object.assign(nv, khoac(nv, n, v)); X.doiNv(); luu(); moQuanAo() }
         moBang('Tiệm quần áo', h('div', 'nhomcon bon', ...Object.entries(NHOM).map(([k, [bt, chu]]) => X.nutTab(bt, chu, k === n, () => { not(620, 0.07); moQuanAo(k) }))),
-            khungXem(anh(hinhNv(soi(v), GOC[n])), ten[v], mac ? 'Bạn đang mặc' : co ? 'Đã là của bạn' : `Giá ${so(g)} xu`, mac ? nut('Đổi màu', 'muc', X.moTao) : co ? nut('Mặc vào', 'muc xanh', dat) : nut(`Mua ${so(g)} xu`, 'muc xanh', () => { if (!tra(g)) return; nv.co = [...(nv.co || []), n + ':' + v]; dat() })),
+            khungXem(anh(hinhNv(soi(v), GOC[n])), ten[v], mac ? 'Bạn đang mặc' : co ? 'Đã là của bạn' : `Giá ${so(g)} xu`, mac ? nut('Đổi màu', 'muc', X.moTao) : co ? nut('Mặc vào', 'muc xanh', dat) : nut(`Mua ${so(g)} xu`, 'muc xanh', () => { if (X.khoaMo('quanao') || !tra(g)) return; nv.co = [...(nv.co || []), n + ':' + v]; dat() })),
             h('div', 'luoi ba', ...ds.map(q => the(anh(hinhNv(soi(q), GOC[n])), ten[q], nv[n] === q ? 'Đang mặc' : coDoMac(nv, n, q) ? 'Đã có' : so(giaDo(n, q)) + ' xu', q === v ? 'chon' : '', () => { xemDo[n] = q; not(620, 0.07); moQuanAo() }))), h('p', '', 'Mua rồi là của riêng bạn. Đồ có sẵn vẫn miễn phí.'), nut('Mở tủ đồ của bạn', 'muc', X.moTao))
     }
     /* Chiều cao để nhảy: đo từ hình thật của cả khu phố, bỏ qua dây cờ treo cao. Khách và các tiệm thì không nhảy qua */

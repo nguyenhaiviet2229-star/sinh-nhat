@@ -1,4 +1,26 @@
 // Luật chơi: tiền tính bằng xu, thời gian lớn tính bằng phút thật (tắt game cây vẫn lớn)
+/* Tính năng nào mở ở cấp mấy: chỉ cần sửa số cap ở đây. Từng loại cây, con vật, món ăn, đồ trang trí có cấp riêng, thấp hơn cấp của tính năng chứa nó thì tự nâng lên cho bằng */
+export const MO = {
+    ruong: { ten: 'Trồng cây và bán hàng', ta: 'Gieo hạt, tưới, hái rồi bán lấy xu', bt: '🥕', cap: 1 },
+    don: { ten: 'Đơn hàng', ta: 'Gom đủ đồ khách cần, bấm Gửi đơn là có nhiều xu', bt: '📋', cap: 2 },
+    dat: { ten: 'Mua thêm đất', ta: 'Chạm bãi cỏ trống để mở thêm ruộng', bt: '🟫', cap: 3 },
+    nuoi: { ten: 'Chuồng và vật nuôi', ta: 'Mua chuồng, nuôi con vật lấy trứng, thịt', bt: '🐔', cap: 3 },
+    bep: { ten: 'Nấu ăn', ta: 'Nấu nông sản thành món ăn', bt: '🍳', cap: 4 },
+    cayqua: { ten: 'Cây ăn quả', ta: 'Trồng một lần, hái quả nhiều lần', bt: '🌳', cap: 4 },
+    pho: { ten: 'Ra phố, tiệm nông sản', ta: 'Mang món ăn ra phố bán giá cao', bt: '🏪', cap: 5 },
+    voi: { ten: 'Vòi tưới tự động', ta: 'Ruộng tự tưới, khỏi phải tưới tay', bt: '💧', cap: 5 },
+    trangtri: { ten: 'Trang trí, xây dựng', ta: 'Rào, đèn, hoa, nhà, đặt đâu tuỳ bạn', bt: '🪴', cap: 6 },
+    xe: { ten: 'Máy cày', ta: 'Làm 9 ô ruộng một lượt', bt: '🚜', cap: 7 },
+    ao: { ten: 'Ao cá', ta: 'Thả cá giống, cho ăn, lớn thì vớt', bt: '🐟', cap: 8 },
+    quanao: { ten: 'Tiệm quần áo', ta: 'Tiệm ở phố, mua đồ mới cho nhân vật', bt: '👗', cap: 8 },
+    nangcap: { ten: 'Nâng cấp, phân bón', ta: 'Mua phân bón, dụng cụ xịn ở Cửa hàng', bt: '⛏️', cap: 9 },
+    pet: { ten: 'Thú cưng', ta: 'Tiệm ở phố, đón thú cưng đi cùng bạn', bt: '🐶', cap: 10 },
+    casino: { ten: 'Casino', ta: 'Chơi trò chơi cùng cả nhà ở phố', bt: '🎲', cap: 12 },
+}
+// Bài hướng dẫn và tính năng của nó, hiện theo đúng thứ tự này. Tên bài đã xem được ghi vào nv.hd nên đừng đổi tên cũ
+export const HD = { gieo: 'ruong', ban: 'ruong', don: 'don', dat: 'dat', nuoi: 'nuoi', bep: 'bep', cayqua: 'cayqua', pho: 'pho', voi: 'voi', trangtri: 'trangtri', xe: 'xe', ao: 'ao', quanao: 'quanao', nangcap: 'nangcap', pet: 'pet', casino: 'casino' }
+export const sachHd = ds => Array.isArray(ds) ? Object.keys(HD).filter(k => ds.includes(k)) : []
+const nangCap = (ds, k) => { for (const d of ds) d.cap = Math.max(d.cap, MO[k].cap) }
 export const CAY = {
     xalach: { gia: 0, ban: 2, phut: 0.6, xp: 1, cap: 1 }, carot: { gia: 6, ban: 10, phut: 1.5, xp: 1, cap: 1 }, cucai: { gia: 6, ban: 12, phut: 2.5, xp: 1, cap: 1 },
     dau: { gia: 9, ban: 18, phut: 4, xp: 2, cap: 2 }, khoaitay: { gia: 9, ban: 20, phut: 5, xp: 2, cap: 2 }, luami: { gia: 12, ban: 27, phut: 7, xp: 2, cap: 3 }, hanhtay: { gia: 15, ban: 34, phut: 9, xp: 2, cap: 3 },
@@ -9,13 +31,14 @@ export const CAY = {
     vietquat: { gia: 105, ban: 235, phut: 90, xp: 10, cap: 24 }, hoahong: { gia: 160, ban: 360, phut: 150, xp: 13, cap: 27 }, nho: { gia: 290, ban: 650, phut: 300, xp: 18, cap: 30 }, thanhlong: { gia: 115, ban: 259, phut: 100, xp: 12, cap: 33 }, mia: { gia: 245, ban: 550, phut: 240, xp: 18, cap: 36 },
     nam: { gia: 75, ban: 170, phut: 60, xp: 10, cap: 40 }, bapcaitim: { gia: 335, ban: 755, phut: 360, xp: 24, cap: 44 }, sen: { gia: 290, ban: 655, phut: 300, xp: 23, cap: 48 }, bivang: { gia: 430, ban: 970, phut: 480, xp: 29, cap: 49 }, carotvang: { gia: 345, ban: 775, phut: 360, xp: 25, cap: 50 },
 }
-export const QUA = { tao: { ten: 'Táo', ban: 6, phut: 4, xp: 1, gia: 150, cap: 1, mau: '#ee2f22', la: '#58a832' }, cam: { ten: 'Cam', ban: 10, phut: 7, xp: 2, gia: 300, cap: 3, mau: '#ff9a1f', la: '#7cbf3a' },
+export const QUA = { tao: { ten: 'Táo', ban: 6, phut: 4, xp: 1, gia: 150, cap: 4, mau: '#ee2f22', la: '#58a832' }, cam: { ten: 'Cam', ban: 10, phut: 7, xp: 2, gia: 300, cap: 4, mau: '#ff9a1f', la: '#7cbf3a' },
     dao: { ten: 'Đào', ban: 19, phut: 14, xp: 3, gia: 600, cap: 7, mau: '#ff9a86', la: '#5fae4a' }, luu: { ten: 'Lựu', ban: 36, phut: 28, xp: 5, gia: 1400, cap: 13, mau: '#c8203c', la: '#4f9f3a' }, trung: { ten: 'Trứng gà', ban: 12, xp: 1 }, namcuc: { ten: 'Nấm rừng', ban: 12, xp: 1 }, sua: { ten: 'Sữa bò', ban: 100, xp: 8 }, thitheo: { ten: 'Thịt heo', ban: 22, xp: 2 },
     trungvit: { ten: 'Trứng vịt', ban: 22, xp: 2 }, longtho: { ten: 'Lông thỏ', ban: 50, xp: 4 }, len: { ten: 'Cuộn len', ban: 135, xp: 10 }, suade: { ten: 'Sữa dê', ban: 250, xp: 14 }, mat: { ten: 'Mật ong', ban: 360, xp: 15 }, trungda: { ten: 'Trứng đà điểu', ban: 1100, xp: 30 }, longcong: { ten: 'Lông công', ban: 2200, xp: 45 } }
 export const CAY_TOI_DA = 20, laCay = k => !!QUA[k]?.gia
-export const NUOI = { ga: { ten: 'Gà', bt: '🐔', sp: 'trung', giaCon: 40, max: 8, gia: 2, ngay: 1, giaChuong: 50, cap: 2 }, heo: { ten: 'Heo', bt: '🐷', sp: 'namcuc', sp2: 'thitheo', giaCon: 90, max: 6, gia: 6, ngay: 3, giaChuong: 200, cap: 3 }, bo: { ten: 'Bò', bt: '🐮', sp: 'sua', giaCon: 320, max: 5, gia: 15, ngay: 5, giaChuong: 900, cap: 6 },
-    vit: { ten: 'Vịt', bt: '🦆', sp: 'trungvit', giaCon: 110, max: 6, gia: 3, ngay: 1, giaChuong: 300, cap: 4 }, tho: { ten: 'Thỏ', bt: '🐰', sp: 'longtho', giaCon: 180, max: 6, gia: 8, ngay: 2, giaChuong: 500, cap: 5 }, cuu: { ten: 'Cừu', bt: '🐑', sp: 'len', giaCon: 600, max: 5, gia: 20, ngay: 4, giaChuong: 2000, cap: 9 },
+export const NUOI = { ga: { ten: 'Gà', bt: '🐔', sp: 'trung', giaCon: 40, max: 8, gia: 2, ngay: 1, giaChuong: 50, cap: 3 }, heo: { ten: 'Heo', bt: '🐷', sp: 'namcuc', sp2: 'thitheo', giaCon: 90, max: 6, gia: 6, ngay: 3, giaChuong: 200, cap: 4 }, bo: { ten: 'Bò', bt: '🐮', sp: 'sua', giaCon: 320, max: 5, gia: 15, ngay: 5, giaChuong: 900, cap: 7 },
+    vit: { ten: 'Vịt', bt: '🦆', sp: 'trungvit', giaCon: 110, max: 6, gia: 3, ngay: 1, giaChuong: 300, cap: 5 }, tho: { ten: 'Thỏ', bt: '🐰', sp: 'longtho', giaCon: 180, max: 6, gia: 8, ngay: 2, giaChuong: 500, cap: 6 }, cuu: { ten: 'Cừu', bt: '🐑', sp: 'len', giaCon: 600, max: 5, gia: 20, ngay: 4, giaChuong: 2000, cap: 9 },
     de: { ten: 'Dê', bt: '🐐', sp: 'suade', giaCon: 1200, max: 5, gia: 35, ngay: 5, giaChuong: 4000, cap: 12 }, ong: { ten: 'Ong', bt: '🐝', sp: 'mat', giaCon: 1900, max: 6, gia: 45, ngay: 3, giaChuong: 7000, cap: 15 }, dadieu: { ten: 'Đà điểu', bt: '🪶', sp: 'trungda', giaCon: 5500, max: 4, gia: 130, ngay: 6, giaChuong: 14000, cap: 20 }, cong: { ten: 'Công', bt: '🦚', sp: 'longcong', giaCon: 10500, max: 4, gia: 250, ngay: 7, giaChuong: 32000, cap: 27 } }
+nangCap(Object.values(NUOI), 'nuoi'); nangCap(Object.values(QUA).filter(d => d.gia), 'cayqua')
 // Nuôi tính theo ngày trong game, mỗi ngày 10 phút thật
 export const NGAY_PHUT = 7; for (const d of Object.values(NUOI)) d.phut = d.ngay * NGAY_PHUT
 export const CAP_CUOI = 50, canXp = n => Math.round(30 * n ** 1.4), TUOI_BOT = 0.35, KHOA = 'nt3d'
@@ -33,11 +56,13 @@ export const TEN_GAME = 'Nông Trại Thị Cà'
 export const BAN_DO = { x0: -52, x1: 58, z0: -58, z1: 46 }, DAT = { max: 200, dau: 16, moiCap: 4, gia: n => Math.round((100 + 10 * n + 0.35 * n * n + 0.004 * n ** 3) / 10) * 10 }
 export const GIA_VOI = 50
 // Cá nuôi trong ao: mua cá giống, cho ăn, lớn thì vớt
-export const TRAI_CA = { gia: 300, cap: 3 }, CHO_AO = 8, AN_CA = 2
+// capCu: cấp mở của bản trước, chỉ dùng cho trại đã có ao từ hồi đó
+export const TRAI_CA = { gia: 300, cap: MO.ao.cap }, CHO_AO = 8, AN_CA = 2
 export const CA = {
-    caro: { ten: 'Cá rô', bt: '🐟', giong: 4, phut: 3, ban: 12, xp: 1, cap: 1, mau: '#8fa3a8' }, catre: { ten: 'Cá trê', bt: '🐡', giong: 9, phut: 6, ban: 22, xp: 2, cap: 2, mau: '#6b5a4a' }, cachep: { ten: 'Cá chép', bt: '🐠', giong: 18, phut: 12, ban: 40, xp: 3, cap: 4, mau: '#ff7a2a' },
-    cahoi: { ten: 'Cá hồi', bt: '🍣', giong: 45, phut: 30, ban: 95, xp: 6, cap: 8, mau: '#f08a78' }, cavang: { ten: 'Cá vàng', bt: '✨', giong: 170, phut: 90, ban: 300, xp: 12, cap: 15, mau: '#ffc928' },
+    caro: { ten: 'Cá rô', bt: '🐟', giong: 4, phut: 3, ban: 12, xp: 1, cap: 8, capCu: 1, mau: '#8fa3a8' }, catre: { ten: 'Cá trê', bt: '🐡', giong: 9, phut: 6, ban: 22, xp: 2, cap: 8, capCu: 2, mau: '#6b5a4a' }, cachep: { ten: 'Cá chép', bt: '🐠', giong: 18, phut: 12, ban: 40, xp: 3, cap: 8, capCu: 4, mau: '#ff7a2a' },
+    cahoi: { ten: 'Cá hồi', bt: '🍣', giong: 45, phut: 30, ban: 95, xp: 6, cap: 8, capCu: 8, mau: '#f08a78' }, cavang: { ten: 'Cá vàng', bt: '✨', giong: 170, phut: 90, ban: 300, xp: 12, cap: 15, mau: '#ffc928' },
 }
+nangCap(Object.values(CA), 'ao')
 // Đơn hàng: tồn tại đúng một ngày trong game, càng lên cấp càng khó và trả càng hậu
 export const DON = { phut: NGAY_PHUT, themCap: 0.01, xuCap: 5, bac: [{ ten: 'đồng', bt: '🥉', tu: 1, nhan: 1.1 }, { ten: 'bạc', bt: '🥈', tu: 8, nhan: 1.2 }, { ten: 'vàng', bt: '🥇', tu: 20, nhan: 1.3 }] }
 export const CB = {
@@ -57,6 +82,8 @@ export const CB = {
     lau: { ten: 'Lẩu thịt cá', bt: '🫕', can: { thitheo: 3, cahoi: 2, bapcai: 2, namcuc: 2 }, phut: 15, ban: 650, xp: 20, cap: 16 }, cahap: { ten: 'Cá hồi hấp đậu', bt: '🍱', can: { cahoi: 3, dauhalan: 3 }, phut: 18, ban: 690, xp: 26, cap: 22 }, mamco: { ten: 'Mâm cỗ Thị Cà', bt: '🍽️', can: { thitheo: 5, cahoi: 3, bapcaitim: 1 }, phut: 30, ban: 1610, xp: 58, cap: 44 },
     nuocnho: { ten: 'Nước nho', bt: '🍇', can: { nho: 3 }, phut: 30, ban: 2690, xp: 48, cap: 30 }, nuocmia: { ten: 'Nước mía', bt: '🥤', can: { mia: 2 }, phut: 20, ban: 1530, xp: 35, cap: 36 },
 }
+// Món nào cũng mở sau khi mở bếp và sau mọi nguyên liệu của nó
+nangCap(Object.values(CB), 'bep'); for (const d of Object.values(CB)) for (const m in d.can) d.cap = Math.max(d.cap, (CAY[m] || CA[m] || (QUA[m].gia ? QUA[m] : Object.values(NUOI).find(n => n.sp === m || n.sp2 === m))).cap)
 // Nấu ăn chia theo nhóm, mỗi món nằm trong đúng một nhóm
 export const NHOM_BEP = {
     nuoc: { ten: 'Nước ép', bt: '🧃', mon: ['nuoctao', 'nuoccam', 'sinhto', 'nuocluu', 'nuocnho', 'nuocmia'] }, banh: { ten: 'Bánh', bt: '🥐', mon: ['banhmi', 'bapno', 'banhbao', 'banhbi', 'banhmat', 'banhkem'] },
@@ -78,7 +105,7 @@ export const NANG = {
 }
 export const giaNang = (k, bac) => Math.round(NANG[k].gia * 2.4 ** bac / 10) * 10
 // Thú cưng đi theo người: từ cấp CAP_PET mới mua được, ai có sẵn thì vẫn dùng. Con nào muốn mở muộn hơn thì đặt cap riêng cao hơn
-export const CAP_PET = 10
+export const CAP_PET = MO.pet.cap
 export const PET = { cho: { ten: 'Chó Shiba', bt: '🐶', gia: 600, cap: CAP_PET }, meo: { ten: 'Mèo mướp', bt: '🐱', gia: 600, cap: CAP_PET }, vit: { ten: 'Vịt con', bt: '🐥', gia: 1200, cap: CAP_PET }, tho: { ten: 'Thỏ trắng', bt: '🐰', gia: 1500, cap: CAP_PET }, canhcut: { ten: 'Cánh cụt', bt: '🐧', gia: 3000, cap: CAP_PET }, cao: { ten: 'Cáo nhỏ', bt: '🦊', gia: 4500, cap: CAP_PET }, gautruc: { ten: 'Gấu trúc', bt: '🐼', gia: 9000, cap: CAP_PET }, rong: { ten: 'Rồng con', bt: '🐲', gia: 20000, cap: CAP_PET } }
 // Đồ mới bán bằng xu ở tiệm quần áo. Kiểu nào không có trong bảng này thì miễn phí
 export const DO_MUA = { kieuToc: { nam: 800, song: 1200, haiduoi: 1500 }, doMac: { aodai: 2500, gaubong: 3000, sieunhan: 4000, congchua: 6000 }, kieuMu: { taimeo: 800, ech: 1200, noel: 1500, phuthuy: 2200 }, kieuGiay: { depbong: 600, canh: 1800 } }
@@ -93,4 +120,4 @@ export const DANH = [
     ['cau', 10, 'Người nuôi cá', 150], ['cau', 100, 'Vua ao cá', 1500], ['don', 5, 'Giao hàng chăm chỉ', 250], ['don', 50, 'Cả làng yêu quý', 3000], ['bep', 5, 'Đầu bếp tập sự', 250], ['bep', 60, 'Siêu đầu bếp', 3500], ['dat', 1, 'Mở mang bờ cõi', 500], ['dat', 100, 'Địa chủ Thị Cà', 10000], ['xu', 10000, 'Hũ tiền đầy', 500], ['xu', 1000000, 'Triệu phú nông trại', 20000],
 ]
 // Sang mùa mới: giữ hình dáng, còn quần áo mua bằng xu và thú cưng thì về đồ mặc định
-export const nvSangVu = nv => { const r = { ...NV0, ...nv, co: [], pet: '' }; for (const k in DO_MUA) if (giaDo(k, r[k])) r[k] = NV0[k]; return r }
+export const nvSangVu = nv => { const r = { ...NV0, ...nv, co: [], pet: '', hd: [] }; for (const k in DO_MUA) if (giaDo(k, r[k])) r[k] = NV0[k]; return r }
