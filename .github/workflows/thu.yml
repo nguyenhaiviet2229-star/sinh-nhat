@@ -119,9 +119,9 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: ket-qua-bon, path: ket-qua, retention-days: 3 }
-  moi:
+  moi1:
     runs-on: ubuntu-latest
-    timeout-minutes: 11
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -132,10 +132,50 @@ jobs:
       - run: node cong-cu/dong.mjs "$PWD/" "$PWD/ban-chay/" && mkdir -p ket-qua
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 25 }
-      - run: CHROME="$(which google-chrome)" timeout 420 npx -y firebase-tools emulators:exec --project demo-nt --only auth,database "node --experimental-eventsource cong-cu/thu-ban-moi.mjs ban-chay ket-qua" 2>&1 | tee ket-qua/ketqua-moi.txt; test ${PIPESTATUS[0]} -eq 0
+      - run: PHAN=1 CHROME="$(which google-chrome)" timeout 300 npx -y firebase-tools emulators:exec --project demo-nt --only auth,database "node --experimental-eventsource cong-cu/thu-ban-moi.mjs ban-chay ket-qua" 2>&1 | tee ket-qua/ketqua-moi1.txt; test ${PIPESTATUS[0]} -eq 0
         shell: bash
       - if: always()
         run: sleep 1; rm -rf ket-qua/hoso-* || true
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: ket-qua-moi, path: ket-qua, retention-days: 3 }
+        with: { name: ket-qua-moi1, path: ket-qua, retention-days: 3 }
+  moi2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: 0d322b42cfabfa9a12ac1e59fcf23254bd5ed978, path: cu }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: cong-cu/package-lock.json }
+      - run: npm ci --prefix cong-cu
+      - run: node cong-cu/dong.mjs "$PWD/" "$PWD/ban-chay/" && mkdir -p ket-qua
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25 }
+      - run: PHAN=2 CHROME="$(which google-chrome)" timeout 300 npx -y firebase-tools emulators:exec --project demo-nt --only auth,database "node --experimental-eventsource cong-cu/thu-ban-moi.mjs ban-chay ket-qua" 2>&1 | tee ket-qua/ketqua-moi2.txt; test ${PIPESTATUS[0]} -eq 0
+        shell: bash
+      - if: always()
+        run: sleep 1; rm -rf ket-qua/hoso-* || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ket-qua-moi2, path: ket-qua, retention-days: 3 }
+  moi3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: 0d322b42cfabfa9a12ac1e59fcf23254bd5ed978, path: cu }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: cong-cu/package-lock.json }
+      - run: npm ci --prefix cong-cu
+      - run: node cong-cu/dong.mjs "$PWD/" "$PWD/ban-chay/" && mkdir -p ket-qua
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25 }
+      - run: PHAN=3 CHROME="$(which google-chrome)" timeout 300 npx -y firebase-tools emulators:exec --project demo-nt --only auth,database "node --experimental-eventsource cong-cu/thu-ban-moi.mjs ban-chay ket-qua" 2>&1 | tee ket-qua/ketqua-moi3.txt; test ${PIPESTATUS[0]} -eq 0
+        shell: bash
+      - if: always()
+        run: sleep 1; rm -rf ket-qua/hoso-* || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ket-qua-moi3, path: ket-qua, retention-days: 3 }

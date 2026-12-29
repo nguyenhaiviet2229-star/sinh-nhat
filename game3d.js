@@ -506,7 +506,7 @@ const vaoGame = () => { moTieng(); t.donMo = false; $('mo').hidden = true; choi 
 $('vao').onclick = vaoGame; $('mo-luu').textContent = MANG_NET.nha ? '' : luuDuoc ? 'Bản này chỉ lưu trong trình duyệt đang chơi.' : 'Trình duyệt này không cho lưu.'
 /* Vào bằng tên: tên đã có thì lấy lại nhân vật cũ, tên mới thì tạo nhân vật. Mất mạng vẫn vào được, có mạng thì tự nối lại */
 function nhapTen() {
-    const o = h('input', 'ten-nv'), n = $('vao'), nhan = c => { $('mo-luu').textContent = c }, docK = (k, m) => { try { return JSON.parse(localStorage.getItem(k)) ?? m } catch { return m } }, nho = docK('nt3d-nv', {}); let dangVao = false; dangNhap = () => dangVao || !$('mo').hidden && document.activeElement === o && o.value !== docK('nt3d-ten', '')
+    const o = h('input', 'ten-nv'), n = $('vao'), nhan = c => { $('mo-luu').textContent = c }, docK = (k, m) => { try { return JSON.parse(localStorage.getItem(k)) ?? m } catch { return m } }, nho = docK('nt3d-nv', {}); let dangVao = false; dangNhap = () => !$('mo').hidden && (dangVao || document.activeElement === o && o.value !== docK('nt3d-ten', ''))
     Object.assign(o, { maxLength: 20, autocomplete: 'off', spellcheck: false, enterKeyHint: 'go', placeholder: 'Nhập tên của bạn', value: docK('nt3d-ten', '') }); o.setAttribute('aria-label', 'Tên của bạn'); n.before(o); $('mo-chu').textContent = 'Bạn tên là gì?'
     nhan(MANG_NET.traiThu ? 'Nông trại thử: có sẵn 999 triệu xu và cấp cao nhất, không dính tới nông trại thật.' : 'Tên cũ thì lấy lại nhân vật cũ, tên mới thì tạo nhân vật mới.')
     const vao = async () => {
