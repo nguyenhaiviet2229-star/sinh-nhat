@@ -2,8 +2,8 @@
 import { T, ng, datHat, vl, HT, VL, luoi, cau, hop, tru, ong, tien, nhom, thanh, hoaTiet } from './chung.js'
 import * as C from './cay.js'
 export const GIO = {
-    som: { tren: '#7fb4e2', giua: '#bfdcee', chan: '#ffe4dc', may: '#ffeef0', may2: '#f3c4cc', nui: '#b9cfc4', nang: '#ffdcbc', manh: 2.9, troi: '#eef0f6', dat: '#9aa873', phu: 1.3, huong: [13, 9, 8], suong: '#f8e3de' },
-    sang: { tren: '#5aa5e0', giua: '#a5d3ef', chan: '#fdeaec', may: '#fff6f6', may2: '#f6cfd8', nui: '#a8c8b4', nang: '#fff0d8', manh: 3.3, troi: '#e6f1fa', dat: '#9aae74', phu: 1.3, huong: [-9, 14, 8], suong: '#eef0ec' },
+    som: { tren: '#6a9cc8', giua: '#a5c5d9', chan: '#f0cdc3', may: '#f2dcdf', may2: '#dcaab4', nui: '#b9cfc4', nang: '#ffdcbc', manh: 2.9, troi: '#eef0f6', dat: '#9aa873', phu: 1.3, huong: [13, 9, 8], suong: '#e0cac4' },
+    sang: { tren: '#4a8fc6', giua: '#8dbddb', chan: '#efd3d6', may: '#f3e4e5', may2: '#dfb3bf', nui: '#a8c8b4', nang: '#fff0d8', manh: 3.3, troi: '#e6f1fa', dat: '#9aae74', phu: 1.3, huong: [-9, 14, 8], suong: '#d6dcd2' },
     chieu: { tren: '#8089c4', giua: '#c9a3c8', chan: '#ffc0ae', may: '#ffd3c8', may2: '#e79aa8', nui: '#c09ab0', nang: '#ffc090', manh: 3.5, troi: '#ecd3e0', dat: '#a58a6a', phu: 1.55, huong: [-14, 7, 7], suong: '#f0bdb4' },
     dem: { tren: '#141336', giua: '#2b2656', chan: '#5b4a7c', may: '#4b416f', may2: '#2d2850', nui: '#383460', nang: '#a9b4f0', manh: 1.05, troi: '#7a78bc', dat: '#2f3a48', phu: 0.95, huong: [8, 13, -5], suong: '#3a3560' },
 }
