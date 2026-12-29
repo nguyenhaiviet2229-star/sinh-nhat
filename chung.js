@@ -16,6 +16,10 @@ export function hoaTiet(w, h, ve, lapX = 1, lapY = 1, mauSac = true) {
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h; ve(cv.getContext('2d'), w, h)
     const t = new T.CanvasTexture(cv); if (mauSac) t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(lapX, lapY); t.anisotropy = 8; return t
 }
+/* Ảnh vân vẽ sẵn trong thư mục vat (cong-cu/ve-vat.py). Tải lỗi thì dùng màu trơn, game vẫn chạy */
+const VAT = {}, taiVat = new T.TextureLoader(); await Promise.race([Promise.all(['go', 'san', 'tuong', 'chan', 'dat', 'nen', 'da', 'vo', 'ngoi'].map(async k => { try { const [map, normalMap] = await Promise.all([taiVat.loadAsync(`vat/${k}.webp`), taiVat.loadAsync(`vat/${k}-n.webp`)]); map.colorSpace = T.SRGBColorSpace; for (const t of [map, normalMap]) { t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4 } VAT[k] = { map, normalMap } } catch { } })), new Promise(f => setTimeout(f, 12000))])
+export const boVat = (k, x = 1, y = 1) => { const v = VAT[k]; if (!v) return null; const f = t => { const q = t.clone(); q.repeat.set(x, y); return q }; return { map: f(v.map), normalMap: f(v.normalMap) } }
+export const vatThat = (k, x = 1, y = 1, them = {}, mau = '#ccc') => { const v = boVat(k, x, y); return new T.MeshStandardMaterial(v ? { ...v, ...them } : { ...them, color: mau }) }
 export const nhom = (...ds) => { const g = new T.Group(); if (ds.length) g.add(...ds); return g }
 export function luoi(geo, mat, x = 0, y = 0, z = 0) { const m = new T.Mesh(geo, typeof mat === 'string' ? vl(mat) : mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m }
 export const cau = (r, mat, x, y, z, sx = 1, sy = 1, sz = 1, n = 24) => { n = Math.max(7, Math.round(n * NET.cau)); const m = luoi(new T.SphereGeometry(r, n, Math.ceil(n * 0.7)), mat, x, y, z); m.scale.set(sx, sy, sz); return m }
@@ -36,8 +40,8 @@ export const HT = {
     go: hoaTiet(256, 128, (c, w, h) => van(c, w, h, '#c98a3c', '#8f5a20', '#ecb768')),
     goDam: hoaTiet(256, 128, (c, w, h) => van(c, w, h, '#8a5631', '#58331a', '#b67d4c')),
     vanDo: hoaTiet(512, 512, (c, w, h) => { for (let i = 0; i < 8; i++) { c.save(); c.translate(i * 64 + 64, 0); c.rotate(Math.PI / 2); van(c, h, 64, ['#c2321f', '#b52b1a', '#cb3a25'][i % 3], '#7c1a10', '#e4604a', 22); c.restore(); c.fillStyle = '#5d130c'; c.fillRect(i * 64 - 2, 0, 5, h) } }),
-    ngoi: hoaTiet(512, 512, (c, w, h) => { c.fillStyle = '#5a4438'; c.fillRect(0, 0, w, h); for (let y = 9; y >= 0; y--) for (let x = -1; x < 9; x++) { const X = x * 64 + (y % 2) * 32, Y = y * 52; c.beginPath(); c.roundRect(X + 2, Y - 8, 60, 58, [0, 0, 16, 16]); c.fillStyle = ['#8d6c57', '#7d5d4a', '#9a7862', '#86644f'][Math.floor(ng(4))]; c.fill(); c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(X + 2, Y - 8, 60, 10) } }),
-    ngoiCam: hoaTiet(512, 512, (c, w, h) => { c.fillStyle = '#8c2c10'; c.fillRect(0, 0, w, h); for (let y = 9; y >= 0; y--) for (let x = -1; x < 9; x++) { const X = x * 64 + (y % 2) * 32, Y = y * 52; c.beginPath(); c.roundRect(X + 2, Y - 8, 60, 58, [0, 0, 22, 22]); c.fillStyle = ['#e2602b', '#d4531f', '#ee7238'][Math.floor(ng(3))]; c.fill(); c.fillStyle = 'rgba(70,10,0,.28)'; c.fillRect(X + 2, Y - 8, 60, 10) } }),
+    ngoi: hoaTiet(512, 512, (c, w, h) => { c.fillStyle = '#9a5f5a'; c.fillRect(0, 0, w, h); for (let y = 9; y >= 0; y--) for (let x = -1; x < 9; x++) { const X = x * 64 + (y % 2) * 32, Y = y * 52; c.beginPath(); c.roundRect(X + 2, Y - 8, 60, 58, [0, 0, 16, 16]); c.fillStyle = ['#cf8a84', '#c47d78', '#d99a92', '#ca857f'][Math.floor(ng(4))]; c.fill(); c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(X + 2, Y - 8, 60, 10) } }),
+    ngoiCam: hoaTiet(512, 512, (c, w, h) => { c.fillStyle = '#a85c58'; c.fillRect(0, 0, w, h); for (let y = 9; y >= 0; y--) for (let x = -1; x < 9; x++) { const X = x * 64 + (y % 2) * 32, Y = y * 52; c.beginPath(); c.roundRect(X + 2, Y - 8, 60, 58, [0, 0, 22, 22]); c.fillStyle = ['#e59a90', '#dc8c84', '#eda99d'][Math.floor(ng(3))]; c.fill(); c.fillStyle = 'rgba(70,10,0,.28)'; c.fillRect(X + 2, Y - 8, 60, 10) } }),
     co: hoaTiet(512, 512, (c, w, h) => { c.fillStyle = '#5fa82a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { const x = ng(w), y = ng(h), r = ng(5, 26); c.globalAlpha = ng(0.08, 0.28); c.fillStyle = ['#3f8a1e', '#7cc53a', '#8fd147', '#4c9a22'][i % 4]; for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { c.beginPath(); c.ellipse(x + dx, y + dy, r, r * 0.6, ng(3), 0, 7); c.fill() } } c.globalAlpha = 1 }, 34, 34),
     dat: hoaTiet(512, 512, (c, w, h) => { // luống đất: từng dải đất cày như ván gỗ, bìa cỏ lởm chởm
         c.clearRect(0, 0, w, h); const vien = []; for (let i = 0; i < 90; i++) { const g = i / 90 * Math.PI * 2, k = 1 / Math.max(Math.abs(Math.cos(g)), Math.abs(Math.sin(g))), r = 236 * Math.min(k, 1.3) - ng(0, 20); vien.push([256 + Math.cos(g) * r, 256 + Math.sin(g) * r]) }
@@ -52,17 +56,20 @@ export const HT = {
 }
 const phu = (t, x, y) => { const q = t.clone(); q.repeat.set(x, y); return q }
 export const VL = {
-    go: new T.MeshStandardMaterial({ map: HT.go, roughness: 0.7 }), goDam: new T.MeshStandardMaterial({ map: HT.goDam, roughness: 0.75 }), goThan: new T.MeshStandardMaterial({ map: phu(HT.goDam, 2, 2), roughness: 0.85 }),
+    go: vatThat('go', 1, 1, { roughness: 0.7 }, '#c99868'), goDam: vatThat('go', 1, 1, { roughness: 0.75, color: '#c9a48c' }, '#9a6a45'), goThan: vatThat('vo', 2, 1.5, { roughness: 0.9 }, '#7d6048'),
     vanDo: new T.MeshStandardMaterial({ map: phu(HT.vanDo, 0.32, 0.32), roughness: 0.62 }), ngoi: new T.MeshStandardMaterial({ map: phu(HT.ngoi, 0.4, 0.4), roughness: 0.8 }), ngoiCam: new T.MeshStandardMaterial({ map: phu(HT.ngoiCam, 0.4, 0.4), roughness: 0.7 }),
 }
 export const vaiBo = mau => { const k = 'bo' + mau; if (!nho.has(k)) nho.set(k, new T.MeshStandardMaterial({ color: mau, map: HT.bo, roughness: 0.85 })); return nho.get(k) }
 export const vaiCaro = xanh => { const k = 'caro' + !!xanh; if (!nho.has(k)) nho.set(k, new T.MeshStandardMaterial({ map: xanh ? HT.caroXanh : HT.caro, roughness: 0.8 })); return nho.get(k) }
 
+// Tán lá: sáng tối theo hình tròn của cả tán chứ không theo từng tấm lá
+export const laMem = m => { m.onBeforeCompile = q => { q.fragmentShader = q.fragmentShader.replace('#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;') }; m.customProgramCacheKey = () => 'lamem'; return m }
+let hHat; const hatMin = m => { hHat ??= hoaTiet(128, 128, (c, w, h) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); for (let i = 0; i < 700; i++) { c.globalAlpha = 0.22; c.fillStyle = i % 2 ? '#fff' : '#000'; const x = ng(w), y = ng(h), r = ng(1, 6); for (const a of [-w, 0, w]) for (const b of [-h, 0, h]) { c.beginPath(); c.arc(x + a, y + b, r, 0, 7); c.fill() } } c.globalAlpha = 1 }, 1, 1, false); m.onBeforeCompile = q => { q.uniforms.uHat = { value: hHat }; q.vertexShader = 'varying vec3 vCho;\n' + q.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvCho=position;'); q.fragmentShader = 'varying vec3 vCho;uniform sampler2D uHat;\n' + q.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nfloat hat0=texture2D(uHat,(vCho.xy+vCho.zx*.63)*1.6).g;diffuseColor.rgb*=.86+.26*hat0;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+(hat0-.5)*.3,.1,1.);') }; m.customProgramCacheKey = () => 'hatmin' }
 /* Gộp nhiều khối thành ít lần vẽ: màu nướng vào đỉnh, dùng chung vật liệu. Nhóm có userData.khop là khớp cử động, để riêng */
 const vatChung = new Map()
 function chungVat(m) {
     if (NET.gon) { const k = 'gon' + (m.map?.uuid || ''); if (!vatChung.has(k)) vatChung.set(k, new T.MeshStandardMaterial({ map: m.map, side: T.DoubleSide, vertexColors: true, roughness: 0.6 })); return vatChung.get(k) }
-    const k = [m.map ? m.map.uuid : '-', m.side, m.roughness < 0.42 ? 1 : 0, m.metalness > 0.4 ? 1 : 0].join(); if (!vatChung.has(k)) vatChung.set(k, new T.MeshStandardMaterial({ map: m.map, side: m.side, vertexColors: true, roughness: m.roughness < 0.42 ? 0.35 : 0.8, metalness: m.metalness > 0.4 ? 0.5 : 0 })); return vatChung.get(k)
+    const k = [m.map ? m.map.uuid : '-', m.side, m.roughness < 0.42 ? 1 : 0, m.metalness > 0.4 ? 1 : 0, m.alphaTest].join(); if (!vatChung.has(k)) { const v = new T.MeshStandardMaterial({ map: m.map, normalMap: m.normalMap, alphaTest: m.alphaTest, side: m.side, vertexColors: true, roughness: m.roughness < 0.42 ? 0.35 : 0.8, metalness: m.metalness > 0.4 ? 0.5 : 0 }); if (m.alphaTest) laMem(v); else if (!m.map) hatMin(v); vatChung.set(k, v) } return vatChung.get(k)
 }
 export function gopKhoi(goc, sau = true) {
     goc.updateMatrixWorld(true); const nguoc = goc.matrixWorld.clone().invert(), nh = new Map(), bo = [], khop = []

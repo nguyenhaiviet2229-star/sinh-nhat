@@ -2,10 +2,10 @@
 import { T, ng, datHat, vl, HT, VL, luoi, cau, hop, tru, ong, tien, nhom, thanh, hoaTiet } from './chung.js'
 import * as C from './cay.js'
 export const GIO = {
-    som: { tren: '#4a9fd8', giua: '#9fd0e6', chan: '#ffe3bd', may: '#ffe9d2', may2: '#f2c6ae', nui: '#a9bfc6', nang: '#ffdca6', manh: 2.9, troi: '#dfeaf2', dat: '#8a9248', phu: 1.4, huong: [13, 9, 8], suong: '#e9dcc4' },
-    sang: { tren: '#1380c4', giua: '#35aee0', chan: '#d4f6df', may: '#b9f4f2', may2: '#6fd3dc', nui: '#8fc3c4', nang: '#fff0cb', manh: 3.3, troi: '#cdefff', dat: '#7d9a48', phu: 1.35, huong: [-9, 14, 8], suong: '#bfe9e0' },
-    chieu: { tren: '#33406c', giua: '#6d5f86', chan: '#f0976a', may: '#f6b05c', may2: '#d97f4a', nui: '#a0607a', nang: '#ffb070', manh: 3.6, troi: '#d8bfd0', dat: '#94683f', phu: 1.75, huong: [-14, 7, 7], suong: '#d98a6c' },
-    dem: { tren: '#05071a', giua: '#141438', chan: '#2b4a72', may: '#2c2a55', may2: '#1a1a3a', nui: '#1f2a4c', nang: '#8fb0ff', manh: 1.05, troi: '#4a60b8', dat: '#123a38', phu: 0.95, huong: [8, 13, -5], suong: '#1b2d52' },
+    som: { tren: '#7fb4e2', giua: '#bfdcee', chan: '#ffe4dc', may: '#ffeef0', may2: '#f3c4cc', nui: '#b9cfc4', nang: '#ffdcbc', manh: 2.9, troi: '#eef0f6', dat: '#9aa873', phu: 1.3, huong: [13, 9, 8], suong: '#f8e3de' },
+    sang: { tren: '#5aa5e0', giua: '#a5d3ef', chan: '#fdeaec', may: '#fff6f6', may2: '#f6cfd8', nui: '#a8c8b4', nang: '#fff0d8', manh: 3.3, troi: '#e6f1fa', dat: '#9aae74', phu: 1.3, huong: [-9, 14, 8], suong: '#eef0ec' },
+    chieu: { tren: '#8089c4', giua: '#c9a3c8', chan: '#ffc0ae', may: '#ffd3c8', may2: '#e79aa8', nui: '#c09ab0', nang: '#ffc090', manh: 3.5, troi: '#ecd3e0', dat: '#a58a6a', phu: 1.55, huong: [-14, 7, 7], suong: '#f0bdb4' },
+    dem: { tren: '#141336', giua: '#2b2656', chan: '#5b4a7c', may: '#4b416f', may2: '#2d2850', nui: '#383460', nang: '#a9b4f0', manh: 1.05, troi: '#7a78bc', dat: '#2f3a48', phu: 0.95, huong: [8, 13, -5], suong: '#3a3560' },
 }
 export function dungCanh(gio, { coGan = 24000, tam = [0, 0], bangRau = false } = {}) {
     datHat(11); const G = GIO[gio], toi = gio === 'dem', s = new T.Scene(); s.fog = new T.Fog(G.suong, 34, 115)

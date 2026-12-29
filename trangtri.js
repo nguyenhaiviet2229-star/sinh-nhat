@@ -33,7 +33,7 @@ const cotRao = (h, r, m) => [-L / 2, L / 2].map(x => tru(r, r * 1.1, h, m, x, h 
 const heoVang = m => { const g = C.heo(); g.traverse(o => { if (o.isMesh && o.material.color.getHexString() !== '1c1216') o.material = m }); return g }
 // ten, gia, cap, r (bán kính chắn đường, 0 là đi qua được), v (dựng hình), rao, sang (độ cao đèn), quay (phần tự quay)
 export const DO = {
-    duong: { ten: 'Đường gạch', gia: 15, cap: 1, nen: 1, v: () => { const g = nhom(), m = ['#b5603f', '#c47a55', '#a65338', '#d8b48c', '#bd6a48', '#cfa27a']; for (let h = 0; h < 4; h++) for (let i = 0; i < 3; i++) g.add(luoi(new T.BoxGeometry(0.43, 0.06, 0.31), m[(h * 5 + i * 2) % 6], (i - 1) * 0.45, 0.03, (h - 1.5) * 0.3375)); return g } },
+    duong: { ten: 'Đường gạch', gia: 15, cap: 1, nen: 1, v: () => { const g = nhom(), m = ['#e6b3a8', '#edc3b4', '#dca096', '#f0d2bf', '#e4b0ab', '#d9a698']; for (let h = 0; h < 4; h++) for (let i = 0; i < 3; i++) g.add(luoi(new T.BoxGeometry(0.43, 0.06, 0.31), m[(h * 5 + i * 2) % 6], (i - 1) * 0.45, 0.03, (h - 1.5) * 0.3375)); return g } },
     den: { ten: 'Đèn đường', gia: 200, cap: 2, r: 0.3, sang: 2.72, v: () => C.den(false) },
     raogo: { ten: 'Rào gỗ', gia: 12, cap: 1, rao: 1, v: () => nhom(...cotRao(0.95, 0.075, VL.go), ...[0.35, 0.72].map(y => thanh([-L / 2 - 0.08, y, 0.05], [L / 2 + 0.08, y + 0.02, 0.05], 0.05, VL.go))) },
     chauhoa: { ten: 'Chậu hoa', gia: 40, cap: 2, r: 0.3, v: () => nhom(chau(0.27, 0.32), cau(0.24, '#4c9a34', 0, 0.38, 0, 1, 0.7, 1, 12), ...vong(8, (i, a) => vat(bong(['#ff5f7f', '#ffd23f', '#fff'][i % 3], 0.075, '#ff9a1f'), Math.sin(a) * (i % 2 ? 0.2 : 0.1), 0.49 + (i % 2 ? 0 : 0.07), Math.cos(a) * (i % 2 ? 0.2 : 0.1)))) },
@@ -75,6 +75,6 @@ export const DO = {
 export const DAI_RAO = L
 /* Sân chuồng 4,6 x 4,6: rào ba mặt, cửa mở về +z. Nhà ở góc trái phía sau, máng ăn dựng riêng ở CHO_MANG */
 export const NUA_CHUONG = 2.3, CHO_NHA = [-1.05, -1.5], CHO_MANG = [0.85, -1.6]
-export const sanChuong = k => { const n = NUA_CHUONG, g = nhom(luoi(new T.BoxGeometry(n * 2, 0.03, n * 2), vl('#c9925e', { roughness: 1 }), 0, 0.01, 0), vat(chuongCon(k), ...[CHO_NHA[0], 0, CHO_NHA[1]])); g.add(vat(C.rao(2, n), -n, 0, -n), vat(C.rao(2, n), -n, 0, -n, -Math.PI / 2), vat(C.rao(2, n), n, 0, -n, -Math.PI / 2)); return g }
+export const sanChuong = k => { const n = NUA_CHUONG, g = nhom(luoi(new T.BoxGeometry(n * 2, 0.03, n * 2), vl('#dcb996', { roughness: 1 }), 0, 0.01, 0), vat(chuongCon(k), ...[CHO_NHA[0], 0, CHO_NHA[1]])); g.add(vat(C.rao(2, n), -n, 0, -n), vat(C.rao(2, n), -n, 0, -n, -Math.PI / 2), vat(C.rao(2, n), n, 0, -n, -Math.PI / 2)); return g }
 /* Ô đất cầm trên tay */
-export const oDat = () => { const n = 1.31, g = nhom(luoi(new T.BoxGeometry(2.56, 0.05, 2.56), vl('#9a5a2a', { roughness: 1 }), 0, 0.02, 0)); for (const [a, b, c, d] of [[-n, -n, n, -n], [n, -n, n, n], [n, n, -n, n], [-n, n, -n, -n]]) g.add(thanh([a, 0.06, b], [c, 0.06, d], 0.065, VL.goDam)); return g }
+export const oDat = () => { const n = 1.31, g = nhom(luoi(new T.BoxGeometry(2.56, 0.05, 2.56), vl('#8a5f45', { roughness: 1 }), 0, 0.02, 0)); for (const [a, b, c, d] of [[-n, -n, n, -n], [n, -n, n, n], [n, n, -n, n], [-n, n, -n, -n]]) g.add(thanh([a, 0.06, b], [c, 0.06, d], 0.065, VL.goDam)); return g }
