@@ -12,7 +12,7 @@ export function taoChucNang(X) {
     const { t, s, W, toi, tin, reo, not, bat, h, nut, moBang, dongBang, themXp, hienSo, chuBay, tenMon, hinh, nay, tamO, veLai, chin, AO, QUAY, coDo, daDat, vaoXay } = X
     const luu = () => X.luu(), bac = k => t.nang[k] || 0, ngay = () => new Date().toLocaleDateString('sv')
     const NGUON = k => CAY[k] || QUA[k] || CA[k] || CB[k], NGAU = n => Math.floor(Math.random() * n), dangGiaCao = k => !!t.cho?.mon.includes(k)
-    const giaBan = k => Math.round(NGUON(k).ban * (1 + bac('gio') * 0.04) * (dangGiaCao(k) ? 1.5 : 1)), sucKho = () => 60 + 40 * bac('kho'), trongKho = () => Object.values(t.kho).reduce((a, b) => a + b, 0)
+    const giaBan = k => Math.round(NGUON(k).ban * (1 + bac('gio') * 0.04) * (dangGiaCao(k) ? 1.5 : 1)), sucKho = () => 200 + 40 * bac('kho'), trongKho = () => Object.values(t.kho).reduce((a, b) => a + b, 0)
     const themXu = n => { t.xu += n; dem('xu', n) }, hinhMon = k => CA[k] || CB[k] ? h('span', 'bt', NGUON(k).bt) : X.anh(hinh(k)), the = (hinhVe, ten, ...dong) => h('button', '', hinhVe, ten, ...dong.filter(Boolean).map(d => h('small', '', d)))
     const bieu = b => h('span', 'bt', b), doan = c => h('p', '', c), lai = f => { hienSo(); luu(); f() }
     /* Đếm việc, việc trong ngày, thành tích */
@@ -24,9 +24,9 @@ export function taoChucNang(X) {
         const n = ngay()
         if (t.cho?.ngay !== n) { const ds = [...Object.keys(CAY), ...Object.keys(QUA)].filter(k => CAY[k] ? CAY[k].cap <= t.cap : laCay(k) ? k === 'tao' || t.tt.some(d => d.k === 'c_' + k) : Object.keys(NUOI).some(n => (NUOI[n].sp === k || NUOI[n].sp2 === k) && t.dan[n])); t.cho = { ngay: n, mon: Array.from({ length: Math.min(3, ds.length) }, () => ds.splice(NGAU(ds.length), 1)[0]) }; luu() }
     }
-    /* Nhận một món: bán ngay hoặc cất kho */
+    /* Nhận một món: luôn cất kho, kho đầy thì mới bán ngay (đồ đơn hàng cần vẫn cất) */
     function nhan(k, x, y, z) {
-        if (X.thieuDon(k) > 0 || t.cat && trongKho() < sucKho()) { t.kho[k] = (t.kho[k] || 0) + 1; chuBay(x, y, z, `+1 ${tenMon(k).toLowerCase()}`); luu() } else { const g = giaBan(k); themXu(g); chuBay(x, y, z, `+${so(g)} xu`) }
+        if (X.thieuDon(k) > 0 || trongKho() < sucKho()) { t.kho[k] = (t.kho[k] || 0) + 1; chuBay(x, y, z, `+1 ${tenMon(k).toLowerCase()}`); luu() } else { const g = giaBan(k); themXu(g); chuBay(x, y, z, `+${so(g)} xu`) }
         themXp(NGUON(k).xp * (cauVong > 0 ? 2 : 1))
     }
     /* Đất */
@@ -47,10 +47,15 @@ export function taoChucNang(X) {
         moBang('Mở rộng đất', doan(o ? 'Mở ruộng ngay chỗ vừa chạm:' : 'Chạm vào chỗ cỏ trống nào cũng mở được ruộng ở đó, hoặc bấm nút này rồi chọn chỗ đặt:'), nut(`Mua 1 ô đất: ${gia}`, 'muc xanh', () => { if (!o) return X.vaoXay('dat'); if (muaDat([o])) { reo(); tin('Đã đặt 1 ô ruộng, gieo hạt thôi'); dongBang() } }), doan(`Bạn có ${soDat()}/${toiDaDat()} ô đất${t.khoO.length ? `, ${t.khoO.length} ô đang ở trong kho` : ''}. Mỗi cấp được thêm ${DAT.moiCap} ô.`), t.voi.mo ? doan('Cả ruộng đã có vòi tưới tự động.') : nut(`Lắp vòi tưới tự động ${so(GIA_VOI)} xu`, 'muc', () => muaVoi(o)))
     }
     /* Kho */
-    function moKho() {
-        const ds = Object.keys(t.kho).filter(k => t.kho[k] > 0 && NGUON(k)), ban = (k, n) => { n = Math.min(n, t.kho[k]); if (n < 1) return; t.kho[k] -= n; if (!t.kho[k]) delete t.kho[k]; themXu(giaBan(k) * n); not(880, 0.1, 0, 'triangle', 0.12, 1200) }
-        moBang(`Kho (${trongKho()}/${sucKho()})`, nut(t.cat ? 'Hái về: cất vào kho' : 'Hái về: bán lấy xu luôn', 'muc', () => { t.cat = !t.cat; lai(moKho) }), doan(ds.length ? 'Bấm nông sản để bán 1, món nấu thì bán ở chợ. Món có ⭐ hôm nay được giá gấp rưỡi.' : 'Kho đang trống. Bật cất kho rồi đi hái để có đồ nấu ăn nhé.'), h('div', 'luoi', ...ds.map(k => { const b = the(hinhMon(k), tenMon(k) + (dangGiaCao(k) ? ' ⭐' : ''), CB[k] ? `Có ${t.kho[k]}, bán ở chợ` : `Có ${t.kho[k]}, bán ${so(giaBan(k))} xu`); b.onclick = () => { if (CB[k]) return moCho(); ban(k, 1); lai(moKho) }; return b })), ...(ds.some(k => !CB[k]) ? [nut('Bán hết, chừa đồ của đơn hàng', 'muc do', () => { for (const k of ds) if (!CB[k]) ban(k, t.kho[k] - X.canDon(k)); lai(moKho) })] : []), ...X.phanKhoDo())
+    function moKho(muc = 'nong') {
+        const ve = () => moKho(muc), suc = doan(`Kho đang có ${trongKho()}/${sucKho()} món.`)
+        if (muc === 'tt' || muc === 'dat') return moBang(muc === 'tt' ? 'Kho: Trang trí' : 'Kho: Cây, chuồng', ...X.phanKhoDo(muc))
+        const mon = muc === 'mon', ds = Object.keys(t.kho).filter(k => t.kho[k] > 0 && NGUON(k) && !!CB[k] === mon), ban = (k, n) => { n = Math.min(n, t.kho[k]); if (n < 1) return; t.kho[k] -= n; if (!t.kho[k]) delete t.kho[k]; themXu(giaBan(k) * n); not(880, 0.1, 0, 'triangle', 0.12, 1200) }
+        const o = h('div', 'luoi', ...ds.map(k => { const b = the(hinhMon(k), tenMon(k) + (dangGiaCao(k) ? ' ⭐' : ''), mon ? `Có ${t.kho[k]}, bán ở chợ` : `Có ${t.kho[k]}, bán ${so(giaBan(k))} xu`); b.onclick = () => { if (mon) return moCho(); ban(k, 1); lai(ve) }; return b }))
+        if (mon) return moBang('Kho: Món ăn', suc, doan(ds.length ? 'Bấm vào món để mang ra chợ bán.' : 'Chưa có món nào. Vào mục Nấu ăn để nấu nhé.'), o)
+        moBang('Kho: Nông sản', suc, doan(ds.length ? 'Hái về là vào đây. Bấm nông sản để bán 1, món có ⭐ hôm nay được giá gấp rưỡi.' : 'Chưa có nông sản nào. Đi hái về là vào đây ngay.'), o, ...(ds.length ? [nut('Bán hết, chừa đồ của đơn hàng', 'muc do', () => { for (const k of ds) ban(k, t.kho[k] - X.canDon(k)); lai(ve) })] : []))
     }
+
     /* Xưởng nấu ăn */
     const soBep = () => 2 + bac('xuong')
     function layMon() { let n = 0; for (const b of [...t.bep]) if (nay() >= b.xong) { t.bep.splice(t.bep.indexOf(b), 1); t.kho[b.k] = (t.kho[b.k] || 0) + 1; themXp(CB[b.k].xp); dem('bep'); n++ } if (n) { tin(`Lấy ${n} món vừa nấu, đã cất vào kho`); not(784, 0.12, 0, 'triangle', 0.13, 1047) } return n }
@@ -87,7 +92,7 @@ export function taoChucNang(X) {
     let pet = null, choXu = 90; const pp = { x: toi.x - 1.2, z: toi.z + 1, g: 0 }; function dungPet() { if (pet) { pet.removeFromParent(); pet.traverse(o => o.isMesh && o.geometry.dispose()); pet = null } if (t.pet && PET[t.pet.k]) { pet = gopKhoi(thuCung(t.pet.k)); s.add(pet) } }
     /* Danh hiệu, cách chơi */
     const moDanh = () => moBang(`Danh hiệu (${t.danh.length}/${DANH.length})`, doan(`Huy chương giao hàng: ${DON.bac.map((b, i) => `${b.bt} ${so(t.hc[i])}`).join('   ')}`), h('div', 'duong', ...DANH.map(([k, n, ten, xu], i) => h('div', t.danh.includes(i) ? 'qua' : '', h('b', '', t.danh.includes(i) ? '✓' : '•'), h('span', '', `${ten}: ${{ dat: 'mở thêm đất', xu: 'bán hàng được xu' }[k] || VIEC[k].toLowerCase()} ${so(Math.min(n, t.tk[k] || 0))}/${so(n)}, thưởng ${so(xu)} xu`)))))
-    const moCach = () => moBang('Cách chơi', ...['Cuốc đất, gieo hạt, tưới cho nhanh lớn, chín thì hái. Tắt game cây vẫn lớn.', 'Lên cấp thì mua được chuồng mới, mỗi loài một chuồng. Mua con về, cho ăn ở máng, đủ ngày thì nhặt trứng, thịt, sữa, len, mật. Gà 1 ngày, heo 3 ngày, bò 5 ngày trong game.', 'Mua ao cá đặt đâu tuỳ bạn, mua cá giống thả xuống, cho ăn thì cá mau lớn, lớn rồi bấm Vớt.', 'Bật cất vào kho để giữ đồ, nấu món ăn rồi mang ra chợ bán.', `Chợ nông sản mỗi phiên mua ${CHO.mon} món nấu với giá cao, cứ ${CHO.phut} phút đổi món một lần. Chạm vào chợ để bán.`, `Mỗi ngày trong game dài ${DON.phut} phút gồm sáng, trưa, tối. Mỗi ngày có một đơn hàng, giao xong được nhiều xu và huy chương. Đồ khách cần sẽ tự cất vào kho, nên nấu sẵn vài món thịt, món cá để dành.`, 'Chạm vào chỗ cỏ trống bất kỳ là mở được ruộng ở đó. Hạt giống chỉ gieo được trên ruộng đã mở. Cây ăn quả thì mua về trồng chỗ nào trống cũng được.', 'Lên cấp thì được mở thêm ô ruộng, lắp vòi để tự tưới.', 'Muốn dời ô đất, chuồng, ao, chợ, cây hay đồ trang trí: giữ ngón tay 1 giây vào món đó rồi chọn Di chuyển hoặc Thu về kho. Cũng có thể mở Kho, bấm Thu đồ về kho, lại gần món đó bấm Thu, rồi lấy từ kho ra đặt chỗ khác.', 'Trời mưa tưới giúp cả ruộng. Mưa xong có cầu vồng thì được gấp đôi điểm.'].map(doan))
+    const moCach = () => moBang('Cách chơi', ...['Cuốc đất, gieo hạt, tưới cho nhanh lớn, chín thì hái. Tắt game cây vẫn lớn.', 'Lên cấp thì mua được chuồng mới, mỗi loài một chuồng. Mua con về, cho ăn ở máng, đủ ngày thì nhặt trứng, thịt, sữa, len, mật. Gà 1 ngày, heo 3 ngày, bò 5 ngày trong game.', 'Mua ao cá đặt đâu tuỳ bạn, mua cá giống thả xuống, cho ăn thì cá mau lớn, lớn rồi bấm Vớt.', 'Hái gì cũng về kho. Mở Kho để bán, hoặc nấu món ăn rồi mang ra chợ bán.', `Chợ nông sản mỗi phiên mua ${CHO.mon} món nấu với giá cao, cứ ${CHO.phut} phút đổi món một lần. Chạm vào chợ để bán.`, `Mỗi ngày trong game dài ${DON.phut} phút gồm sáng, trưa, tối. Mỗi ngày có một đơn hàng, giao xong được nhiều xu và huy chương. Nên nấu sẵn vài món thịt, món cá để dành.`, 'Chạm vào chỗ cỏ trống bất kỳ là mở được ruộng ở đó. Hạt giống chỉ gieo được trên ruộng đã mở. Cây ăn quả thì mua về trồng chỗ nào trống cũng được.', 'Lên cấp thì được mở thêm ô ruộng, lắp vòi để tự tưới.', 'Muốn dời ô đất, chuồng, ao, chợ, cây hay đồ trang trí: giữ ngón tay 1 giây vào món đó rồi chọn Di chuyển hoặc Thu về kho. Cũng có thể mở Kho, bấm Thu đồ về kho, lại gần món đó bấm Thu, rồi lấy từ kho ra đặt chỗ khác.', 'Trời mưa tưới giúp cả ruộng. Mưa xong có cầu vồng thì được gấp đôi điểm.'].map(doan))
     /* Ao cá */
     const oAo = (x, z) => Math.hypot(x - AO[0], z - AO[1]) < AO[2] + 0.75, choAo = () => CHO_AO + 4 * bac('ao'), caLon = q => nay() >= q.xong, dongCa = {}
     const viecAo = () => t.ao.some(caLon) ? 'votca' : t.ao.some(q => !q.an) ? 'choca' : 'nuoica'
