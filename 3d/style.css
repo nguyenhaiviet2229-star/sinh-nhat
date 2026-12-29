@@ -84,9 +84,9 @@ html.bi-phong,html.bi-phong *{touch-action:pan-x pan-y pinch-zoom}
 .gio-don{font-style:normal;font-size:13px;font-variant-numeric:tabular-nums;color:#ffe9a8}.gio-don:empty{display:none}
 
 /* Bộ màu hồng phấn, kem, xanh lá dịu. Hồng đậm chỉ dùng cho nút chính và chỗ cần chú ý */
-:root{--kem:#fff8f2;--kem2:#fdeae6;--phan:#f7cfd6;--hong:#e8718f;--hong2:#f59db1;--man:#6b3a4c;--la:#7fa862;--bo:#f2ddb3}
+:root{--kem:#f8ece4;--kem2:#f3dad6;--phan:#e6b4be;--hong:#d25f7d;--hong2:#e08a9f;--man:#6b3a4c;--la:#7fa862;--bo:#f2ddb3}
 body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellipse at 50% 50%,transparent 60%,rgb(120 50 80/.2) 120%)}
-.go,.game #don.xg .dau-don{background:rgb(255 248 242/.94);border:2px solid var(--phan);box-shadow:0 3px 10px rgb(120 60 80/.18)}
+.go,.game #don.xg .dau-don{background:rgb(248 236 228/.94);border:2px solid var(--phan);box-shadow:0 3px 10px rgb(120 60 80/.18)}
 .game #don.xg .dau-don{background:#e3efd6;border-color:#b5cf9c}
 #buoi,.game #don .dau-don,.game #mon>b,.tieude,#vi p,#zoom button{color:var(--man);text-shadow:none}
 #thanh{box-shadow:0 -80px 0 80px var(--kem),0 3px 10px rgb(120 60 80/.18);border-width:0 0 2px;border-radius:0 0 18px 18px}
@@ -96,15 +96,15 @@ body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellips
 .game #mon>b{border-radius:14px;transform:none;margin:0 -2px -9px}#mon .o{border-radius:26px}#mon .o i{border:0;border-radius:19px;background:#ffe3e4}
 .game #zoom #z-cn{border-radius:50%}
 #cu{align-items:flex-end;gap:8px;padding:0}#cu:before{display:none}
-.game #cu button,.game #cu button:not(.chon){flex:none;width:58px!important;height:58px;margin:0;padding:4px 0 0;border:2px solid var(--phan);border-radius:50%;clip-path:none;background:rgb(255 248 242/.95);color:var(--man);font-size:12px;line-height:14px;box-shadow:0 3px 8px rgb(120 60 80/.2)}.game #cu button:not(.chon) svg{width:29px;height:29px}
-.game #cu button.chon{width:98px!important;height:98px;margin:0;padding:8px 0 0;border:3px solid #ffd9e0;background:radial-gradient(circle at 35% 28%,#f8a9bb,var(--hong));color:#fff;font-size:14px;line-height:17px;text-shadow:0 1px 2px #a0405e80}.game #cu button.chon svg{width:50px;height:50px}
+.game #cu button,.game #cu button:not(.chon){flex:none;width:58px!important;height:58px;margin:0;padding:4px 0 0;border:2px solid var(--phan);border-radius:50%;clip-path:none;background:rgb(248 236 228/.95);color:var(--man);font-size:12px;line-height:14px;box-shadow:0 3px 8px rgb(120 60 80/.2)}.game #cu button:not(.chon) svg{width:29px;height:29px}
+.game #cu button.chon{width:98px!important;height:98px;margin:0;padding:8px 0 0;border:3px solid #ffd9e0;background:radial-gradient(circle at 35% 28%,#e58fa3,var(--hong));color:#fff;font-size:14px;line-height:17px;text-shadow:0 1px 2px #a0405e80}.game #cu button.chon svg{width:50px;height:50px}
 .game #cu button.bat{background:#dcebcd;border-color:#a9c78d}.game #cu button.tat{filter:grayscale(.55) opacity(.85)}
 @media (max-width:360px){.game #cu{gap:5px;right:8px}.game #cu button:not(.chon){width:50px!important;height:50px;font-size:11px}.game #cu button:not(.chon) svg{width:24px;height:24px}.game #cu button.chon{width:84px!important;height:84px}.game #cu button.chon svg{width:40px;height:40px}}
 #can2{background:rgb(245 157 177/.3);border-color:rgb(255 255 255/.85)}#can2 i{background:rgb(255 250 248/.94)}
 #nhac{background:rgb(107 58 76/.8);border-radius:16px}#tin{background:var(--kem);border-color:var(--hong2);border-radius:18px}#bay b{text-shadow:0 0 3px #a0405e,0 2px 3px #a0405e}
 #bang,#mo{background:rgb(107 58 76/.28)}#mo{background:none}.tam{border-radius:28px}.giay2,#tao .giay{background:var(--kem);box-shadow:none;border-radius:20px}#tao{border:4px solid var(--phan);border-bottom:0;background:var(--kem2)}
 @media (orientation:landscape){.game #tao{border-bottom:4px solid var(--phan)}}
-.xong{background:linear-gradient(#f28ba3,var(--hong));box-shadow:0 4px 0 #c9536f;border-radius:18px}.dong,.muc,.tabs button,.game #tao .the button{background:var(--kem2)}.muc{border-radius:16px}.muc.xanh{background:#d6e7c5}.muc.do{background:#f9c3cb}.nho{background:var(--la)}.nho.mo{background:#cdbfc2}
+.xong{background:linear-gradient(#de7891,var(--hong));box-shadow:0 4px 0 #ad4560;border-radius:18px}.dong,.muc,.tabs button,.game #tao .the button{background:var(--kem2)}.muc{border-radius:16px}.muc.xanh{background:#d6e7c5}.muc.do{background:#f9c3cb}.nho{background:var(--la)}.nho.mo{background:#cdbfc2}
 .tabs button.chon,.game #tao .the button.chon{background:var(--hong);color:#fff}.luoi button{background:#fff;border-color:#f8dcdf}.luoi button img{background:#ffe3e4}.luoi small{color:#8a5a6a}.luoi button.chon,#tao .hang>.chon{border-color:var(--hong);box-shadow:0 0 0 2px #f9c3cf}#tao .hang>*{border-color:#f8dcdf;background:#ffe3e4}
 .duong div,.dong-khu{background:#fff}.duong b{background:#e3c9cd}.duong .qua b{background:var(--la)}.duong .nay{box-shadow:0 0 0 3px var(--hong2)}.duong .nay b{background:var(--hong)}
 #chon-do{background:var(--kem);border-color:var(--phan);border-radius:20px;box-shadow:0 4px 14px rgb(120 60 80/.25)}#chon-do b{color:var(--man)}#vong-giu{background:conic-gradient(var(--hong) var(--p),rgb(255 255 255/.55) 0)}
