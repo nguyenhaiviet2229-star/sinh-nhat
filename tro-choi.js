@@ -37,12 +37,14 @@ export function taoTroChoi(X) {
     }
     const gheToi = b => b.ghe?.findIndex(g => !g.m && g.k === toi() && g.s === phien) ?? -1, maMoi = () => Math.random().toString(36).slice(2, 9)
     /* Vào bàn, rời bàn, bắt đầu */
-    async function ngoi(tc) {
+    // Trùng lúc với nước đi của người khác thì đợi chút rồi làm lại
+    const lamLai = async (f, xong) => { for (let lan = 0; lan < 5; lan++) { if (await f() === null || xong()) return; await new Promise(q => setTimeout(q, 250)) } }, ngoi = tc => lamLai(() => ngoi1(tc), () => gheToi(doc(tc)) >= 0), roi = tc => lamLai(() => roi1(tc), () => gheToi(doc(tc)) < 0)
+    async function ngoi1(tc) {
         for (const k in TRO) if (k !== tc && gheToi(doc(k)) >= 0) await roi(k); const b = doc(tc), g = { k: toi(), ten: X.ten(), s: phien }, cu = b.ghe?.findIndex(q => !q.m && q.k === toi() && !online(q)) ?? -1; if (gheToi(b) >= 0) return
         if (cu >= 0 && b.tt !== 'xong') return ghi(tc, b, { ...b, ghe: b.ghe.map((q, j) => j === cu ? g : q) }); if (b.tt === 'trong' || b.tt === 'xong') return ghi(tc, b, { id: maMoi(), tt: 'cho', ghe: [g], chu: g.ten, chon: TRO[tc].chon?.[0][1] }); if (b.tt === 'cho' && b.ghe.length < TRO[tc].max) return ghi(tc, b, { ...b, ghe: [...b.ghe, g] })
-        const i = b.tt === 'choi' ? b.ghe.findIndex(q => q.m) : -1; if (i >= 0) return ghi(tc, b, { ...b, ghe: b.ghe.map((q, j) => j === i ? g : q) }); tin('Bàn đang đủ người rồi')
+        const i = b.tt === 'choi' ? b.ghe.findIndex(q => q.m) : -1; if (i >= 0) return ghi(tc, b, { ...b, ghe: b.ghe.map((q, j) => j === i ? g : q) }); tin('Bàn đang đủ người rồi'); return null
     }
-    async function roi(tc) {
+    async function roi1(tc) {
         const b = doc(tc), i = gheToi(b); if (i < 0) return; const con = b.ghe.some((g, j) => j !== i && !g.m && online(g)); if (!con) return ghi(tc, b, { tt: 'trong' })
         return ghi(tc, b, { ...b, ghe: b.tt === 'cho' ? b.ghe.filter((_, j) => j !== i) : b.ghe.map((g, j) => j === i ? { m: 1, ten: TEN_MAY.find(t => !b.ghe.some(q => q.ten === t)) } : g) })
     }
@@ -130,7 +132,7 @@ export function taoTroChoi(X) {
     }
     function mo(tc = null) { if (!X.san()) return; if (man.hidden) X.khiMo?.(); xem = TRO[tc] ? tc : null; dangLuat = false; chonO = null; chieu = 0; dau = ''; if (xem) daThay[xem] = doc(xem); man.hidden = false; chip.hidden = true; veDau(); capNhat() }
     /* Đóng là rời bàn luôn, máy chơi nốt cho người còn lại. Đang gửi dở nước đi thì đợi gửi xong rồi rời */
-    async function roiHet() { for (let lan = 0; lan < 30 && man.hidden; lan++) { const ds = Object.keys(TRO).filter(tc => gheToi(doc(tc)) >= 0); if (!ds.length) return; for (const tc of ds) { const b = doc(tc); boQua.add(b.id); if (!dangGhi) await roi(tc) } await new Promise(f => setTimeout(f, 200)) } }
+    async function roiHet() { for (let lan = 0; lan < 30 && man.hidden; lan++) { const ds = Object.keys(TRO).filter(tc => gheToi(doc(tc)) >= 0); if (!ds.length) return; for (const tc of ds) { const b = doc(tc); boQua.add(b.id); await roi(tc) } await new Promise(f => setTimeout(f, 200)) } }
     function dong() { man.hidden = true; xem = null; X.khiDong?.(); return roiHet() }
     addEventListener('keydown', e => { if (!man.hidden && e.code === 'Escape') dong() }); const hen = setInterval(nhip, Math.max(50, 400 * TOC))
     return { mo, dong, noi, doc, ngoi, roi, di: toiDi, batDau: tc => batDau(tc, doc(tc)), nhip, get dangMo() { return !man.hidden }, get chieu() { return Date.now() < chieu }, bo() { tatDung = true; clearInterval(hen); man.remove(); chip.remove() } }

@@ -1,5 +1,5 @@
 name: thu casino
-on: { push: { branches: [thu-casino] } }
+on: { push: { branches: [thu-casino-rieng] } }
 permissions: { contents: read }
 concurrency: { group: casino, cancel-in-progress: true }
 jobs:
