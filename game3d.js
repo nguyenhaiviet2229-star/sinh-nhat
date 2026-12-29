@@ -370,5 +370,5 @@ function nhapTen() {
 }
 if (MANG_NET.nha) nhapTen()
 NT.TROCHOI = taoTroChoi({ h, nut, tin, reo, M: MANG_NET, ten: () => MANG_NET.tk?.ten || 'Bạn', khoa: () => MANG_NET.tk?.k || 'ban', san: () => choi && !dangTao && !$('hud').hidden, thuong: n => { t.xu += n; CN.dem('xu', n); hienSo(); canLuu = true; reo() },
-    anhNguoi: k => { const c = MANG_NET.phong?.S?.d?.don?.d1?.nv?.[k]?.nv; return k === (MANG_NET.tk?.k || 'ban') ? hinhNv(t.nv, 'dau') : c ? hinhNv(CHUNG.sachNv(c), 'dau') : '' }, khiMo: () => { if (xay) thoiXay(); dongBang(); giuNut = bamCho = null; toi.dich = null; can.id = keo.id = null; can.x = can.y = 0; datCan(0, 0) } })
+    anhNguoi: k => { const S = MANG_NET.phong?.S, c = S?.d?.don?.d1?.nv?.[k]?.nv || Object.values(S?.ng || {}).find(v => v?.nv && MANG_NET.khoaTen(String(v.ten || '')) === k)?.nv; return k === (MANG_NET.tk?.k || 'ban') ? hinhNv(t.nv, 'dau') : c ? hinhNv(CHUNG.sachNv(c), 'dau') : '' }, khiMo: () => { if (xay) thoiXay(); dongBang(); giuNut = bamCho = null; toi.dich = null; can.id = keo.id = null; can.x = can.y = 0; datCan(0, 0) } })
 NT.luu = luu; NT.sanSang = true; NT.chonBan = chonBan; document.title = TEN_GAME; requestAnimationFrame(khung)
