@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 24 }
+        with: { node-version: 24, cache: npm, cache-dependency-path: cong-cu/package-lock.json }
       - run: npm ci --prefix cong-cu
       - run: node cong-cu/dong.mjs "$PWD/" "$PWD/ban-chay/"
       - run: mkdir -p ket-qua && CHROME="$(which google-chrome)" timeout 300 node cong-cu/thu.mjs ban-chay ket-qua 2>&1 | tee ket-qua/ketqua.txt; test ${PIPESTATUS[0]} -eq 0
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 24 }
+        with: { node-version: 24, cache: npm, cache-dependency-path: cong-cu/package-lock.json }
       - run: npm ci --prefix cong-cu
       - run: node cong-cu/dong.mjs "$PWD/" "$PWD/ban-chay/" && mkdir -p ket-qua
       - uses: actions/setup-java@v4
@@ -43,7 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 24 }
+        with: { node-version: 24, cache: npm, cache-dependency-path: cong-cu/package-lock.json }
       - run: npm ci --prefix cong-cu
       - run: node cong-cu/dong.mjs "$PWD/" "$PWD/ban-chay/" && mkdir -p ket-qua
       - uses: actions/setup-java@v4
