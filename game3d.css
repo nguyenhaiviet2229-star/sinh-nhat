@@ -175,7 +175,7 @@ body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellips
 /* Kho, Nấu ăn, Ra phố cùng một hàng, giỏ đồ ở hàng dưới. Mở đơn hàng trên máy hẹp thì xếp 2 x 2 để không nằm dưới đơn */
 .game #zoom{display:grid;grid-template-columns:repeat(3,54px);gap:6px 7px;top:156px}.game #zoom #z-cn{order:9}
 .game #zoom .nut-tron b{padding:4px 6px}#z-bep i{position:absolute;right:-3px;top:-3px;min-width:21px;height:21px;box-sizing:border-box;padding:0 5px;border:2px solid #fff;border-radius:11px;background:#3f7d2b;color:#fff;font:700 12px/17px 'Be Vietnam Pro',sans-serif;text-align:center}#z-bep i[hidden]{display:none}
-@media (max-width:399px){.game #zoom{left:8px;column-gap:3px}.game #zoom .nut-tron b{padding:4px 5px}}
+@media (max-width:399px){.game #zoom{left:6px;column-gap:2px}.game #zoom .nut-tron b{padding:4px 5px}}
 @media (max-width:389px){.game .don-mo #zoom{grid-template-columns:repeat(2,54px)}}
 @media (max-width:345px){.game #don .than-don{width:190px;justify-self:end}}
 @media (orientation:landscape) and (max-height:520px){.game #zoom,.game .don-mo #zoom{left:102px;top:58px;grid-template-columns:repeat(4,54px);column-gap:4px}}
