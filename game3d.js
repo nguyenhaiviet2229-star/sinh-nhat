@@ -1,7 +1,7 @@
 import { T, NET, dungGon, vl, luoi, hop, tru, ong, cau, nhom, tien, VL, gopKhoi } from './chung.js'
 NET.cau = 0.5; NET.la = [2, 3]; NET.hop = 1; NET.game = true
 // Màu tươi hơn một chút, tính ngay lúc tô
-T.ShaderChunk.tonemapping_fragment += '\n#if defined( TONE_MAPPING )\n{float xam=dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722));gl_FragColor.rgb=max(mix(vec3(xam),gl_FragColor.rgb,1.2),0.);}\n#endif'
+T.ShaderChunk.tonemapping_fragment += '\n#if defined( TONE_MAPPING )\n{float xam=dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722));gl_FragColor.rgb=max(mix(vec3(xam),gl_FragColor.rgb,1.12),0.);}\n#endif'
 const [{ CAY, QUA, CAY_TOI_DA, laCay, CA, TRAI_CA, CB, DON, QUAY_MUA, TEN_GAME, NUOI, CAP_CUOI, canXp, BUOI, buoi, TUOI_BOT, KHOA, NV0, moi, so, phutChu }, G, C, N] = await Promise.all([import('./luat.js'), import('./thegioi.js'), import('./cay.js'), import('./nguoi.js')]), { DO, DAI_RAO, sanChuong, oDat, NUA_CHUONG, CHO_NHA, CHO_MANG } = await import('./trangtri.js'), VN = await import('./vatnuoi.js'), { macDinh, taoChucNang } = await import('./chucnang.js'), { taoChoiChung, taoMang } = await import('./choichung.js')
 let MANG_NET = null, luuThem = null
 const { KC, SO_O, tamO, VAT_CAN, RAO, batch, datCho, xongCho } = G, $ = i => document.getElementById(i), q = new URLSearchParams(location.search), nay = () => Date.now() + (MANG_NET?.lech || 0), kep = (v, a, b) => Math.max(a, Math.min(b, v)), NGAU = n => Math.floor(Math.random() * n)
