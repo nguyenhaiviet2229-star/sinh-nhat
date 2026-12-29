@@ -88,9 +88,9 @@ export function taoChoiChung(X) {
     }
     const hienNguoi = c => { dsNguoi.textContent = c ? `Đang chơi cùng: ${c}` : 'Chưa có ai vào cùng. Mở game này ở máy khác, nhập tên là gặp nhau.' }
     function moChung() {
-        if (!M.nha) return moBang('Chơi chung', h('p', '', 'Bản chạy thử trên máy này không nối mạng.')); const p = M.phong, luuRoi = p?.daVao && p.noi && trai.yen; dsNguoi = h('p', ''); hienNguoi([...ban.values()].map(b => b.ten).join(', '))
+        if (!M.nha) return moBang('Đổi người chơi', h('p', '', 'Bản chạy thử trên máy này không nối mạng.')); const p = M.phong, luuRoi = p?.daVao && p.noi && trai.yen; dsNguoi = h('p', ''); hienNguoi([...ban.values()].map(b => b.ten).join(', '))
         const moi = nut('Gửi link game', 'muc xanh', async () => { const link = location.origin + location.pathname; try { if (navigator.share) return await navigator.share({ title: document.title, url: link }) } catch (e) { if (e.name === 'AbortError') return } try { await navigator.clipboard.writeText(link); tin('Đã chép link') } catch { tin(link, 8) } })
-        moBang('Chơi chung', h('p', '', `Bạn đang là ${M.tk?.ten || tenVao || 'khách'}. Cả nhà chung một nông trại: ruộng, xu, kho, đồ vật và vật nuôi là của mọi người.`), dsNguoi, h('p', 'da-luu', luuRoi ? 'Mọi thứ đã được lưu lên mạng.' : p?.noi ? 'Đang lưu lên mạng…' : 'Chưa nối được mạng. Bạn vẫn chơi được, có mạng sẽ tự lưu lên.'), moi, nut('Đổi người chơi', 'muc', () => X.veChon()), ...(X.dsCu().length ? [nut('Nông trại cũ trên máy này', 'muc', X.moCu)] : []))
+        moBang('Đổi người chơi', h('p', '', `Bạn đang là ${M.tk?.ten || tenVao || 'khách'}. Cả nhà chung một nông trại: ruộng, xu, kho, đồ vật và vật nuôi là của mọi người.`), dsNguoi, h('p', 'da-luu', luuRoi ? 'Mọi thứ đã được lưu lên mạng.' : p?.noi ? 'Đang lưu lên mạng…' : 'Chưa nối được mạng. Bạn vẫn chơi được, có mạng sẽ tự lưu lên.'), moi, nut('Đổi người chơi', 'muc', () => X.veChon()), ...(X.dsCu().length ? [nut('Nông trại cũ trên máy này', 'muc', X.moCu)] : []))
     }
     const congXp = n => { if (M.phong?.daVao) M.phong.cong(n) }
     return { M, ban, trai, phang, sachNv, congXp, chay, moChung, vaoVai(ten, nv) { tenVao = ten; nvLuu = nv || '' } }

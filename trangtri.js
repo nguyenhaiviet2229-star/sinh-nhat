@@ -72,6 +72,12 @@ export const DO = {
     raovang: { ten: 'Rào hoàng gia', gia: 900, cap: 47, rao: 1, v: () => { const m = vl('#ffc93a', { roughness: 0.25, metalness: 0.55 }); return nhom(...[-L / 2, L / 2].flatMap(x => [hop(0.2, 1, 0.2, TR(), x, 0.5, 0, 0.02), cau(0.12, m, x, 1.1, 0, 1, 1, 1, 12)]), ...[0.18, 0.84].map(y => hop(L, 0.06, 0.05, m, 0, y, 0, 0.01)), ...[-0.4, 0, 0.4].map(x => vongTron(0.18, 0.025, m, x, 0.51, 0, 18)), ...[-0.2, 0.2].map(x => tru(0.02, 0.02, 0.66, m, x, 0.51, 0, 6))) } },
     laudai: { ten: 'Lâu đài nhỏ', gia: 60000, cap: 49, r: 1.7, v: () => { const m = vl('#efe6da', { roughness: 0.7 }), x2 = vl('#4f7fd0', { roughness: 0.5 }), g = nhom(hop(2, 1.5, 1.6, m, 0, 0.75, 0, 0.03), hop(0.62, 0.95, 0.1, VL.goDam, 0, 0.47, 0.8, 0.04), tru(0.5, 0.52, 2.7, m, 0, 1.6, -0.2, 16), non(0.68, 1.1, x2, 0, 3.5, -0.2, 16), tru(0.02, 0.02, 0.6, SAT(), 0, 4.25, -0.2, 5), hop(0.36, 0.2, 0.02, '#ff5f7f', 0.19, 4.42, -0.2, 0.004)); for (const a of [-1, 1]) for (const b of [-1, 1]) g.add(tru(0.36, 0.38, 2, m, a, 1, b * 0.8, 14), non(0.5, 0.8, x2, a, 2.4, b * 0.8, 14), hop(0.14, 0.3, 0.05, '#ffe08a', a, 1.45, b * 0.8 + b * 0.35, 0.02)); for (let i = -2; i <= 2; i++) g.add(hop(0.22, 0.2, 0.2, m, i * 0.36, 1.6, 0.72, 0.02)); g.add(hop(0.24, 0.42, 0.06, '#ffe08a', 0, 2.45, 0.3, 0.03)); return g } },
 }
+/* Trang trí chia theo chủ đề, mỗi món nằm trong đúng một chủ đề */
+export const CHU_DE = {
+    loi: { ten: 'Lối đi, rào', bt: '🧱', mon: ['duong', 'raogo', 'raotrang', 'raoda', 'raohoa', 'raosat', 'raohong', 'raovang'] }, hoa: { ten: 'Vườn hoa', bt: '🌷', mon: ['chauhoa', 'congvom', 'xehoa', 'buitron', 'aosen', 'hoadao'] },
+    den: { ten: 'Đèn', bt: '🏮', mon: ['den', 'denvuon', 'denlong', 'lotrai', 'thongden'] }, que: { ten: 'Đồng quê', bt: '🌾', mon: ['bunhin', 'cuonrom', 'homthu', 'thungqua', 'gieng', 'chongchong', 'coixay'] },
+    choi: { ten: 'Nghỉ chơi', bt: '⛺', mon: ['ghe', 'banan', 'leu', 'xichdu', 'choinghi', 'khinhkhi'] }, lon: { ten: 'Lộng lẫy', bt: '🏰', mon: ['tuongga', 'daiphun', 'tuongheo', 'cauvong', 'dongho', 'laudai'] },
+}
 export const DAI_RAO = L
 /* Sân chuồng 4,6 x 4,6: rào ba mặt, cửa mở về +z. Nhà ở góc trái phía sau, máng ăn dựng riêng ở CHO_MANG */
 export const NUA_CHUONG = 2.3, CHO_NHA = [-1.05, -1.5], CHO_MANG = [0.85, -1.6]

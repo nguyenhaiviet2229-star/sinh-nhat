@@ -1,5 +1,5 @@
 // Vật nuôi: bò sữa, máng ăn, món nhặt được
-import { T, vl, VL, luoi, cau, tru, hop, nang, ong, nhom, tien, thanh, gopKhoi } from './chung.js'
+import { T, vl, VL, luoi, cau, tru, hop, nang, ong, nhom, tien, thanh, gopKhoi, hoaTiet } from './chung.js'
 export function boSua() {
     const tr = vl('#fbf6ec', { roughness: 0.7 }), d = vl('#4a3a36', { roughness: 0.7 }), h = vl('#f2a7a5', { roughness: 0.6 }), sung = vl('#e8d3a0'), g = nhom(cau(0.5, tr, 0, 0.88, -0.05, 0.86, 0.82, 1.35), cau(0.27, tr, 0, 1.18, 0.78, 0.95, 1.05, 1), cau(0.2, h, 0, 1.06, 1.0, 1.15, 0.8, 0.75), cau(0.17, h, 0, 0.52, -0.32, 1, 0.7, 1.1))
     for (const [x, y, z, r] of [[0.3, 1.08, 0.12, 0.2], [-0.33, 0.96, -0.3, 0.23], [0.3, 0.86, -0.45, 0.17], [-0.24, 1.14, 0.3, 0.15]]) g.add(cau(r, d, x, y, z, 0.6, 0.9, 1.1, 14))
@@ -28,12 +28,17 @@ export function thuCung(k) {
     for (const s of [-1, 1]) { g.add(cau(0.026, '#1c1216', s * 0.075, 0.55, 0.39, 0.8, 1.2, 0.6, 10)); if (meo) { const t = luoi(new T.ConeGeometry(0.065, 0.14, 5), m, s * 0.11, 0.69, 0.22); g.add(t) } else g.add(cau(0.075, '#8a5426', s * 0.18, 0.5, 0.22, 0.5, 1.35, 0.8, 12)); for (const z of [-0.2, 0.12]) g.add(tru(0.05, 0.045, 0.2, z > 0 ? tr : m, s * 0.1, 0.1, z, 10)) }
     g.add(ong(meo ? [[0, 0.36, -0.28], [0.05, 0.5, -0.42], [0, 0.7, -0.4]] : [[0, 0.38, -0.28], [0, 0.5, -0.38], [0.02, 0.6, -0.36]], meo ? 0.03 : 0.04, m, 10)); return g
 }
-// Quầy bán đồ ăn, mặt trước hướng +z
-export function quayHang() {
-    const g = nhom(hop(2.6, 0.85, 0.75, VL.go, 0, 0.43, 0), hop(2.8, 0.09, 0.95, VL.goDam, 0, 0.9, 0), hop(1.7, 0.42, 0.06, '#fff0c4', 0, 0.48, 0.4)), do_ = vl('#e2452a', { roughness: 0.7 }), tr = vl('#fff6e6', { roughness: 0.7 })
-    for (const x of [-1.3, 1.3]) for (const z of [-0.36, 0.36]) g.add(tru(0.05, 0.055, 2.3, VL.goDam, x, 1.15, z, 10))
-    for (let i = 0; i < 8; i++) { const m = hop(0.38, 0.07, 1.5, i % 2 ? tr : do_, -1.33 + i * 0.38, 2.36, 0.08, 0.03), r = hop(0.38, 0.26, 0.05, i % 2 ? tr : do_, -1.33 + i * 0.38, 2.12, 0.8, 0.03); m.rotation.x = 0.16; g.add(m, r) }
-    for (const [x, m, sy] of [[-0.95, '#d98f3e', 0.65], [-0.62, '#e0a04e', 0.65], [0.1, '#ff9a2e', 1], [0.38, '#e2452a', 1]]) g.add(cau(0.15, m, x, 1.03, 0.1, 1.15, sy, 0.95)); const s = qSua(0.85, 0.94, 0.1, 1.3), b = nhom(tru(0.26, 0.26, 0.04, tr, -0.3, 0.97, 0.05), tru(0.2, 0.2, 0.17, '#ffd9e2', -0.3, 1.06, 0.05), cau(0.05, '#e2452a', -0.3, 1.18, 0.05)); g.add(s, b); return g
+// Chợ nông sản, mặt trước hướng +z: sạp dài nhiều sọt rau quả, mái vải sọc, kệ nước ép phía sau
+let bienCho; const veBien = () => bienCho ??= new T.MeshStandardMaterial({ roughness: 0.75, map: hoaTiet(512, 128, (c, w, h) => { c.fillStyle = '#fbf1e2'; c.fillRect(0, 0, w, h); c.strokeStyle = '#c24c6c'; c.lineWidth = 8; c.strokeRect(10, 10, w - 20, h - 20); c.fillStyle = '#6b3a4c'; c.font = "700 62px 'Be Vietnam Pro',sans-serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Chợ nông sản', w / 2, h / 2 + 4, w - 50) }) })
+export function choNongSan() {
+    const g = nhom(hop(4.6, 0.1, 2.3, VL.go, 0, 0.05, 0), hop(4.2, 0.62, 0.5, VL.go, 0, 0.41, 0.62), hop(4.36, 0.07, 0.66, VL.goDam, 0, 0.75, 0.62)), kem = vl('#fbf1e4', { roughness: 0.8 }), hong = vl('#d08a94', { roughness: 0.8 })
+    for (const x of [-2.15, 2.15]) g.add(tru(0.06, 0.07, 2.5, VL.goDam, x, 1.3, 0.95, 10), tru(0.06, 0.07, 2.8, VL.goDam, x, 1.45, -0.95, 10))
+    for (let i = 0; i < 12; i++) { const m = i % 2 ? kem : hong, x = -2.2 + i * 0.4, t = hop(0.4, 0.06, 2.55, m, x, 2.68, 0.05, 0.02), r = hop(0.4, 0.24, 0.05, m, x, 2.4, 1.3, 0.02), v = cau(0.2, m, x, 2.29, 1.3, 1, 0.6, 0.12, 12); t.rotation.x = 0.12; g.add(t, r, v) }
+    const sot = [['#d8483a', 0.11, 1], ['#ef8a34', 0.1, 1], ['#7fb24a', 0.14, 0.85], ['#7a4a8e', 0.1, 1.3], ['#f0c040', 0.11, 1]]
+    sot.forEach(([m, r, sy], i) => { const x = -1.68 + i * 0.84, k = nhom(hop(0.76, 0.05, 0.56, VL.goDam, 0, 0, 0, 0.01)), mau = vl(m, { roughness: 0.45 }); for (const e of [-1, 1]) k.add(hop(0.76, 0.17, 0.045, VL.go, 0, 0.07, e * 0.27, 0.01), hop(0.045, 0.17, 0.56, VL.go, e * 0.37, 0.07, 0, 0.01)); for (let a = 0; a < 4; a++) for (let b = 0; b < 3; b++) k.add(cau(r, mau, -0.255 + a * 0.17, 0.12 + (a + b) % 2 * 0.03, -0.17 + b * 0.17, 1, sy, 1, 12)); k.position.set(x, 0.87, 0.64); k.rotation.x = 0.3; g.add(k) })
+    g.add(hop(4.1, 0.06, 0.42, VL.goDam, 0, 1.15, -0.95), hop(4.1, 0.06, 0.42, VL.goDam, 0, 1.75, -0.95), hop(4.2, 1.9, 0.05, VL.go, 0, 1.2, -1.16)); ['#e2574a', '#f39a3c', '#8d5bb0', '#f2c94c', '#b8d36a', '#e58a9a', '#e2574a', '#f39a3c'].forEach((m, i) => { const x = -1.75 + i * 0.5; g.add(tru(0.08, 0.09, 0.26, vl(m, { roughness: 0.25 }), x, 1.31, -0.93, 12), tru(0.04, 0.05, 0.08, kem, x, 1.48, -0.93, 10)); if (i % 2) g.add(cau(0.15, '#d9964a', x, 1.86, -0.93, 1.3, 0.7, 0.9, 12)); else g.add(tru(0.13, 0.13, 0.05, kem, x, 1.8, -0.93, 14), cau(0.12, '#e7b06a', x, 1.86, -0.93, 1, 0.75, 1, 12)) })
+    const bien = luoi(new T.PlaneGeometry(2.3, 0.56), veBien(), 0, 3.02, 1.15); g.add(hop(2.46, 0.7, 0.08, VL.goDam, 0, 3.02, 1.1), bien); for (const x of [-0.95, 0.95]) g.add(tru(0.035, 0.035, 0.5, VL.goDam, x, 2.72, 1.08, 8))
+    for (const x of [-2.02, 2.02]) g.add(cau(0.13, vl('#ffcf7a', { emissive: '#ffb84a', emissiveIntensity: 0.4 }), x, 2.12, 1.12, 1, 1.15, 1, 14), tru(0.06, 0.06, 0.05, VL.goDam, x, 2.29, 1.12, 10)); return g
 }
 /* Vật nuôi thêm. Đầu hướng +z */
 const mat2 = (g, x, y, z, r = 0.026) => { for (const s of [-1, 1]) g.add(cau(r, '#1c1216', s * x, y, z, 0.8, 1.2, 0.7, 10)) }, chan4 = (g, x, z0, z1, cao, r, m, m2) => { for (const s of [-1, 1]) for (const z of [z0, z1]) g.add(tru(r, r * 0.85, cao, m, s * x, cao / 2 + 0.04, z, 10), tru(r * 0.95, r, 0.07, m2, s * x, 0.035, z, 10)) }

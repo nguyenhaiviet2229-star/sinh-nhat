@@ -54,13 +54,21 @@ export const CB = {
     lau: { ten: 'Lẩu thịt cá', bt: '🫕', can: { thitheo: 3, cahoi: 2, bapcai: 2, namcuc: 2 }, phut: 15, ban: 950, xp: 60, cap: 16 }, cahap: { ten: 'Cá hồi hấp đậu', bt: '🍱', can: { cahoi: 3, dauhalan: 3 }, phut: 18, ban: 1600, xp: 85, cap: 22 }, mamco: { ten: 'Mâm cỗ Thị Cà', bt: '🍽️', can: { thitheo: 5, cahoi: 3, bapcaitim: 1 }, phut: 30, ban: 3900, xp: 170, cap: 44 },
     nuocnho: { ten: 'Nước nho', bt: '🍇', can: { nho: 3 }, phut: 30, ban: 6200, xp: 210, cap: 30 }, nuocmia: { ten: 'Nước mía', bt: '🥤', can: { mia: 2 }, phut: 20, ban: 4700, xp: 180, cap: 36 },
 }
-// Quầy bán món nấu: khách mua dần, giá cao hơn 20%
-export const QUAY_MUA = { gia: 200, cap: 2 }, BAN_QUAY = { cho: 4, gia: 1.2, tu: 45, den: 120 }
+// Nấu ăn chia theo nhóm, mỗi món nằm trong đúng một nhóm
+export const NHOM_BEP = {
+    nuoc: { ten: 'Nước ép', bt: '🧃', mon: ['nuoctao', 'nuoccam', 'sinhto', 'nuocluu', 'nuocnho', 'nuocmia'] }, banh: { ten: 'Bánh', bt: '🥐', mon: ['banhmi', 'bapno', 'banhbao', 'banhbi', 'banhmat', 'banhkem'] },
+    thit: { ten: 'Món thịt', bt: '🍖', mon: ['thitxao', 'thitkho', 'thitnuong', 'capcuon', 'thitsuplo'] }, ca: { ten: 'Món cá', bt: '🐟', mon: ['cachien', 'canhca', 'cakho', 'casot', 'canuong', 'cahap'] },
+    canh: { ten: 'Trứng, canh, lẩu', bt: '🍲', mon: ['trungchien', 'canhnam', 'lau', 'opla', 'mamco'] }, nhe: { ten: 'Ăn nhẹ', bt: '🥗', mon: ['salad', 'suachua', 'mutdao', 'phomai', 'phomaide', 'trahoa'] },
+}
+// Chợ nông sản mua món nấu: mỗi phiên 15 phút mua 6 món, giá cao hơn giá gốc. Tính theo giờ nên máy nào cũng thấy cùng 6 món
+export const CHO = { phut: 15, mon: 6, tu: 1.2, buoc: 0.05, bac: 8 }
+const bam = (k, p) => { let n = p * 7919 + 17; for (const c of k) n = Math.imul(n ^ c.charCodeAt(0), 16777619) >>> 0; n ^= n >>> 15; n = Math.imul(n, 2246822519) >>> 0; return (n ^ n >>> 13) >>> 0 }
+export const phienCho = luc => Math.floor(luc / (CHO.phut * 6e4)), monCho = (p, cap) => { const ds = Object.keys(CB).sort((a, b) => CB[a].cap - CB[b].cap), toi = Math.max(cap, CB[ds[CHO.mon - 1]].cap); return ds.filter(k => CB[k].cap <= toi).sort((a, b) => bam(a, p) - bam(b, p)).slice(0, CHO.mon) }, nhanCho = (k, p) => CHO.tu + bam(k + 'g', p) % (CHO.bac + 1) * CHO.buoc
 export const NANG = {
     dungcu: { ten: 'Dụng cụ xịn', bt: '⛏️', ta: 'Làm việc nhanh hơn 10% mỗi bậc', gia: 150, max: 5 }, giay: { ten: 'Giày chạy', bt: '👟', ta: 'Đi nhanh hơn 6% mỗi bậc', gia: 120, max: 5 }, gio: { ten: 'Khéo bán hàng', bt: '🧺', ta: 'Bán được giá hơn 4% mỗi bậc', gia: 300, max: 5 },
     giong: { ten: 'Giống tốt', bt: '🌱', ta: 'Cây mới gieo lớn nhanh hơn 5% mỗi bậc', gia: 400, max: 5 }, kho: { ten: 'Nới kho', bt: '📦', ta: 'Kho chứa thêm 40 món mỗi bậc', gia: 200, max: 5 }, xuong: { ten: 'Thêm bếp', bt: '🔥', ta: 'Xưởng làm thêm 1 món cùng lúc', gia: 500, max: 4 },
     chuong: { ten: 'Chăm vật nuôi', bt: '🐮', ta: 'Mỗi lần nhặt thêm 1 món', gia: 600, max: 3 },
-    quay: { ten: 'Quầy rộng hơn', bt: '🏪', ta: 'Bày thêm 2 món mỗi bậc', gia: 400, max: 3 },
+    quay: { ten: 'Khách quen ở chợ', bt: '🏪', ta: 'Chợ trả giá hơn 5% mỗi bậc', gia: 400, max: 3 },
     ao: { ten: 'Ao rộng hơn', bt: '🐟', ta: 'Nuôi thêm 4 con cá mỗi bậc', gia: 350, max: 3 },
 }
 export const giaNang = (k, bac) => Math.round(NANG[k].gia * 2.4 ** bac / 10) * 10
@@ -69,7 +77,6 @@ export const PHAN = { gia: 30, goi: 5 }
 export const VIEC = { thu: 'Thu hoạch', gieo: 'Gieo hạt', tuoi: 'Tưới cây', nhat: 'Nhặt đồ của vật nuôi', cau: 'Vớt cá nuôi', don: 'Giao đơn hàng', bep: 'Nấu xong món ăn' }
 // Một ngày chia đều ba buổi
 export const BUOI = ['Sáng', 'Trưa', 'Tối'], buoi = gio => Math.min(2, Math.floor(gio * 3))
-export const QUA_NGAY = [50, 80, 120, 160, 220, 300, 500]
 export const DANH = [
     ['thu', 50, 'Tay hái mới', 100], ['thu', 500, 'Thợ gặt', 800], ['thu', 5000, 'Vua mùa màng', 6000], ['tuoi', 100, 'Bạn của cây', 200], ['tuoi', 1000, 'Thần mưa', 2000], ['nhat', 40, 'Người chăn nuôi', 300], ['nhat', 400, 'Chủ trại lớn', 2500],
     ['cau', 10, 'Người nuôi cá', 150], ['cau', 100, 'Vua ao cá', 1500], ['don', 5, 'Giao hàng chăm chỉ', 250], ['don', 50, 'Cả làng yêu quý', 3000], ['bep', 5, 'Đầu bếp tập sự', 250], ['bep', 60, 'Siêu đầu bếp', 3500], ['dat', 1, 'Mở mang bờ cõi', 500], ['dat', 100, 'Địa chủ Thị Cà', 10000], ['xu', 10000, 'Hũ tiền đầy', 500], ['xu', 1000000, 'Triệu phú nông trại', 20000],
