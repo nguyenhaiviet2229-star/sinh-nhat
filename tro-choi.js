@@ -1,7 +1,8 @@
 // Casino Thị Cà: sảnh chọn trò, bàn chơi, chơi chung qua mạng, máy thế chỗ. Không cá cược, thắng thì cả trại được thưởng xu.
 // Bàn nằm ở trai/<mã>/d/don/d2/ban/<trò>/v<số>: mỗi nước là một bản mới, máy chủ chỉ nhận người ghi trước nên bấm cùng lúc không đè nhau
 import { TRO, diemGhe, raiQuan, laQuan, oThat, CANH, HINH_THE, DUONG, MAU_NGUA, TEN_MAU } from './tro-choi-luat.js'
-export const THUONG = 100
+// Để thấp hơn hẳn làm ruộng: chơi cho vui, không phải để cày tiền
+export const THUONG = 30
 const TEN_MAY = ['Máy Bờm', 'Máy Cuội', 'Máy Bống'], CAM = ['👏', '😂', '😍', '😭', '😡', '🎉'], CAU = ['Nhanh lên nào!', 'Hay quá!', 'Ván nữa nhé!'], NOI_LAU = 4500
 const LUAT = {
     quan: ['Chọn một ô ở hàng của mình, rồi chọn rải sang trái hay phải.', 'Rải hết mà ô kế tiếp còn quân thì bốc lên rải tiếp. Ô kế trống thì ăn hết ô sau nó, cứ cách một ô trống lại được ăn nữa.', 'Gặp ô quan, hoặc hai ô trống liền nhau, thì hết lượt.', 'Mỗi dân 1 điểm, mỗi quan 10 điểm. Hai ô quan trống thì hết ván, quân hàng ai người ấy lấy.'],

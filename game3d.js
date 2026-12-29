@@ -3,7 +3,7 @@ import { T, NET, dungGon, vl, luoi, hop, tru, ong, cau, nhom, tien, VL, gopKhoi 
 NET.cau = 0.5; NET.la = [2, 3]; NET.hop = 1; NET.game = true
 // Màu tươi hơn một chút, tính ngay lúc tô
 T.ShaderChunk.tonemapping_fragment += '\n#if defined( TONE_MAPPING )\n{float xam=dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722));gl_FragColor.rgb=max(mix(vec3(xam),gl_FragColor.rgb,1.12),0.);}\n#endif'
-const [{ CAY, QUA, CAY_TOI_DA, laCay, CA, TRAI_CA, CB, DON, NHOM_BEP, PET, CAP_PET, TEN_GAME, NUOI, CAP_CUOI, canXp, BUOI, buoi, TUOI_BOT, KHOA: KHOA0, NV0, NV_NHA, giaDo, moi, so, phutChu }, G, C, N] = await Promise.all([import('./luat.js'), import('./thegioi.js'), import('./cay.js'), import('./nguoi.js')]), { DO, CHU_DE, CHU_DE_LON, DAI_RAO, sanChuong, oDat, NUA_CHUONG, CHO_NHA, CHO_MANG } = await import('./trangtri.js'), VN = await import('./vatnuoi.js'), { macDinh, taoChucNang } = await import('./chucnang.js'), { taoChoiChung, taoMang } = await import('./choichung.js'), { manTao } = await import('./taonv.js'), { taoCho } = await import('./racho.js'), { taoTroChoi } = await import('./tro-choi.js'), { thuCung, theoChu, choThu } = await import('./thucung.js'), { banCao, tinhNhay, doCao, giayBay } = await import('./nhay.js')
+const [{ CAY, QUA, CAY_TOI_DA, laCay, CA, TRAI_CA, CB, DON, NHOM_BEP, PET, CAP_PET, giaDon, TEN_GAME, NUOI, CAP_CUOI, canXp, BUOI, buoi, TUOI_BOT, KHOA: KHOA0, NV0, NV_NHA, giaDo, moi, so, phutChu }, G, C, N] = await Promise.all([import('./luat.js'), import('./thegioi.js'), import('./cay.js'), import('./nguoi.js')]), { DO, CHU_DE, CHU_DE_LON, DAI_RAO, sanChuong, oDat, NUA_CHUONG, CHO_NHA, CHO_MANG } = await import('./trangtri.js'), VN = await import('./vatnuoi.js'), { macDinh, taoChucNang } = await import('./chucnang.js'), { taoChoiChung, taoMang } = await import('./choichung.js'), { manTao } = await import('./taonv.js'), { taoCho } = await import('./racho.js'), { taoTroChoi } = await import('./tro-choi.js'), { thuCung, theoChu, choThu } = await import('./thucung.js'), { banCao, tinhNhay, doCao, giayBay } = await import('./nhay.js')
 let MANG_NET = null, luuThem = null
 const { KC, SO_O, tamO, VAT_CAN, RAO, batch, datCho, xongCho } = G, $ = i => document.getElementById(i), q = new URLSearchParams(location.search), nay = () => Date.now() + (MANG_NET?.lech || 0), kep = (v, a, b) => Math.max(a, Math.min(b, v)), NGAU = n => Math.floor(Math.random() * n)
 const h = (tag, lop, ...con) => { const e = document.createElement(tag); if (lop) e.className = lop; e.append(...con); return e }, nut = (chu, lop, f) => { const b = h('button', lop, chu); b.type = 'button'; b.onclick = f; return b }
@@ -92,14 +92,23 @@ function thuVe(k, x, y, z) { CN.nhan(k, x, y, z); hienSo() }
 /* Đơn hàng: mọi thứ lấy từ kho, mỗi ngày trong game có một đơn, càng lên cấp càng khó */
 const TEN_KHACH = ['Bác Ba', 'Cô Tư', 'Chú Năm', 'Bà Sáu', 'Anh Bảy', 'Chị Út'], conCho = m => Object.keys(NUOI).find(n => NUOI[n].sp === m || NUOI[n].sp2 === m), canDon = k => !t.don?.xong && t.don?.mon.find(m => m.k === k)?.n || 0, thieuDon = k => canDon(k) - (t.kho[k] || 0)
 const lamDuoc = m => CAY[m] ? CAY[m].cap <= t.cap : CA[m] ? coDo('ch_ca') && CA[m].cap <= t.cap : laCay(m) ? coCay(m) : t.dan[conCho(m)] > 0, coThitCa = k => Object.keys(CB[k].can).some(m => m === 'thitheo' || CA[m])
+/* Đơn chỉ xin món kịp làm trong một ngày (7 phút): có sẵn trong kho, sắp chín, hoặc trồng mới kịp */
+const KIP = DON.phut - 1.5
+const sapCo = (k, cho) => { const kip = luc => luc - nay() <= cho * 6e4; return (t.kho[k] || 0) + (CAY[k] ? Object.values(t.o).filter(o => o?.k === k && kip(o.t0 + o.dai)).length : CA[k] ? t.ao.filter(q => q.k === k && kip(q.xong)).length : laCay(k) ? 3 * t.tt.filter(d => d.k === 'c_' + k && kip(d.q || 0)).length : Object.keys(NUOI).reduce((a, n) => a + ((NUOI[n].sp === k || NUOI[n].sp2 === k) && t.nuoi[n] && kip(t.nuoi[n]) ? t.anDan?.[n] || 1 : 0), 0)) }
+function soKip(k, cho = KIP) { const co = sapCo(k, cho); return CAY[k] ? CAY[k].cap <= t.cap && CAY[k].phut * (1 - TUOI_BOT) <= cho ? 99 : co : CA[k] ? co + (lamDuoc(k) && CA[k].phut * (1 - TUOI_BOT) <= cho ? 4 : 0) : co }
+const monKip = (k, n) => (t.kho[k] || 0) >= n || CB[k].cap <= t.cap && CB[k].phut < KIP && 2 + (t.nang?.xuong || 0) - t.bep.filter(b => b.xong - nay() > 6e4).length >= n && Object.entries(CB[k].can).every(([m, c]) => soKip(m, KIP - CB[k].phut) >= c * n)
 function taoDon() {
-    const bac = t.cap < DON.bac[1].tu ? 0 : t.cap < DON.bac[2].tu ? 1 : 2, them = Math.min(8, Math.floor(t.cap / 4)), mon = [], boc = ds => ds.splice(NGAU(ds.length), 1)[0], nhanh = k => bac || (CAY[k] || QUA[k] || CA[k] || CB[k]).phut <= (CB[k] ? 8 : 6)
-    const rau = Object.keys(CAY).filter(k => lamDuoc(k) && nhanh(k)).slice(-8), khac = [...Object.keys(QUA).filter(k => lamDuoc(k)), ...Object.keys(CA).filter(k => lamDuoc(k) && nhanh(k))], nau = Object.keys(CB).filter(k => CB[k].cap <= t.cap && Object.keys(CB[k].can).every(lamDuoc) && nhanh(k)).sort((a, b) => CB[a].cap - CB[b].cap), thitCa = nau.filter(coThitCa).slice(-5)
-    for (let i = [2, 2, 3][bac]; i-- && rau.length;) mon.push({ k: boc(rau), c: 0, n: 3 + NGAU(3) + them })
-    if (t.cap > 2) for (let i = [1, 1, 2][bac]; i-- && khac.length;) mon.push({ k: boc(khac), c: 0, n: 2 + NGAU(2) + Math.floor(t.cap / 12) })
-    for (let i = 0; i < [1, 2, 2][bac] + (t.cap >= 35 ? 1 : 0); i++) { const ds = i === 0 && thitCa.length ? thitCa : nau.slice(-8).filter(k => !mon.some(m => m.k === k)); if (ds.length) mon.push({ k: boc(ds), c: 0, n: [1, 1, 2][bac] }) }
-    const goc = mon.reduce((a, m) => a + m.n * (CAY[m.k] || QUA[m.k] || CA[m.k] || CB[m.k]).ban, 0)
-    t.don = { ten: TEN_KHACH[NGAU(6)], mon, bac, xu: Math.round(goc * DON.bac[bac].nhan) + 25, xp: Math.round((10 + t.cap * 4) * (1 + (mon.length - 2) * 0.5)) }
+    const bac = t.cap < DON.bac[1].tu ? 0 : t.cap < DON.bac[2].tu ? 1 : 2, them = Math.min(8, Math.floor(t.cap / 4)), mon = [], boc = ds => ds.splice(NGAU(ds.length), 1)[0], nCB = [1, 1, 2][bac], cayNhanh = k => CAY[k] && soKip(k) === 99
+    const rau = Object.keys(CAY).filter(k => CAY[k].cap <= t.cap && soKip(k) >= 3).slice(-8), khac = [...Object.keys(QUA).filter(k => lamDuoc(k)), ...Object.keys(CA).filter(k => CA[k].cap <= t.cap)].filter(k => soKip(k) >= 2), nau = Object.keys(CB).filter(k => monKip(k, 1)).sort((a, b) => CB[a].cap - CB[b].cap), thitCa = nau.filter(coThitCa).slice(-5)
+    const lay = k => { mon.push({ k, c: 0, n: cayNhanh(k) ? 3 + NGAU(3) + them : Math.min(soKip(k), CAY[k] ? 3 + NGAU(3) : 2 + NGAU(2) + Math.floor(t.cap / 12)) }) }
+    for (let i = [2, 2, 3][bac]; i-- && rau.length;) lay(boc(rau))
+    if (t.cap > 2) for (let i = [1, 1, 2][bac]; i-- && khac.length;) lay(boc(khac))
+    // Món nấu: ưu tiên có thịt cá. Nhiều nhất một món phải nấu mới, các món còn lại phải có sẵn trong kho; nguyên liệu không tính trùng với phần đơn đã xin
+    let nauMoi = 0; for (let i = 0; i < [1, 2, 2][bac] + (t.cap >= 35 ? 1 : 0); i++) {
+        const duoc = k => !mon.some(m => m.k === k) && ((t.kho[k] || 0) > 0 || !nauMoi && Object.entries(CB[k].can).every(([m, c]) => soKip(m, KIP - CB[k].phut) >= c + (mon.find(q => q.k === m)?.n || 0))), a = thitCa.filter(duoc), ds = i === 0 && a.length ? a : nau.slice(-8).filter(duoc); if (!ds.length) break
+        const k = boc(ds), san = t.kho[k] || 0; if (!san) nauMoi = 1; mon.push({ k, c: 0, n: san ? Math.min(san, nCB) : 1 })
+    }
+    t.don = { ten: TEN_KHACH[NGAU(6)], mon, bac, xu: giaDon(mon, bac, t.nang), xp: Math.round((10 + t.cap * 4) * (1 + (mon.length - 2) * 0.5)) }
 }
 if (!t.don) taoDon()
 const xongDon = () => t.don.mon.every(m => m.c >= m.n); let choDon = 0
