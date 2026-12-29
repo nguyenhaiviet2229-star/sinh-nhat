@@ -1,8 +1,7 @@
 // Chơi chung: tài khoản, phòng tối đa 4 người, thấy nhau đi lại. Firebase Authentication + Realtime Database
 import { MAY_CHU } from './maychu.js'
 import { taoTraiChung, phang } from './traichung.js'
-import { sachCo, giaDo } from './luat.js'
-import { thuCung, theoChu, choThu } from './thucung.js'
+import { sachCo } from './luat.js'
 export const TOI_DA = 4
 export function taoMang() {
     const hoi = new URLSearchParams(location.search), THU = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && hoi.get('mc') === 'thu', GIO = { '.sv': 'timestamp' }
@@ -79,14 +78,14 @@ export function taoChoiChung(X) {
         trai.nhip(dt, X.muaChung)
         for (const [k, v] of ds) {
             const x = so(v.x, -70, 70), z = so(v.z, -70, 70), o = v.o ? 1 : 0; let b = ban.get(k)
-            if (!b || b.nv !== v.nv) { const cu = b; if (cu) xoa(k); const sach = sachNv(v.nv); b = { nv: v.nv, o: -1, thu: sach.pet ? X.dungGon(() => thuCung(sach.pet)) : null, pp: choThu(cu?.x ?? x, cu?.z ?? z), ten: String(v.ten || 'Bạn').slice(0, 30), so: cu?.so ?? [0, 1, 2].find(i => ![...ban.values()].some(q => q.so === i)) ?? 0, goc: X.dungGon(() => N.nguoi(sach)), x: cu?.x ?? x, z: cu?.z ?? z, g: cu?.g ?? so(v.g, -7, 7), pha: 0, v: 0, xe: null, nhan: h('span', 'ten-ban') }; b.nhan.textContent = b.ten; document.getElementById('bay').append(b.nhan); boBong(b.goc); if (b.thu) boBong(b.thu); s.add(b.goc); ban.set(k, b); if (!cu) { tin(`${b.ten} vừa vào trại`); reo() } }
+            if (!b || b.nv !== v.nv) { const cu = b; if (cu) xoa(k); const sach = sachNv(v.nv); b = { nv: v.nv, o: -1, thu: sach.pet ? X.dungGon(() => X.thuCung(sach.pet)) : null, pp: X.choThu(cu?.x ?? x, cu?.z ?? z), ten: String(v.ten || 'Bạn').slice(0, 30), so: cu?.so ?? [0, 1, 2].find(i => ![...ban.values()].some(q => q.so === i)) ?? 0, goc: X.dungGon(() => N.nguoi(sach)), x: cu?.x ?? x, z: cu?.z ?? z, g: cu?.g ?? so(v.g, -7, 7), pha: 0, v: 0, xe: null, nhan: h('span', 'ten-ban') }; b.nhan.textContent = b.ten; document.getElementById('bay').append(b.nhan); boBong(b.goc); if (b.thu) boBong(b.thu); s.add(b.goc); ban.set(k, b); if (!cu) { tin(`${b.ten} vừa vào trại`); reo() } }
             // Bạn ở chợ thì nằm trong cảnh chợ, ở trại thì nằm trong cảnh trại, không bao giờ lẫn vào nhau
-            const c0 = X.canhCua(o); if (c0 && b.canh !== c0) { b.canh = c0; b.x = x; b.z = z; b.pp = choThu(x, z); c0.add(b.goc); if (b.xe) { bo(b.xe); b.xe = null } if (b.thu) c0.add(b.thu) } const thay = !!c0; b.o = o; b.goc.visible = thay; if (b.thu) b.thu.visible = thay
+            const c0 = X.canhCua(o); if (c0 && b.canh !== c0) { b.canh = c0; b.x = x; b.z = z; b.pp = X.choThu(x, z); c0.add(b.goc); if (b.xe) { bo(b.xe); b.xe = null } if (b.thu) c0.add(b.thu) } const thay = !!c0; b.o = o; b.goc.visible = thay; if (b.thu) b.thu.visible = thay
             const nen = o ? X.NEN : 0, dx = x - b.x, dz = z - b.z, d = Math.hypot(dx, dz), m = Math.min(1, dt * 6), toc = d > 0.04 ? d * m / Math.max(dt, 0.001) : 0; if (d > 9) { b.x = x; b.z = z } else { b.x += dx * m; b.z += dz * m } b.v += (toc - b.v) * Math.min(1, dt * 8); let e = so(v.g, -7, 7) - b.g; b.g += Math.atan2(Math.sin(e), Math.cos(e)) * Math.min(1, dt * 9)
             if (v.xe && !o && !b.xe) { b.xe = mayCay(MAU_XE[b.so]); boBong(b.xe); s.add(b.xe); b.xe.add(b.goc) } else if (!v.xe && b.xe) { s.add(b.goc); bo(b.xe); b.xe = null }
             veGoc(b.goc); const { than, tay: [t0, t1] } = b.goc.userData; if (b.xe) { b.xe.position.set(b.x, 0.06, b.z); b.xe.rotation.set(0, b.g, 0); for (const [w, r] of b.xe.userData.banh) w.rotation.x += b.v * dt / r; b.goc.position.set(0, 0.6, -0.5); b.goc.rotation.set(0, 0, 0); N.tuThe(b.goc, 'lai') }
             else { b.goc.position.set(b.x, nen, b.z); b.goc.rotation.set(0, b.g, 0); if (b.v > 0.25) { b.pha += dt * (4 + b.v * 2.1); N.tuThe(b.goc, 'di', b.pha); than.position.y += Math.abs(Math.cos(b.pha)) * 0.05 } else if (v.a) { const q = Math.sin(g * 9) * 0.5; than.rotation.x = 0.12; t0.goc.rotation.set(-1.15 + q, 0, 0.25); t1.goc.rotation.set(-1.15 + q, 0, -0.25) } }
-            if (b.thu) theoChu(b.thu, b.pp, b, dt, g, nen)
+            if (b.thu) X.theoChu(b.thu, b.pp, b, dt, g, nen)
             vt.set(b.x, b.xe ? 2.9 : 2.15, b.z).project(cam); b.nhan.hidden = o !== (X.oCho() ? 1 : 0) || vt.z > 1 || Math.abs(vt.x) > 1.1 || Math.abs(vt.y) > 1.1 || !X.san(); if (!b.nhan.hidden) { b.nhan.style.left = (vt.x + 1) * 50 + '%'; b.nhan.style.top = (1 - vt.y) * 50 + '%' }
         }
         const c = [...ban.values()].map(b => b.ten).join(', '); if (dsNguoi?.isConnected && c !== tenCu) hienNguoi(c); tenCu = c
