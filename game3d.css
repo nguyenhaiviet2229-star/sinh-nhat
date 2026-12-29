@@ -145,6 +145,8 @@ body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellips
 .game .tabs button.khoa-nut,.game .tabcon button.khoa-nut{background:#efe3df;color:#7a5564}.game #cu button.khoa-nut{background:#f1e6e2;border-color:#dcc6c6;color:#7a5564}.game #zoom .khoa-nut b{background:#8d6a77}.game #zoom .khoa-nut>span{opacity:.6}#z-cho[hidden]{display:none!important}
 .game #don .dau-don.khoa-nut{padding-left:30px;background:#f1e6e2;border-color:#dcc6c6;color:#7a5564}.game #don .dau-don.khoa-nut::before{left:10px;right:auto;top:50%;transform:translateY(-50%)}.dau-don.khoa-nut em{margin-left:auto;font-style:normal;font-weight:700}
 .trong .muc.khoa{background:#efe3df;color:#7a5564}
+/* Đủ năm mục trên máy hẹp thì chữ xuống dòng, không tràn */
+@media (max-width:400px){.game .tabs:has(:nth-child(5)) button{padding:4px 1px;font-size:11.5px;line-height:1.1;white-space:normal;overflow-wrap:normal}}
 /* Hướng dẫn: vòng sáng, mũi tên, ô chữ. Chạm xuyên qua được, trừ các nút trong ô chữ */
 #hd{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none;font-family:'Be Vietnam Pro',sans-serif}#hd>*{position:absolute;left:0;top:0;box-sizing:border-box}#hd[hidden],#hd [hidden]{display:none!important}
 .hd-vong{border:4px solid #ffd54a;box-shadow:0 0 0 200vmax rgb(70 25 45/.34),0 0 18px 4px rgb(255 213 74/.75)}

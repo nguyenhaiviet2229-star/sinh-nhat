@@ -22,13 +22,13 @@ export function taoHuongDan(X) {
             { chu: 'Mỗi ngày có một đơn hàng. Bấm vào đây xem khách cần gì.', den: () => $('don').querySelector('.dau-don'), xong: () => t.donMo || t.don.xong || tieuDe().startsWith('Đơn của') },
             { doc: 1, chu: 'Đồ trong kho tự tính vào đơn. Gom đủ rồi bấm Gửi đơn, được nhiều xu lắm!', den: () => $('don').querySelector('.gui-don'), xong: s => s.don > 0 }] },
         dat: { ten: 'Mua thêm đất', buoc: [
-            { chu: 'Chạm vào bãi cỏ trống để mở thêm ruộng.', den: () => X.coTrong(), xong: () => tieuDe() === 'Mở rộng đất' },
+            { luon: 1, chu: 'Chạm vào bãi cỏ trống để mở thêm ruộng.', den: () => X.coTrong(), xong: () => tieuDe() === 'Mở rộng đất' },
             the('Bấm đây để mua 1 ô đất.', '.muc.xanh', () => S.dat > 0)] },
         nuoi: { ten: 'Chuồng và vật nuôi', buoc: [gio, tab(0, 3, 'Vào Giống, chọn Vật nuôi.'), the('Mua chuồng gà, đặt đâu cũng được. Có chuồng rồi mua gà về.', '.luoi button')] },
         bep: { ten: 'Nấu ăn', buoc: [gio, tab(2, null, 'Vào mục Nấu ăn.'), the('Chọn một món. Đủ nguyên liệu thì bấm Nấu.', '.cong-thuc .muc', () => t.bep.length > S.bep0)] },
         cayqua: { ten: 'Cây ăn quả', buoc: [gio, tab(0, 1, 'Vào Giống, chọn Cây quả.'), the('Chọn cây rồi trồng trên cỏ. Hái xong cây lại ra quả.', '.luoi button:not(.khoa)')] },
         pho: { ten: 'Ra phố, bán món ăn', pho: 1, buoc: [raPho('Bấm Ra phố để đi bán món ăn.'), tiem('nongsan', 'Tiệm nông sản', 'Chạm vào tiệm Nông sản. Món nấu bán ở đây được giá cao.'), { chu: 'Bán xong thì đóng bảng, rồi bấm Về trại.', den: () => bang.hidden ? $('ve-trai') : trongBang('.dong'), xong: () => !X.oCho() }] },
-        voi: { ten: 'Vòi tưới tự động', bo: () => !!t.voi.mo, buoc: [{ chu: 'Chạm vào bãi cỏ trống để mở bảng đất.', den: () => X.coTrong(), xong: () => tieuDe() === 'Mở rộng đất' }, the('Lắp vòi này thì cả ruộng tự tưới.', '.mua-voi', () => t.voi.mo)] },
+        voi: { ten: 'Vòi tưới tự động', bo: () => !!t.voi.mo, buoc: [{ luon: 1, chu: 'Chạm vào bãi cỏ trống để mở bảng đất.', den: () => X.coTrong(), xong: () => tieuDe() === 'Mở rộng đất' }, the('Lắp vòi này thì cả ruộng tự tưới.', '.mua-voi', () => t.voi.mo)] },
         trangtri: { ten: 'Trang trí', buoc: [gio, tab(1, null, 'Vào mục Trang trí.'), the('Chọn một món rồi đặt ở chỗ bạn thích.', '.luoi button:not(.khoa)')] },
         xe: { ten: 'Lái máy cày', buoc: [
             { chu: 'Đi tới ruộng mới lái được máy cày.', den: () => X.oGan(null), xong: () => X.oRuong() },
@@ -60,7 +60,7 @@ export function taoHuongDan(X) {
     }
     function ve() {
         const B = BAI[dang].buoc[b], n = BAI[dang].buoc.length, W = innerWidth, H = innerHeight, d = B.den(), r = khungDich(d)
-        if (!r && !B.doc || !bang.hidden && !(d instanceof Element && bang.contains(d))) { goc.hidden = true; return } // chưa thấy nút, hoặc đang mở bảng khác: đợi
+        if (!r && !B.doc && !B.luon || !bang.hidden && !(d instanceof Element && bang.contains(d))) { goc.hidden = true; return } // chưa thấy nút, hoặc đang mở bảng khác: đợi. Bước có luon thì chưa thấy chỗ vẫn hiện chữ
         const m = n > 1 ? `${b + 1}/${n}` : ''; if (chu.textContent !== B.chu) chu.textContent = B.chu; if (dem.textContent !== m) dem.textContent = m; nTiep.hidden = !B.doc; nHet.hidden = conLai().length < 3; goc.hidden = false; vong.hidden = mui.hidden = !r
         const w = o.offsetWidth, c = o.offsetHeight; if (!r) return dat(o, (W - w) / 2, H * 0.28)
         vong.style.width = r[2] - r[0] + 'px'; vong.style.height = r[3] - r[1] + 'px'; vong.style.borderRadius = r[4] ? '50%' : '18px'; dat(vong, r[0], r[1])
