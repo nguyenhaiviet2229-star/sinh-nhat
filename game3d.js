@@ -36,7 +36,7 @@ const toi = { x: t.x, z: t.z, g: Math.PI, v: 0, pha: 0, lam: 0, dai: 0, viec: nu
 const cuocM = gopKhoi(C.cuocCam()), binh = gopKhoi(nhom(tru(0.13, 0.15, 0.24, vl('#49b6d8', { roughness: 0.35 }), 0, 0, 0), ong([[0.12, -0.05, 0], [0.26, 0.02, 0], [0.34, 0.14, 0]], 0.026, vl('#49b6d8', { roughness: 0.35 })), tru(0.06, 0.035, 0.05, vl('#dfe6ea'), 0.36, 0.17, 0), ong([[-0.12, 0.08, 0], [-0.25, 0.05, 0], [-0.22, -0.08, 0], [-0.13, -0.08, 0]], 0.02, vl('#2f7f9c')))), gio = gopKhoi(nhom(tien([[0, 0], [0.15, 0], [0.2, 0.17], [0.215, 0.19]], VL.go), ong([[-0.2, 0.18, 0], [-0.13, 0.38, 0], [0, 0.44, 0], [0.13, 0.38, 0], [0.2, 0.18, 0]], 0.018, VL.goDam)))
 const xe = C.mayCay('#ee8fa5', '#fff4e6'); gopKhoi(xe); xe.visible = false; s.add(xe); const dungCu = nhom(cuocM, binh, gio); for (const d of dungCu.children) d.visible = false
 function dungNguoi() { if (ng3) { ng3.removeFromParent(); ng3.traverse(o => o.isMesh && o.geometry.dispose()) } ng3 = N.nguoi(t.nv); ng3.add(dungCu); datXe() }
-function datXe() { xe.visible = xeBat; if (xeBat) { xe.add(ng3); ng3.position.set(0, 0.6, -0.5); ng3.rotation.set(0, 0, 0) } else canhNay().add(ng3) }
+function datXe() { xe.visible = xeBat; toi.ben = xeBat ? 2 : 0; if (xeBat) { xe.add(ng3); ng3.position.set(0, 0.6, -0.5); ng3.rotation.set(0, 0, 0) } else canhNay().add(ng3) }
 const canhNay = () => RACHO?.o ? RACHO.canh : s; let RACHO = null // đang ở chợ thì mọi thứ đi theo người chơi nằm trong cảnh chợ
 const veGoc = () => ng3.traverse(o => { const g = o.userData.goc0; if (g && o !== ng3) { o.position.copy(g[0]); o.rotation.copy(g[1]) } })
 /* Khung vàng, hạt bay */
@@ -240,7 +240,7 @@ $('n-nv').onclick = () => moBang('Menu', nut('Đổi người chơi', 'muc xanh'
 /* Tạo nhân vật */
 let dangTao = false
 function moTao() { dongBang(); if (xay) thoiXay(); dangTao = true; quayTao = 0.12; if (xeBat) nXe.onclick(); $('tin').hidden = true; $('hud').hidden = true; $('tao').hidden = $('td-tao').hidden = false; toi.dich = null; toi.g = 0.25; toi.lam = 0; veTao() }
-const GOC_NV = { dau: [1.2, 1.02, 3.1], mu: [1.35, 1.2, 3.9], nguoi: [0.72, 0.5, 3.1], chan: [0.42, 0.09, 1.35] }, hinhNv = (o, k) => chup('t' + k + JSON.stringify(mac(o)), () => { const p = N.nguoi(o); p.rotation.y = k === 'chan' ? 0.55 : 0.28; return p }, [0, GOC_NV[k][0], GOC_NV[k][2]], [0, GOC_NV[k][1], 0], 22)
+const GOC_NV = { dau: [1.2, 1.02, 3.1], mu: [1.35, 1.2, 3.9], nguoi: [0.72, 0.5, 3.1], chan: [0.42, 0.09, 1.35], ca: [0.95, 0.86, 5.1] }, hinhNv = (o, k) => chup('t' + k + JSON.stringify(mac(o)), () => { const p = N.nguoi(o); p.rotation.y = k === 'chan' ? 0.55 : 0.28; return p }, [0, GOC_NV[k][0], GOC_NV[k][2]], [0, GOC_NV[k][1], 0], 22)
 // Cảnh riêng: nền hồng, bục cỏ, nhân vật vẫy tay đứng trọn trong phần màn hình không bị bảng che
 const sTao = new T.Scene(), camTao = new T.PerspectiveCamera(22, 1, 0.1, 60); let quayTao = 0.12; {
     sTao.background = new T.Color('#f7cfd6'); const d = new T.DirectionalLight('#fff0d8', 2.3); d.position.set(-3, 6, 7); d.castShadow = true; d.shadow.mapSize.set(1024, 1024); d.shadow.normalBias = 0.02; d.shadow.bias = -0.0006; Object.assign(d.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2 })

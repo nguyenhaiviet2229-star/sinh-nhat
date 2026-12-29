@@ -103,10 +103,11 @@ export function dangThu(n, k, p = 0, g = 0) {
     return n
 }
 // Thú đi theo chủ: xa thì chạy, gần thì đứng, chủ đứng lâu thì ngồi rồi ngủ. p nhớ chỗ và dáng, chu là {x, z, g}
-export const choThu = (x, z) => ({ x: x - 1.1, z: z + 0.9, g: 0, v: 0, pha: 0, yen: 0, mung: 0 })
+export const choThu = (x, z) => ({ x: x + 0.95, z: z + 0.2, g: 0, v: 0, pha: 0, yen: 0, mung: 0 })
 export function theoChu(n, p, chu, dt, g, nen = 0) {
-    const dx = chu.x - p.x, dz = chu.z - p.z, d = Math.hypot(dx, dz); if (d > 14) { Object.assign(p, choThu(chu.x, chu.z)); return theoChu(n, p, chu, 0, g, nen) }
-    const muon = d > (p.v > 0.1 ? 1.25 : 1.75) ? Math.min(9, 1.2 + (d - 1.1) * 2.6) : 0; p.v += (muon - p.v) * Math.min(1, dt * 9); if (p.v < 0.12 && !muon) p.v = 0
+    const ben = chu.ben || 0.95, dx = chu.x - Math.cos(chu.g) * ben - p.x, dz = chu.z + Math.sin(chu.g) * ben - p.z, d = Math.hypot(dx, dz); // chỗ của thú là bên cạnh chủ, không đứng khuất sau lưng
+    if (d > 14) { Object.assign(p, choThu(chu.x, chu.z)); return theoChu(n, p, chu, 0, g, nen) }
+    const muon = d > (p.v > 0.1 ? 0.2 : 1.05) ? Math.min(9, 0.7 + d * 2.8) : 0; p.v += (muon - p.v) * Math.min(1, dt * 9); if (p.v < 0.12 && !muon) p.v = 0
     if (p.v && d > 0.01) { const b = Math.min(p.v * dt, d); p.x += dx / d * b; p.z += dz / d * b; let e = Math.atan2(dx, dz) - p.g; e = Math.atan2(Math.sin(e), Math.cos(e)); p.g += e * Math.min(1, dt * 9); p.yen = 0; p.pha += dt * (n.userData.nhay ? 6.5 + p.v : 5 + p.v * 2.4) } else p.yen += dt
     if (p.mung > 0) p.mung -= dt; n.position.set(p.x, nen, p.z); n.rotation.y = p.g
     if (p.v > 0.12) dangThu(n, p.v > 3.4 ? 'chay' : 'di', p.pha, g); else if (p.mung > 0) dangThu(n, 'vui', g * 7, g); else dangThu(n, p.yen > 30 ? 'ngu' : p.yen > 3.5 ? 'ngoi' : 'dung', 0, g)

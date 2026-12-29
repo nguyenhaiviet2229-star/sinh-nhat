@@ -85,7 +85,7 @@ export function taoChoiChung(X) {
             if (v.xe && !o && !b.xe) { b.xe = mayCay(MAU_XE[b.so]); boBong(b.xe); s.add(b.xe); b.xe.add(b.goc) } else if (!v.xe && b.xe) { s.add(b.goc); bo(b.xe); b.xe = null }
             veGoc(b.goc); const { than, tay: [t0, t1] } = b.goc.userData; if (b.xe) { b.xe.position.set(b.x, 0.06, b.z); b.xe.rotation.set(0, b.g, 0); for (const [w, r] of b.xe.userData.banh) w.rotation.x += b.v * dt / r; b.goc.position.set(0, 0.6, -0.5); b.goc.rotation.set(0, 0, 0); N.tuThe(b.goc, 'lai') }
             else { b.goc.position.set(b.x, nen, b.z); b.goc.rotation.set(0, b.g, 0); if (b.v > 0.25) { b.pha += dt * (4 + b.v * 2.1); N.tuThe(b.goc, 'di', b.pha); than.position.y += Math.abs(Math.cos(b.pha)) * 0.05 } else if (v.a) { const q = Math.sin(g * 9) * 0.5; than.rotation.x = 0.12; t0.goc.rotation.set(-1.15 + q, 0, 0.25); t1.goc.rotation.set(-1.15 + q, 0, -0.25) } }
-            if (b.thu) X.theoChu(b.thu, b.pp, b, dt, g, nen)
+            if (b.thu) b.ben = b.xe ? 2 : 0, X.theoChu(b.thu, b.pp, b, dt, g, nen)
             vt.set(b.x, b.xe ? 2.9 : 2.15, b.z).project(cam); b.nhan.hidden = o !== (X.oCho() ? 1 : 0) || vt.z > 1 || Math.abs(vt.x) > 1.1 || Math.abs(vt.y) > 1.1 || !X.san(); if (!b.nhan.hidden) { b.nhan.style.left = (vt.x + 1) * 50 + '%'; b.nhan.style.top = (1 - vt.y) * 50 + '%' }
         }
         const c = [...ban.values()].map(b => b.ten).join(', '); if (dsNguoi?.isConnected && c !== tenCu) hienNguoi(c); tenCu = c
