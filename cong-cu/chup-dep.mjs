@@ -17,12 +17,12 @@ let ma = 1; try {
     const xem = async (w, h) => { await goi('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false }); await chay('dispatchEvent(new Event("resize"));B(4);1') }
     await xem(1280, 800); await chay("NT.t.chao=1e9;NT.t.donMo=false;DONG();NT.t.cap=50;NT.t.xu=1e6;document.getElementById('hud').style.visibility='hidden';window.MAY=(a,b,c,x,y,z)=>{NT.cam.position.set(a,b,c);NT.cam.lookAt(x,y,z);NT.cam.updateMatrixWorld();1};window.TRONG=ks=>{for(const [i,k] of ks.entries()){const o=[i%6,i/6|0];NT.t.dat[i]=o;NT.t.o[i]=typeof k==='string'?{k,t0:Date.now()-1e10,dai:1e3,tuoi:1}:{k:k[0],t0:Date.now()-1e6*k[1],dai:1e6}}NT.G.napDat(NT.t.dat);NT.W.veDatMo();NT.veTT();B(30)};1")
     const canh = async (ten, x, z, may) => { await chay(`D(${x},${z},Math.PI);NT.t.gio=.4;B(30);MAY(${may});1`); await chup(ten) }
-    await chay("for(const [k,x,z] of [['c_dao',-3.6,-7],['c_luu',-7.5,-4.2],['c_tao',-4.6,-2.4]])if(NT.DO[k])NT.t.tt.push({k,x,z,g:x,q:1});console.log(Object.keys(NT.DO).filter(k=>NT.DO[k].qua).join());NT.veTT();1")
+    await chay("for(const [k,x,z] of [['c_dao',-3.6,-7],['c_luu',-7.5,-4.2],['c_cam',-4.6,-2.4]])if(NT.DO[k])NT.t.tt.push({k,x,z,g:x,q:1});console.log(Object.keys(NT.DO).filter(k=>NT.DO[k].qua).join());NT.veTT();1")
     await canh('d-dongco', -2, 3.5, '-1,2.6,10,-3,1.1,-4'); await canh('d-coGan', 6, 9, '6,1.3,12.5,6,.25,8'); await canh('d-cay', -4, 1, '-4.5,2.4,4.5,-4.8,2,-5'); await canh('d-tren', 0, 2, '4,15,14,0,0,-4')
     const V = (await chay("NT.CAYDS||''")) || ''
     const KS = 'xalach,carot,cucai,dau,khoaitay,luami,hanhtay,ngo,duachuot,cachua,bingo,duahau,huongduong,catim,otchuong,bapcai,suplo,toi,nhadam,otcay,dauhalan,khoailang,dua,oaihuong,vietquat,hoahong,nho,thanhlong,mia,nam,bapcaitim,sen,bivang,carotvang'.split(',')
-    await chay(`TRONG(${JSON.stringify(KS)});1`); await canh('d-ruong', 0, 3, '8.5,8.5,8,8.5,0,-6.2'); await canh('d-ruongGan', 0, 3, '5,2.7,3.4,5.4,.4,-2.6'); await canh('d-ruongGan2', 0, 3, '11.5,2.7,3.4,11.5,.4,-2.6')
-    await chay("TRONG([['cachua',.1],['cachua',.35],['cachua',.65],['cachua',1.1],['carot',.1],['carot',1.1]]);1"); await canh('d-lon', 0, 3, '5.4,3,4.4,5.4,.2,-1')
+    await chay(`TRONG(${JSON.stringify(KS)});1`); await chay("NT.t.tt=NT.t.tt.filter(d=>!NT.DO[d.k].qua);NT.veTT();1"); await canh('d-ruong', 7, 2.5, '8.5,8.5,8,8.5,0,-6.2'); await canh('d-ruongGan', 3, 6, '5,2.7,3.4,5.4,.4,-2.6'); await canh('d-ruongGan2', 9, 6, '11.5,2.7,3.4,11.5,.4,-2.6')
+    await chay("TRONG([['cachua',.1],['cachua',.35],['cachua',.65],['cachua',1.1],['carot',.1],['carot',1.1]]);1"); await canh('d-lon', 5, 7, '5.4,3,4.4,5.4,.2,-1')
     await xem(420, 760); await chay("document.getElementById('hud').style.visibility='';D(1.5,1.5,Math.PI);B(60);1"); await chup('d-choi'); await chay('NT.moHat();1'); await chup('d-hat')
     if (loi.length) { ma = 3; console.log('LOI', loi[0].slice(0, 900)) }
 } catch (e) { console.log('LOI', e.stack); ma = 3 } finally { c.kill(); sv.close() } process.exit(ma)
