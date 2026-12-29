@@ -1,0 +1,57 @@
+// Luật chơi: tiền tính bằng xu, thời gian lớn tính bằng phút thật (tắt game cây vẫn lớn)
+export const CAY = {
+    xalach: { gia: 0, ban: 4, phut: 0.6, xp: 2, cap: 1 }, carot: { gia: 6, ban: 15, phut: 1.5, xp: 3, cap: 1 }, cucai: { gia: 9, ban: 22, phut: 2.5, xp: 4, cap: 1 },
+    dau: { gia: 14, ban: 34, phut: 4, xp: 6, cap: 2 }, khoaitay: { gia: 16, ban: 39, phut: 5, xp: 7, cap: 2 }, luami: { gia: 18, ban: 46, phut: 7, xp: 8, cap: 3 }, hanhtay: { gia: 22, ban: 56, phut: 9, xp: 9, cap: 3 },
+    ngo: { gia: 26, ban: 68, phut: 12, xp: 11, cap: 4 }, duachuot: { gia: 30, ban: 80, phut: 15, xp: 13, cap: 4 }, cachua: { gia: 40, ban: 108, phut: 22, xp: 16, cap: 5 }, bapcai: { gia: 46, ban: 126, phut: 28, xp: 18, cap: 5 },
+    toi: { gia: 52, ban: 145, phut: 35, xp: 21, cap: 6 }, otchuong: { gia: 60, ban: 170, phut: 45, xp: 24, cap: 6 }, bingo: { gia: 70, ban: 200, phut: 60, xp: 28, cap: 7 }, catim: { gia: 80, ban: 235, phut: 80, xp: 32, cap: 7 },
+    suplo: { gia: 88, ban: 262, phut: 100, xp: 36, cap: 8 }, huongduong: { gia: 95, ban: 290, phut: 120, xp: 40, cap: 9 }, nhadam: { gia: 120, ban: 380, phut: 180, xp: 50, cap: 10 }, duahau: { gia: 150, ban: 480, phut: 240, xp: 60, cap: 11 },
+    otcay: { gia: 130, ban: 330, phut: 40, xp: 34, cap: 13 }, dauhalan: { gia: 110, ban: 270, phut: 20, xp: 28, cap: 15 }, khoailang: { gia: 180, ban: 520, phut: 120, xp: 64, cap: 17 }, dua: { gia: 240, ban: 760, phut: 240, xp: 86, cap: 19 }, oaihuong: { gia: 200, ban: 500, phut: 45, xp: 58, cap: 21 },
+    vietquat: { gia: 260, ban: 700, phut: 90, xp: 78, cap: 24 }, hoahong: { gia: 320, ban: 900, phut: 150, xp: 98, cap: 27 }, nho: { gia: 420, ban: 1300, phut: 300, xp: 130, cap: 30 }, thanhlong: { gia: 380, ban: 980, phut: 100, xp: 112, cap: 33 }, mia: { gia: 520, ban: 1500, phut: 240, xp: 150, cap: 36 },
+    nam: { gia: 450, ban: 1080, phut: 60, xp: 125, cap: 40 }, bapcaitim: { gia: 700, ban: 2100, phut: 360, xp: 200, cap: 44 }, sen: { gia: 800, ban: 2300, phut: 300, xp: 215, cap: 48 }, bivang: { gia: 1000, ban: 3100, phut: 480, xp: 270, cap: 49 }, carotvang: { gia: 1200, ban: 3500, phut: 360, xp: 300, cap: 50 },
+}
+export const QUA = { tao: { ten: 'Táo', ban: 26, phut: 4, xp: 5 }, cam: { ten: 'Cam', ban: 40, phut: 8, xp: 8 }, trung: { ten: 'Trứng gà', ban: 9, xp: 3 }, namcuc: { ten: 'Nấm rừng', ban: 26, xp: 6 }, sua: { ten: 'Sữa bò', ban: 60, xp: 12 } }
+export const NUOI = { ga: { ten: 'Gà', sp: 'trung', n: 4, gia: 8, phut: 3, cap: 1 }, heo: { ten: 'Heo', sp: 'namcuc', n: 4, gia: 25, phut: 8, cap: 3 }, bo: { ten: 'Bò', sp: 'sua', n: 4, gia: 60, phut: 20, cap: 6 } }
+export const CAP_CUOI = 50, canXp = n => Math.round(30 * n ** 1.4), TUOI_BOT = 0.35, KHOA = 'nt3d'
+export const NV0 = { kieuToc: 'ngan', mauToc: '#6b3518', mat: '#4a7a3a', da: 0, doMac: 'yem', mauDo: '#3565b8', mauAo: '#e8553a', kieuMu: 'rom', mauMu: '#d23a22', gang: true }
+export const moi = () => ({ xu: 60, xp: 0, cap: 1, o: {}, qua: {}, don: null, soDon: 0, hat: 'carot', gio: 0.06, coNv: false, nv: { ...NV0 }, tieng: true, nhe: false, nuoi: {}, tt: [], x: 0.2, z: 3.2 })
+export const so = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : Math.floor(n).toLocaleString('vi-VN')
+export const phutChu = p => p < 1 ? Math.ceil(p * 60) + ' giây' : p < 60 ? (p % 1 && p < 10 ? p.toFixed(1).replace('.', ',') : Math.ceil(p)) + ' phút' : Math.floor(p / 60) + ' giờ' + (p % 60 >= 1 ? ' ' + Math.floor(p % 60) + ' phút' : '')
+export const TEN_GAME = 'Nông Trại Thị Cà'
+// Đất: thứ tự trong danh sách quyết định số ô, chỉ được thêm vào cuối
+export const KHU = [
+    { k: 'nha', ten: 'Ruộng nhà', cot: 6, hang: 7, gx: 1.75, gz: -0.6, gia: 0, cap: 1 },
+    { k: 'nam', ten: 'Ruộng trước ngõ', cot: 6, hang: 4, gx: 1.75, gz: 21.6, gia: 1500, cap: 4, bien: [3.4, 7.4] },
+    { k: 'dong', ten: 'Đồng phía đông', cot: 4, hang: 6, gx: 26.5, gz: -0.6, gia: 8000, cap: 10, bien: [22, 1.4] },
+    { k: 'tay', ten: 'Nương phía tây', cot: 4, hang: 5, gx: -30.5, gz: -0.6, gia: 25000, cap: 18, bien: [-16, -4.5] },
+    { k: 'bac', ten: 'Đồi phía bắc', cot: 6, hang: 3, gx: 1.75, gz: -30.5, gia: 60000, cap: 26, bien: [3.4, -27] },
+]
+export const GIA_VOI = o => o * 120
+export const AO = [-9.6, 4.6, 2.6]
+export const CA = {
+    caro: { ten: 'Cá rô', bt: '🐟', ban: 8, xp: 3, tile: 45, cap: 1 }, catre: { ten: 'Cá trê', bt: '🐡', ban: 18, xp: 5, tile: 28, cap: 1 }, cachep: { ten: 'Cá chép', bt: '🐠', ban: 40, xp: 9, tile: 17, cap: 2 },
+    cahoi: { ten: 'Cá hồi', bt: '🍣', ban: 90, xp: 16, tile: 8, cap: 8 }, cavang: { ten: 'Cá vàng may mắn', bt: '✨', ban: 400, xp: 50, tile: 1, cap: 1 }, ung: { ten: 'Chiếc ủng cũ', bt: '🥾', ban: 1, xp: 1, tile: 6, cap: 1 },
+}
+export const CB = {
+    nuoctao: { ten: 'Nước táo', bt: '🧃', can: { tao: 3 }, phut: 2, ban: 130, xp: 12, cap: 2 }, banhmi: { ten: 'Bánh mì', bt: '🍞', can: { luami: 3 }, phut: 3, ban: 230, xp: 18, cap: 3 },
+    nuoccam: { ten: 'Nước cam', bt: '🍊', can: { cam: 3 }, phut: 3, ban: 200, xp: 16, cap: 3 }, trungchien: { ten: 'Trứng chiên hành', bt: '🍳', can: { trung: 3, hanhtay: 1 }, phut: 3, ban: 150, xp: 14, cap: 3 },
+    bapno: { ten: 'Bắp rang bơ', bt: '🍿', can: { ngo: 3 }, phut: 4, ban: 330, xp: 22, cap: 4 }, salad: { ten: 'Rau trộn', bt: '🥗', can: { xalach: 3, carot: 2, duachuot: 1 }, phut: 3, ban: 210, xp: 18, cap: 4 },
+    canhnam: { ten: 'Canh nấm', bt: '🍲', can: { namcuc: 2, khoaitay: 2, carot: 1 }, phut: 5, ban: 250, xp: 22, cap: 5 }, cakho: { ten: 'Cá kho', bt: '🍛', can: { cachep: 2, hanhtay: 2 }, phut: 8, ban: 430, xp: 30, cap: 5 },
+    suachua: { ten: 'Sữa chua', bt: '🥛', can: { sua: 2 }, phut: 6, ban: 210, xp: 22, cap: 6 }, banhbi: { ten: 'Bánh bí ngô', bt: '🥧', can: { bingo: 2, trung: 2, sua: 1 }, phut: 15, ban: 800, xp: 50, cap: 7 },
+    phomai: { ten: 'Phô mai', bt: '🧀', can: { sua: 4 }, phut: 12, ban: 430, xp: 34, cap: 8 }, sinhto: { ten: 'Sinh tố dưa hấu', bt: '🍉', can: { duahau: 2, sua: 1 }, phut: 20, ban: 1650, xp: 80, cap: 11 },
+    banhkem: { ten: 'Bánh kem dứa', bt: '🎂', can: { trung: 6, sua: 4, dua: 1 }, phut: 30, ban: 1800, xp: 100, cap: 19 }, trahoa: { ten: 'Trà hoa hồng', bt: '🍵', can: { hoahong: 2, oaihuong: 1 }, phut: 25, ban: 3700, xp: 150, cap: 27 },
+    nuocnho: { ten: 'Nước nho', bt: '🍇', can: { nho: 3 }, phut: 30, ban: 6200, xp: 210, cap: 30 }, nuocmia: { ten: 'Nước mía', bt: '🥤', can: { mia: 2 }, phut: 20, ban: 4700, xp: 180, cap: 36 },
+}
+export const NANG = {
+    dungcu: { ten: 'Dụng cụ xịn', bt: '⛏️', ta: 'Làm việc nhanh hơn 10% mỗi bậc', gia: 150, max: 5 }, giay: { ten: 'Giày chạy', bt: '👟', ta: 'Đi nhanh hơn 6% mỗi bậc', gia: 120, max: 5 }, gio: { ten: 'Khéo bán hàng', bt: '🧺', ta: 'Bán được giá hơn 4% mỗi bậc', gia: 300, max: 5 },
+    giong: { ten: 'Giống tốt', bt: '🌱', ta: 'Cây mới gieo lớn nhanh hơn 5% mỗi bậc', gia: 400, max: 5 }, kho: { ten: 'Nới kho', bt: '📦', ta: 'Kho chứa thêm 40 món mỗi bậc', gia: 200, max: 5 }, xuong: { ten: 'Thêm bếp', bt: '🔥', ta: 'Xưởng làm thêm 1 món cùng lúc', gia: 500, max: 4 },
+    chuong: { ten: 'Chăm vật nuôi', bt: '🐮', ta: 'Mỗi lần nhặt thêm 1 món', gia: 600, max: 3 },
+}
+export const giaNang = (k, bac) => Math.round(NANG[k].gia * 2.4 ** bac / 10) * 10
+export const PET = { cho: { ten: 'Chó con', bt: '🐶', gia: 600, cap: 4 }, meo: { ten: 'Mèo con', bt: '🐱', gia: 600, cap: 4 } }
+export const PHAN = { gia: 30, goi: 5 }
+export const VIEC = { thu: ['Thu hoạch', 20, 12], gieo: ['Gieo hạt', 20, 12], tuoi: ['Tưới cây', 15, 10], nhat: ['Nhặt đồ của vật nuôi', 8, 4], cau: ['Câu được cá', 4, 3], don: ['Giao đơn hàng', 2, 1], bep: ['Nấu xong món ăn', 2, 2] }
+export const QUA_NGAY = [50, 80, 120, 160, 220, 300, 500]
+export const DANH = [
+    ['thu', 50, 'Tay hái mới', 100], ['thu', 500, 'Thợ gặt', 800], ['thu', 5000, 'Vua mùa màng', 6000], ['tuoi', 100, 'Bạn của cây', 200], ['tuoi', 1000, 'Thần mưa', 2000], ['nhat', 40, 'Người chăn nuôi', 300], ['nhat', 400, 'Chủ trại lớn', 2500],
+    ['cau', 10, 'Cần thủ nhí', 150], ['cau', 100, 'Vua câu cá', 1500], ['don', 5, 'Giao hàng chăm chỉ', 250], ['don', 50, 'Cả làng yêu quý', 3000], ['bep', 5, 'Đầu bếp tập sự', 250], ['bep', 60, 'Siêu đầu bếp', 3500], ['dat', 1, 'Mở mang bờ cõi', 500], ['dat', 4, 'Địa chủ Thị Cà', 10000], ['xu', 10000, 'Hũ tiền đầy', 500], ['xu', 1000000, 'Triệu phú nông trại', 20000],
+]
