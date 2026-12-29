@@ -20,6 +20,12 @@ export function taoHangDiem(X) {
     const gan = d => ds.length && KHOA.every(k => d[k] === undefined) ? Math.max(d.gan, X.xeBat() ? 1.6 : 0.55) : d.gan
     /* Đi mãi mà không tới gần thêm thì bỏ điểm này */
     function canh(dt) { const d = toi.dich; if (!d) return; const k = Math.hypot(d.x - toi.x, d.z - toi.z); if (!(k > (d.tot ?? Infinity) - 0.3)) { d.tot = k; d.cho = 0 } else if ((d.cho = (d.cho || 0) + dt) > 4) toi.dich = null }
+    /* Đụng vật không nhảy qua được thì lách sang bên nào thoáng hơn, thử tối đa 4 lần rồi mới chịu bỏ */
+    function lach() {
+        const d = toi.dich; if (!d || X.xeBat() || (d.lanLach = (d.lanLach || 0) + 1) > 4) return false; const g = Math.atan2(d.x - toi.x, d.z - toi.z), kho = b => { const p = { x: toi.x + Math.sin(g + b * 1.35) * 0.9, z: toi.z + Math.cos(g + b * 1.35) * 0.9 }, a = p.x, c = p.z; X.chan(p); return Math.hypot(p.x - a, p.z - c) }
+        if (!d.ben || d.lanLach === 3) d.ben = d.ben ? -d.ben : kho(1) <= kho(-1) ? 1 : -1; d.lach = 0.3 + d.lanLach * 0.12; toi.ket = 0; return true
+    }
+    const lech = dt => { const d = toi.dich; return d?.lach > 0 ? (d.lach -= dt, d.ben * 1.35) : 0 }
     /* Dấu trên mặt đất: vòng tròn nhỏ có số, nằm phẳng nên cây luôn ở phía trên */
     function hinhSo(i) {
         if (hinh[i]) return hinh[i]; const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'); g.beginPath(); g.arc(48, 48, 40, 0, 7); g.fillStyle = 'rgba(107,58,76,.5)'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#fff3ea'; g.stroke()
@@ -33,5 +39,5 @@ export function taoHangDiem(X) {
             for (let i = a.length; i < dau.length; i++) dau[i].visible = false
         } for (let i = 0; i < a.length; i++) dau[i].rotation.y = g
     }
-    return { them, xoa, tiep, gan, canh, ve, ds, get dai() { return ds.length }, get chay() { return !!toi.dich || ds.length > 0 }, get dau() { return dau.filter(m => m.visible) } }
+    return { them, xoa, tiep, gan, canh, lach, lech, ve, ds, get dai() { return ds.length }, get chay() { return !!toi.dich || ds.length > 0 }, get dau() { return dau.filter(m => m.visible) } }
 }
