@@ -8,7 +8,7 @@ import { banCao } from './nhay.js'
 const NEN = 0.05, BK = 11.7, VAO = { x: 0, z: 7.4, g: Math.PI }
 // Hộp của mỗi tiệm (nửa rộng, sâu trước, sâu sau) để chặn người và nhận chạm
 const HOP = { quanao: [2.8, 2.5, 1.95], thucung: [2.8, 2.5, 1.95], trochoi: [2.8, 2.5, 1.95], nongsan: [3.1, 1.95, 2.5] }
-// Tiệm nào theo tính năng nào trong bảng MO: chưa mở thì treo biển ổ khoá trước cửa, chạm vào chỉ báo cấp cần tới
+// Tiệm nào theo tính năng nào trong bảng MO: chưa mở thì treo biển ổ khoá trước cửa. Tiệm thú cưng chưa tới cấp vẫn vào xem được, chỉ không mua được
 const KHOA = { quanao: 'quanao', thucung: 'pet', trochoi: 'casino' }
 // Màu hợp với từng bộ khi mặc thử lần đầu, mua rồi đổi màu ở mục Sửa nhân vật
 const MAU_HOP = { aodai: { mauAo: '#d8433a', mauQuan: '#fff3dc' }, gaubong: { mauAo: '#c98a5a' }, sieunhan: { mauAo: '#3a62a8', mauDo: '#d8433a' }, congchua: { mauDo: '#ff8fb8' }, depbong: { mauGiay: '#fff3dc' }, canh: { mauGiay: '#7fb2e8' } }
@@ -39,7 +39,7 @@ export function taoCho(X) {
     }
     function ve() { if (!oCho || dangDi) return; oCho = false; Object.assign(toi, traiCu, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.remove('o-cho'); X.dongBang(); not(784, 0.12, 0, 'triangle', 0.12, 523) }
     /* Mở tiệm */
-    const mo = k => { if (k === 'nongsan') return X.moCho(); if (k === 'quanao') return X.khoaMo('quanao') || moQuanAo(); if (k === 'thucung') return X.khoaMo('pet') || moThuCung(); const g = window.NT?.TROCHOI; g?.mo ? g.mo() : tin('Casino sắp mở, quay lại sau nhé') }
+    const mo = k => { if (k === 'nongsan') return X.moCho(); if (k === 'quanao') return X.khoaMo('quanao') || moQuanAo(); if (k === 'thucung') return moThuCung(); const g = window.NT?.TROCHOI; g?.mo ? g.mo() : tin('Casino sắp mở, quay lại sau nhé') }
     function tra(g) { if (t.xu < g) return tin(`Cần ${so(g)} xu, bạn chưa đủ`), false; t.xu -= g; hienSo(); luu(); reo(); return true }
     const the = (hinh, ten, dong, lop, f) => { const b = h('button', lop, hinh, ten, h('small', '', dong)); b.onclick = f; return b }
     let xemThu = 'cho', nhomDo = 'doMac'; const xemDo = {}

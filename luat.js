@@ -12,13 +12,14 @@ export const MO = {
     trangtri: { ten: 'Trang trí, xây dựng', ta: 'Rào, đèn, hoa, nhà, đặt đâu tuỳ bạn', bt: '🪴', cap: 6 },
     xe: { ten: 'Máy cày', ta: 'Làm 9 ô ruộng một lượt', bt: '🚜', cap: 1 },
     ao: { ten: 'Ao cá', ta: 'Thả cá giống, cho ăn, lớn thì vớt', bt: '🐟', cap: 7 },
-    quanao: { ten: 'Tiệm quần áo', ta: 'Tiệm ở phố, mua đồ mới cho nhân vật', bt: '👗', cap: 8 },
-    nangcap: { ten: 'Nâng cấp, phân bón', ta: 'Mua phân bón, dụng cụ xịn ở Cửa hàng', bt: '⛏️', cap: 9 },
+    quanao: { ten: 'Tiệm quần áo', ta: 'Tiệm ở phố, mua đồ mới cho nhân vật', bt: '👗', cap: 1 },
+    phanbon: { ten: 'Phân bón', ta: 'Mua ở Cửa hàng, bón cho cây mau lớn', bt: '💩', cap: 8 },
+    nangcap: { ten: 'Nâng cấp dụng cụ', ta: 'Mua ở Cửa hàng, dùng mãi, làm nhanh hơn', bt: '⛏️', cap: 9 },
     pet: { ten: 'Thú cưng', ta: 'Tiệm ở phố, đón thú cưng đi cùng bạn', bt: '🐶', cap: 10 },
-    casino: { ten: 'Casino', ta: 'Chơi trò chơi cùng cả nhà ở phố', bt: '🎲', cap: 12 },
+    casino: { ten: 'Casino', ta: 'Chơi trò chơi cùng cả nhà ở phố', bt: '🎲', cap: 1 },
 }
 // Bài hướng dẫn và tính năng của nó, hiện theo đúng thứ tự này. Tên bài đã xem được ghi vào nv.hd nên đừng đổi tên cũ
-export const HD = { gieo: 'ruong', ban: 'ruong', xe: 'xe', pho: 'pho', don: 'don', dat: 'dat', nuoi: 'nuoi', bep: 'bep', cayqua: 'cayqua', voi: 'voi', trangtri: 'trangtri', ao: 'ao', quanao: 'quanao', nangcap: 'nangcap', pet: 'pet', casino: 'casino' }
+export const HD = { gieo: 'ruong', ban: 'ruong', xe: 'xe', pho: 'pho', don: 'don', dat: 'dat', nuoi: 'nuoi', bep: 'bep', cayqua: 'cayqua', voi: 'voi', trangtri: 'trangtri', ao: 'ao', quanao: 'quanao', phanbon: 'phanbon', nangcap: 'nangcap', pet: 'pet', casino: 'casino' }
 export const sachHd = ds => Array.isArray(ds) ? Object.keys(HD).filter(k => ds.includes(k)) : []
 const nangCap = (ds, k) => { for (const d of ds) d.cap = Math.max(d.cap, MO[k].cap) }
 export const CAY = {
