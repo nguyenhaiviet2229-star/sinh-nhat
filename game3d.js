@@ -1,7 +1,7 @@
 import { T, NET, dungGon, vl, luoi, hop, tru, ong, cau, nhom, tien, VL, gopKhoi } from './chung.js'
 NET.cau = 0.5; NET.la = [2, 3]; NET.hop = 1; NET.game = true
 // Màu tươi hơn một chút, tính ngay lúc tô
-T.ShaderChunk.tonemapping_fragment += '\n#if defined( TONE_MAPPING )\n{float xam=dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722));gl_FragColor.rgb=max(mix(vec3(xam),gl_FragColor.rgb,1.12),0.);}\n#endif'
+T.ShaderChunk.tonemapping_fragment += '\n#if defined( TONE_MAPPING )\n{float xam=dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722));gl_FragColor.rgb=max(mix(vec3(xam),gl_FragColor.rgb,1.2),0.);}\n#endif'
 const [{ CAY, QUA, CAY_TOI_DA, laCay, CA, TRAI_CA, CB, DON, QUAY_MUA, TEN_GAME, NUOI, CAP_CUOI, canXp, BUOI, buoi, TUOI_BOT, KHOA, NV0, moi, so, phutChu }, G, C, N] = await Promise.all([import('./luat.js'), import('./thegioi.js'), import('./cay.js'), import('./nguoi.js')]), { DO, DAI_RAO, sanChuong, oDat, NUA_CHUONG, CHO_NHA, CHO_MANG } = await import('./trangtri.js'), VN = await import('./vatnuoi.js'), { macDinh, taoChucNang } = await import('./chucnang.js'), { taoChoiChung, taoMang } = await import('./choichung.js')
 let MANG_NET = null, luuThem = null
 const { KC, SO_O, tamO, VAT_CAN, RAO, batch, datCho, xongCho } = G, $ = i => document.getElementById(i), q = new URLSearchParams(location.search), nay = () => Date.now() + (MANG_NET?.lech || 0), kep = (v, a, b) => Math.max(a, Math.min(b, v)), NGAU = n => Math.floor(Math.random() * n)
@@ -135,7 +135,7 @@ function veDat() { let n = 0; const c = new T.Color(); for (let i = 0; i < SO_O;
 const BUOC = KC / 4, X0 = G.GX - KC / 2, Z0 = G.GZ + KC / 2, TOI_DA = 400, dongTT = {}, denTT = []
 let xay = null, bongMo = null, ttTron = VAT_CAN, ttDoan = RAO, lucDat = 0, ttQuay = [], ttPhun = []; t.tt = (Array.isArray(t.tt) ? t.tt : []).filter(d => DO[d?.k])
 /* Khung bao thật của từng mẫu, tính một lần rồi nhớ */
-const hopDo = {}, hopCua = k => { if (!hopDo[k]) { const n = DO[k].v(); hopDo[k] = new T.Box3().setFromObject(n); n.traverse(o => o.isMesh && o.geometry.dispose()) } return hopDo[k] }, khungMau = k => { const { min: a, max: b } = hopCua(k); return [Math.max(0.25, -a.x * 0.9, b.x * 0.9), Math.max(0.25, -a.z * 0.9, b.z * 0.9)] }
+const hopDo = {}, hopCua = k => { if (!hopDo[k]) { const n = DO[k].v(); hopDo[k] = new T.Box3(); n.updateMatrixWorld(true); n.traverse(o => { if (!o.isMesh) return; const b = new T.Box3().setFromObject(o); if (o.material.alphaTest) b.expandByScalar(-0.45); hopDo[k].union(b) }); /* mép tán lá thưa, không tính là chỗ chiếm */ n.traverse(o => o.isMesh && o.geometry.dispose()) } return hopDo[k] }, khungMau = k => { const { min: a, max: b } = hopCua(k); return [Math.max(0.25, -a.x * 0.9, b.x * 0.9), Math.max(0.25, -a.z * 0.9, b.z * 0.9)] }
 /* Điểm trong toạ độ của món đồ đổi ra ngoài trời, và khung chữ nhật món đồ chiếm (xoay 90 độ thì đổi chiều) */
 const raNgoai = (d, x, z) => { const c = Math.cos(d.g), e = Math.sin(d.g); return [d.x + x * c + z * e, d.z - x * e + z * c] }, khungDo = (d, goc) => { const m = DO[d.k], [a, b] = m.hinh || (m.rao ? [DAI_RAO / 2, 0.1] : m.nen ? [DAI_RAO / 2, DAI_RAO / 2] : goc ? [m.r || 0.3, m.r || 0.3] : khungMau(d.k)); // goc: chỉ tính phần chạm đất, tán cây che lên đường thì được
     return Math.abs(Math.sin(d.g || 0)) > 0.5 ? [b, a] : [a, b] }
