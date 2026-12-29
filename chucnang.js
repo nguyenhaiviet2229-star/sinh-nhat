@@ -115,7 +115,7 @@ export function taoChucNang(X) {
     function chay(dt, g) {
         veCa(g)
         if (cauVong > 0) cauVong -= dt; const sang = Math.min(1, cauVong / 5) * 0.42; cv.visible = sang > 0; if (cv.visible) for (const o of cv.children) o.material.opacity = sang
-        if (pet) { theoChu(pet, pp, toi, dt, g, X.oCho() ? 0.05 : 0); if (X.choi() && (choXu -= dt) < 0) { choXu = 90 + Math.random() * 60; const n = 5 + NGAU(6 + t.cap * 2); t.xu += n; pp.mung = 2; chuBay(pp.x, 0.9, pp.z, `+${n} xu`); tin(`${PET[t.nv.pet].ten} nhặt được ${n} xu`); hienSo(); luu() } }
+        if (pet) { theoChu(pet, pp, toi, dt, g, X.oCho() ? 0.05 : 0); if (X.choi() && (choXu -= dt) < 0) { choXu = 90 + Math.random() * 60; const n = 5 + NGAU(6 + t.cap * 2); t.xu += n; pp.mung = 2; chuBay(pp.x, 0.9, pp.z, `+${n} xu`); hienSo(); luu() } }
         if ((choNgay -= dt) < 0) { choNgay = 30; kiemNgay() }
         if ((cho1 -= dt) < 0) { cho1 = 1; nhipCho(); if (t.voi.mo) for (let j = 0; j < t.dat.length; j++) { const o = t.o[j]; if (o?.k && !o.tuoi && !chin(o)) { o.tuoi = 1; o.t0 -= (o.t0 + o.dai - nay()) * TUOI_BOT; const [x, z] = tamO(j); if (Math.hypot(x - toi.x, z - toi.z) < 12) bat(x, 0.8, z, 3, ['#9fe0ff', '#fff'], { r: 0.05, cao: 1.8, song: 0.6 }); veLai(); luu() } } }
     }
