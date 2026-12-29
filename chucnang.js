@@ -109,7 +109,7 @@ export function taoChucNang(X) {
     function veCa(g) { const so1 = {}; t.ao.forEach((q, i) => { if (!CA[q.k] || AO[0] > 900) return; const b = dongCa[q.k] ??= batch(s, dongGoi(ca(CA[q.k].mau)), CHO_AO + 4 * NANG.ao.max, { bong: false, dong: true }), lon = Math.min(1, Math.max(0, (nay() - q.t0) / (q.xong - q.t0))), r = 0.55 + (i * 0.37 % 1) * 1.25, a = i * 2.4 + g * (0.22 + (i % 3) * 0.07); datCho(b, so1[q.k] ??= 0, AO[0] + Math.sin(a) * r, 0.1 + (lon >= 1 ? Math.max(0, Math.sin(g * 1.7 + i)) * 0.12 : 0), AO[1] + Math.cos(a) * r, a + Math.PI / 2 + Math.sin(g * 6 + i) * 0.12, 0.7 + lon * 0.75); so1[q.k]++ }); for (const k in dongCa) xongCho(dongCa[k], so1[k] || 0) }
     /* Cầu vồng sau mưa */
     let cauVong = 0; const cv = nhom(); ['#ff5a4a', '#ff9a3a', '#ffe14d', '#6ed44a', '#4aa8ff', '#9a6af0'].forEach((m, i) => { const o = new T.Mesh(new T.TorusGeometry(46 - i * 1.5, 0.78, 5, 40, Math.PI), new T.MeshBasicMaterial({ color: m, transparent: true, opacity: 0, depthWrite: false, fog: false })); cv.add(o) }); cv.position.set(4, -4, -85); cv.visible = false; s.add(cv)
-    const hienCauVong = () => { if (W.toi > 0.4) return; cauVong = 60; tin('Cầu vồng kìa! Một phút này được gấp đôi điểm', 3); reo() }
+    const hienCauVong = () => { if (W.toi > 0.4) return; cauVong = 60; reo() }
     /* Mỗi khung hình */
     let cho1 = 0, choNgay = 0
     function chay(dt, g) {

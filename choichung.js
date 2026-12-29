@@ -65,7 +65,7 @@ export function taoChoiChung(X) {
     // Hai máy lỡ lấy cùng một chỗ ngồi thì máy tới trước nhường, đợi một chút rồi tự tìm chỗ khác, người chơi không phải làm gì
     const vaoLai = () => { dangVao = true; M.vaoTen(tenVao).catch(() => { }).finally(() => { dangVao = false }) }, biThay = () => { thuLai = 0.5 + Math.random() * 2.5; M.dongPhong(true) }
     function chay(dt, g) {
-        const p = M.phong, ds = p ? p.nguoi() : [], co = new Set(ds.map(([k]) => k)); for (const k of [...ban.keys()]) if (!co.has(k)) { tin(`${ban.get(k).ten} đã rời trại`); xoa(k) }
+        const p = M.phong, ds = p ? p.nguoi() : [], co = new Set(ds.map(([k]) => k)); for (const k of [...ban.keys()]) if (!co.has(k)) xoa(k)
         // Cấp là của cả trang trại: điểm cộng dồn trên máy chủ. t.xpMang là số điểm trên máy chủ lần cuối thấy, phần hơn ra là điểm kiếm lúc mất mạng
         if (!p) { trai.bo(); if (tenVao && !dangVao && (thuLai -= dt) < 0) { thuLai = 8; vaoLai() } }
         if (p?.noi) { const q = p.S.ng?.[p.uid]; if (q?.m && q.m !== M.phien && q.luc > Date.now() + M.lech - 40000) return biThay() }
@@ -78,7 +78,7 @@ export function taoChoiChung(X) {
         trai.nhip(dt, X.muaChung)
         for (const [k, v] of ds) {
             const x = so(v.x, -70, 70), z = so(v.z, -70, 70), o = v.o ? 1 : 0; let b = ban.get(k)
-            if (!b || b.nv !== v.nv) { const cu = b; if (cu) xoa(k); const sach = sachNv(v.nv); b = { nv: v.nv, o: -1, thu: sach.pet ? X.dungGon(() => X.thuCung(sach.pet)) : null, pp: X.choThu(cu?.x ?? x, cu?.z ?? z), ten: String(v.ten || 'Bạn').slice(0, 30), so: cu?.so ?? [0, 1, 2].find(i => ![...ban.values()].some(q => q.so === i)) ?? 0, goc: X.dungGon(() => N.nguoi(sach)), x: cu?.x ?? x, z: cu?.z ?? z, g: cu?.g ?? so(v.g, -7, 7), pha: 0, v: 0, xe: null, nhan: h('span', 'ten-ban') }; b.nhan.textContent = b.ten; document.getElementById('bay').append(b.nhan); boBong(b.goc); if (b.thu) boBong(b.thu); s.add(b.goc); ban.set(k, b); if (!cu) { tin(`${b.ten} vừa vào trại`); reo() } }
+            if (!b || b.nv !== v.nv) { const cu = b; if (cu) xoa(k); const sach = sachNv(v.nv); b = { nv: v.nv, o: -1, thu: sach.pet ? X.dungGon(() => X.thuCung(sach.pet)) : null, pp: X.choThu(cu?.x ?? x, cu?.z ?? z), ten: String(v.ten || 'Bạn').slice(0, 30), so: cu?.so ?? [0, 1, 2].find(i => ![...ban.values()].some(q => q.so === i)) ?? 0, goc: X.dungGon(() => N.nguoi(sach)), x: cu?.x ?? x, z: cu?.z ?? z, g: cu?.g ?? so(v.g, -7, 7), pha: 0, v: 0, xe: null, nhan: h('span', 'ten-ban') }; b.nhan.textContent = b.ten; document.getElementById('bay').append(b.nhan); boBong(b.goc); if (b.thu) boBong(b.thu); s.add(b.goc); ban.set(k, b); if (!cu) reo() }
             // Bạn ở chợ thì nằm trong cảnh chợ, ở trại thì nằm trong cảnh trại, không bao giờ lẫn vào nhau
             const c0 = X.canhCua(o); if (c0 && b.canh !== c0) { b.canh = c0; b.x = x; b.z = z; b.pp = X.choThu(x, z); c0.add(b.goc); if (b.xe) { bo(b.xe); b.xe = null } if (b.thu) c0.add(b.thu) } const thay = !!c0; b.o = o; b.goc.visible = thay; if (b.thu) b.thu.visible = thay
             const nen = o ? X.NEN : 0, dx = x - b.x, dz = z - b.z, d = Math.hypot(dx, dz), m = Math.min(1, dt * 6), toc = d > 0.04 ? d * m / Math.max(dt, 0.001) : 0; if (d > 9) { b.x = x; b.z = z } else { b.x += dx * m; b.z += dz * m } b.v += (toc - b.v) * Math.min(1, dt * 8); let e = so(v.g, -7, 7) - b.g; b.g += Math.atan2(Math.sin(e), Math.cos(e)) * Math.min(1, dt * 9)
