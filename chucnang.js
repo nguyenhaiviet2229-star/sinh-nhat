@@ -12,7 +12,7 @@ export function taoChucNang(X) {
     const { t, s, W, toi, tin, reo, not, bat, h, nut, moBang, dongBang, themXp, hienSo, chuBay, tenMon, hinh, nay, tamO, veLai, chin, AO, QUAY, coDo, daDat, vaoXay } = X
     const luu = () => X.luu(), bac = k => t.nang[k] || 0, ngay = () => new Date().toLocaleDateString('sv')
     const NGUON = k => CAY[k] || QUA[k] || CA[k] || CB[k], NGAU = n => Math.floor(Math.random() * n), dangGiaCao = k => !!t.cho?.mon.includes(k)
-    const giaBan = k => Math.round(NGUON(k).ban * (1 + bac('gio') * 0.04) * (dangGiaCao(k) ? 1.5 : 1)), sucKho = () => 200 + 40 * bac('kho'), trongKho = () => Object.values(t.kho).reduce((a, b) => a + b, 0)
+    const giaBan = k => Math.round(NGUON(k).ban * (1 + bac('gio') * 0.04) * (dangGiaCao(k) ? 1.5 : 1))
     const themXu = n => { t.xu += n; dem('xu', n) }, hinhMon = k => CA[k] || CB[k] ? h('span', 'bt', NGUON(k).bt) : X.anh(hinh(k)), the = (hinhVe, ten, ...dong) => h('button', '', hinhVe, ten, ...dong.filter(Boolean).map(d => h('small', '', d)))
     const bieu = b => h('span', 'bt', b), doan = c => h('p', '', c), lai = f => { hienSo(); luu(); f() }
     /* Đếm việc, việc trong ngày, thành tích */
@@ -24,9 +24,9 @@ export function taoChucNang(X) {
         const n = ngay()
         if (t.cho?.ngay !== n) { const ds = [...Object.keys(CAY), ...Object.keys(QUA)].filter(k => CAY[k] ? CAY[k].cap <= t.cap : laCay(k) ? k === 'tao' || t.tt.some(d => d.k === 'c_' + k) : Object.keys(NUOI).some(n => (NUOI[n].sp === k || NUOI[n].sp2 === k) && t.dan[n])); t.cho = { ngay: n, mon: Array.from({ length: Math.min(3, ds.length) }, () => ds.splice(NGAU(ds.length), 1)[0]) }; luu() }
     }
-    /* Nhận một món: luôn cất kho, kho đầy thì mới bán ngay (đồ đơn hàng cần vẫn cất) */
+    /* Nhận một món: luôn cất kho, kho chứa bao nhiêu cũng được */
     function nhan(k, x, y, z) {
-        if (X.thieuDon(k) > 0 || trongKho() < sucKho()) { t.kho[k] = (t.kho[k] || 0) + 1; chuBay(x, y, z, `+1 ${tenMon(k).toLowerCase()}`); luu() } else { const g = giaBan(k); themXu(g); chuBay(x, y, z, `+${so(g)} xu`) }
+        t.kho[k] = (t.kho[k] || 0) + 1; chuBay(x, y, z, `+1 ${tenMon(k).toLowerCase()}`); luu()
         themXp(NGUON(k).xp * (cauVong > 0 ? 2 : 1))
     }
     /* Đất */
@@ -48,12 +48,12 @@ export function taoChucNang(X) {
     }
     /* Kho */
     function moKho(muc = 'nong') {
-        const ve = () => moKho(muc), suc = doan(`Kho đang có ${trongKho()}/${sucKho()} món.`)
+        const ve = () => moKho(muc)
         if (muc === 'tt' || muc === 'dat') return moBang(muc === 'tt' ? 'Kho: Trang trí' : 'Kho: Cây, chuồng', ...X.phanKhoDo(muc))
         const mon = muc === 'mon', ds = Object.keys(t.kho).filter(k => t.kho[k] > 0 && NGUON(k) && !!CB[k] === mon), ban = (k, n) => { n = Math.min(n, t.kho[k]); if (n < 1) return; t.kho[k] -= n; if (!t.kho[k]) delete t.kho[k]; themXu(giaBan(k) * n); not(880, 0.1, 0, 'triangle', 0.12, 1200) }
         const o = h('div', 'luoi', ...ds.map(k => { const b = the(hinhMon(k), tenMon(k) + (dangGiaCao(k) ? ' ⭐' : ''), mon ? `Có ${t.kho[k]}, bán ở chợ` : `Có ${t.kho[k]}, bán ${so(giaBan(k))} xu`); b.onclick = () => { if (mon) return moCho(); ban(k, 1); lai(ve) }; return b }))
-        if (mon) return moBang('Kho: Món ăn', suc, doan(ds.length ? 'Bấm vào món để mang ra chợ bán.' : 'Chưa có món nào. Vào mục Nấu ăn để nấu nhé.'), o)
-        moBang('Kho: Nông sản', suc, doan(ds.length ? 'Hái về là vào đây. Bấm nông sản để bán 1, món có ⭐ hôm nay được giá gấp rưỡi.' : 'Chưa có nông sản nào. Đi hái về là vào đây ngay.'), o, ...(ds.length ? [nut('Bán hết, chừa đồ của đơn hàng', 'muc do', () => { for (const k of ds) ban(k, t.kho[k] - X.canDon(k)); lai(ve) })] : []))
+        if (mon) return moBang('Kho: Món ăn', doan(ds.length ? 'Bấm vào món để mang ra chợ bán.' : 'Chưa có món nào. Vào mục Nấu ăn để nấu nhé.'), o)
+        moBang('Kho: Nông sản', doan(ds.length ? 'Hái về là vào đây. Bấm nông sản để bán 1, món có ⭐ hôm nay được giá gấp rưỡi.' : 'Chưa có nông sản nào. Đi hái về là vào đây ngay.'), o, ...(ds.length ? [nut('Bán hết, chừa đồ của đơn hàng', 'muc do', () => { for (const k of ds) ban(k, t.kho[k] - X.canDon(k)); lai(ve) })] : []))
     }
 
     /* Xưởng nấu ăn */

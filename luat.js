@@ -66,7 +66,7 @@ const bam = (k, p) => { let n = p * 7919 + 17; for (const c of k) n = Math.imul(
 export const phienCho = luc => Math.floor(luc / (CHO.phut * 6e4)), monCho = (p, cap) => { const ds = Object.keys(CB).sort((a, b) => CB[a].cap - CB[b].cap), toi = Math.max(cap, CB[ds[CHO.mon - 1]].cap); return ds.filter(k => CB[k].cap <= toi).sort((a, b) => bam(a, p) - bam(b, p)).slice(0, CHO.mon) }, nhanCho = (k, p) => CHO.tu + bam(k + 'g', p) % (CHO.bac + 1) * CHO.buoc
 export const NANG = {
     dungcu: { ten: 'Dụng cụ xịn', bt: '⛏️', ta: 'Làm việc nhanh hơn 10% mỗi bậc', gia: 150, max: 5 }, giay: { ten: 'Giày chạy', bt: '👟', ta: 'Đi nhanh hơn 6% mỗi bậc', gia: 120, max: 5 }, gio: { ten: 'Khéo bán hàng', bt: '🧺', ta: 'Bán được giá hơn 4% mỗi bậc', gia: 300, max: 5 },
-    giong: { ten: 'Giống tốt', bt: '🌱', ta: 'Cây mới gieo lớn nhanh hơn 5% mỗi bậc', gia: 400, max: 5 }, kho: { ten: 'Nới kho', bt: '📦', ta: 'Kho chứa thêm 40 món mỗi bậc', gia: 200, max: 5 }, xuong: { ten: 'Thêm bếp', bt: '🔥', ta: 'Xưởng làm thêm 1 món cùng lúc', gia: 500, max: 4 },
+    giong: { ten: 'Giống tốt', bt: '🌱', ta: 'Cây mới gieo lớn nhanh hơn 5% mỗi bậc', gia: 400, max: 5 }, xuong: { ten: 'Thêm bếp', bt: '🔥', ta: 'Xưởng làm thêm 1 món cùng lúc', gia: 500, max: 4 },
     chuong: { ten: 'Chăm vật nuôi', bt: '🐮', ta: 'Mỗi lần nhặt thêm 1 món', gia: 600, max: 3 },
     quay: { ten: 'Khách quen ở chợ', bt: '🏪', ta: 'Chợ trả giá hơn 5% mỗi bậc', gia: 400, max: 3 },
     ao: { ten: 'Ao rộng hơn', bt: '🐟', ta: 'Nuôi thêm 4 con cá mỗi bậc', gia: 350, max: 3 },
