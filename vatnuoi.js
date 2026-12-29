@@ -22,12 +22,6 @@ export function mang(k, sp) {
     for (let i = 0; i < 4; i++) ra.add(MON[sp](-0.48 + i * 0.32, sp.startsWith('trung') ? 0.38 : 0.29, i % 2 ? 0.05 : -0.05, 1.25))
     for (const o of [v, an, ra]) gopKhoi(o); an.visible = ra.visible = false; return { goc: nhom(v, an, ra), an, ra }
 }
-// Chó con, mèo con đi theo người chơi. Đầu hướng +z
-export function thuCung(k) {
-    const meo = k === 'meo', m = vl(meo ? '#f0a24a' : '#c98a4e', { roughness: 0.8 }), tr = vl('#fff4e2', { roughness: 0.8 }), g = nhom(cau(0.2, m, 0, 0.3, -0.05, 0.85, 0.85, 1.35), cau(0.18, m, 0, 0.5, 0.24, 1.05, 0.95, 0.95), cau(0.09, tr, 0, 0.455, 0.38, 1.1, 0.8, 0.8), cau(0.03, '#2a1a18', 0, 0.49, 0.455, 1.1, 0.8, 0.7, 10), cau(0.12, tr, 0, 0.27, 0.13, 1, 1, 0.8))
-    for (const s of [-1, 1]) { g.add(cau(0.026, '#1c1216', s * 0.075, 0.55, 0.39, 0.8, 1.2, 0.6, 10)); if (meo) { const t = luoi(new T.ConeGeometry(0.065, 0.14, 5), m, s * 0.11, 0.69, 0.22); g.add(t) } else g.add(cau(0.075, '#8a5426', s * 0.18, 0.5, 0.22, 0.5, 1.35, 0.8, 12)); for (const z of [-0.2, 0.12]) g.add(tru(0.05, 0.045, 0.2, z > 0 ? tr : m, s * 0.1, 0.1, z, 10)) }
-    g.add(ong(meo ? [[0, 0.36, -0.28], [0.05, 0.5, -0.42], [0, 0.7, -0.4]] : [[0, 0.38, -0.28], [0, 0.5, -0.38], [0.02, 0.6, -0.36]], meo ? 0.03 : 0.04, m, 10)); return g
-}
 // Chợ nông sản, mặt trước hướng +z: sạp dài nhiều sọt rau quả, mái vải sọc, kệ nước ép phía sau
 let bienCho; const veBien = () => bienCho ??= new T.MeshStandardMaterial({ roughness: 0.75, map: hoaTiet(512, 128, (c, w, h) => { c.fillStyle = '#fbf1e2'; c.fillRect(0, 0, w, h); c.strokeStyle = '#c24c6c'; c.lineWidth = 8; c.strokeRect(10, 10, w - 20, h - 20); c.fillStyle = '#6b3a4c'; c.font = "700 62px 'Be Vietnam Pro',sans-serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Chợ nông sản', w / 2, h / 2 + 4, w - 50) }) })
 export function choNongSan() {
