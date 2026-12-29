@@ -90,3 +90,4 @@ body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellips
 .nho.mo,.duong b{color:var(--man)}.duong .qua b,.duong .nay b{color:#fff}
 .game #cu button.chon.tat{filter:none;background:radial-gradient(circle at 35% 28%,#fbf1ea,#ecd5d2);border-color:var(--phan);color:var(--man);text-shadow:none}
 .game #n-nv{top:58px!important}.game #xp{top:129px}.game #zoom{top:148px}.game #don{top:58px}
+.game #don{width:206px;justify-items:stretch}.game #don .dau-don{width:100%;white-space:nowrap}.gio-don{flex:none;width:36px;margin-left:auto;text-align:right;letter-spacing:0}.dau-don i{flex:none;width:14px;text-align:center}
