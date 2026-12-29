@@ -10,7 +10,7 @@ export const CAY = {
     nam: { gia: 450, ban: 1080, phut: 60, xp: 125, cap: 40 }, bapcaitim: { gia: 700, ban: 2100, phut: 360, xp: 200, cap: 44 }, sen: { gia: 800, ban: 2300, phut: 300, xp: 215, cap: 48 }, bivang: { gia: 1000, ban: 3100, phut: 480, xp: 270, cap: 49 }, carotvang: { gia: 1200, ban: 3500, phut: 360, xp: 300, cap: 50 },
 }
 export const QUA = { tao: { ten: 'Táo', ban: 26, phut: 4, xp: 5 }, cam: { ten: 'Cam', ban: 40, phut: 8, xp: 8 }, trung: { ten: 'Trứng gà', ban: 9, xp: 3 }, namcuc: { ten: 'Nấm rừng', ban: 26, xp: 6 }, sua: { ten: 'Sữa bò', ban: 60, xp: 12 } }
-export const NUOI = { ga: { ten: 'Gà', sp: 'trung', n: 4, gia: 8, phut: 3, cap: 1 }, heo: { ten: 'Heo', sp: 'namcuc', n: 4, gia: 25, phut: 8, cap: 3 }, bo: { ten: 'Bò', sp: 'sua', n: 4, gia: 60, phut: 20, cap: 6 } }
+export const NUOI = { ga: { ten: 'Gà', bt: '🐔', sp: 'trung', giaCon: 40, max: 8, gia: 2, phut: 3, cap: 1 }, heo: { ten: 'Heo', bt: '🐷', sp: 'namcuc', giaCon: 250, max: 6, gia: 6, phut: 8, cap: 3 }, bo: { ten: 'Bò', bt: '🐮', sp: 'sua', giaCon: 900, max: 5, gia: 15, phut: 20, cap: 6 } }
 export const CAP_CUOI = 50, canXp = n => Math.round(30 * n ** 1.4), TUOI_BOT = 0.35, KHOA = 'nt3d'
 export const NV0 = { kieuToc: 'ngan', mauToc: '#6b3518', mat: '#4a7a3a', da: 0, doMac: 'yem', mauDo: '#3565b8', mauAo: '#e8553a', kieuMu: 'rom', mauMu: '#d23a22', gang: true }
 export const moi = () => ({ xu: 60, xp: 0, cap: 1, o: {}, qua: {}, don: null, soDon: 0, hat: 'carot', gio: 0.06, coNv: false, nv: { ...NV0 }, tieng: true, nhe: false, nuoi: {}, tt: [], x: 0.2, z: 3.2 })

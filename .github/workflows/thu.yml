@@ -15,7 +15,7 @@ jobs:
       - run: mkdir -p ket-qua && CHROME="$(which google-chrome)" timeout 300 node cong-cu/thu.mjs ban-chay ket-qua 2>&1 | tee ket-qua/ketqua.txt; test ${PIPESTATUS[0]} -eq 0
         shell: bash
       - if: always()
-        run: rm -rf ket-qua/hoso-* && cp -r ban-chay ket-qua/ || true
+        run: cp -r ban-chay ket-qua/; sleep 1; rm -rf ket-qua/hoso-* || true
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: ket-qua, path: ket-qua, retention-days: 3 }
