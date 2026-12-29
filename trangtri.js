@@ -78,12 +78,12 @@ export const CHU_DE = {
     loi: { ten: 'Lối đi, rào', bt: '🧱', mon: ['duong', 'raogo', 'raotrang', 'raoda', 'raohoa', 'raosat', 'raohong', 'raovang'] }, hoa: { ten: 'Vườn hoa', bt: '🌷', mon: ['chauhoa', 'congvom', 'xehoa', 'buitron', 'aosen', 'hoadao'] },
     den: { ten: 'Đèn', bt: '🏮', mon: ['den', 'denvuon', 'denlong', 'lotrai', 'thongden'] }, que: { ten: 'Đồng quê', bt: '🌾', mon: ['bunhin', 'cuonrom', 'homthu', 'thungqua', 'gieng', 'chongchong', 'coixay'] },
     choi: { ten: 'Nghỉ chơi', bt: '⛺', mon: ['ghe', 'banan', 'leu', 'xichdu', 'choinghi', 'khinhkhi'] }, lon: { ten: 'Lộng lẫy', bt: '🏰', mon: ['tuongga', 'daiphun', 'tuongheo', 'cauvong', 'dongho', 'laudai'] },
-    noel: { ten: 'Noel', bt: '🎄', mon: ['duongtuyet', 'raokeo', 'hopqua', 'keogay', 'nguoituyet', 'dennoel', 'tuanloc', 'losuoi', 'congnoel', 'onggia', 'xetuyet', 'nhagung', 'caynoel'] },
-    tet: { ten: 'Năm mới', bt: '🧧', mon: ['duongdo', 'raotre', 'binhdao', 'chauquat', 'caylixi', 'dayphao', 'banhchung', 'dayden', 'caymai', 'caudoi', 'trongtet', 'mualan', 'sonam', 'congtet', 'phaohoa'] },
+    noelloi: { ten: 'Lối đi, rào', bt: '🧱', mon: ['duongtuyet', 'raokeo', 'congnoel'] }, noelqua: { ten: 'Đèn, quà', bt: '🎁', mon: ['hopqua', 'keogay', 'dennoel', 'losuoi', 'caynoel'] }, noellang: { ten: 'Làng tuyết', bt: '⛄', mon: ['nguoituyet', 'tuanloc', 'onggia', 'xetuyet', 'nhagung'] },
+    tetloi: { ten: 'Lối đi, rào', bt: '🧱', mon: ['duongdo', 'raotre', 'congtet'] }, tethoa: { ten: 'Hoa, cây', bt: '🌸', mon: ['binhdao', 'chauquat', 'caylixi', 'caymai'] }, tetle: { ten: 'Lễ hội', bt: '🥁', mon: ['dayphao', 'banhchung', 'dayden', 'caudoi', 'trongtet', 'mualan', 'sonam', 'phaohoa'] },
 }
 Object.assign(DO, DO_LE)
 // Chủ đề lớn hiện ở hàng nút của trang Trang trí, bên trong chia nhóm nhỏ
-export const CHU_DE_LON = { ngot: { ten: 'Ngọt ngào', bt: '🍬', nhom: ['loi', 'hoa', 'den', 'que', 'choi', 'lon'] }, noel: { ten: 'Noel', bt: '🎄', nhom: ['noel'] }, tet: { ten: 'Năm mới', bt: '🧧', nhom: ['tet'] } }
+export const CHU_DE_LON = { ngot: { ten: 'Ngọt ngào', bt: '🍬', nhom: ['loi', 'hoa', 'den', 'que', 'choi', 'lon'] }, noel: { ten: 'Noel', bt: '🎄', nhom: ['noelloi', 'noelqua', 'noellang'] }, tet: { ten: 'Năm mới', bt: '🧧', nhom: ['tetloi', 'tethoa', 'tetle'] } }
 export const DAI_RAO = L
 /* Sân chuồng 4,6 x 4,6: rào ba mặt, cửa mở về +z. Nhà ở góc trái phía sau, máng ăn dựng riêng ở CHO_MANG */
 export const NUA_CHUONG = 2.3, CHO_NHA = [-1.05, -1.5], CHO_MANG = [0.85, -1.6]
