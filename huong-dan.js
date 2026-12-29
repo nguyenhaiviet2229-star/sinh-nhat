@@ -11,9 +11,9 @@ export function taoHuongDan(X) {
     const coO = v => X.oGan(v) !== null, lamO = v => () => v.includes(X.dich().viec) ? X.nLam : X.oGan(v)
     const BAI = {
         gieo: { ten: 'Gieo hạt, tưới cây', buoc: [
-            { chu: 'Chạm vào ô ruộng để đi tới đó. Chạm nhiều chỗ, nhân vật sẽ chạy lần lượt. Kéo ngón tay ở góc trái cũng đi được.', den: () => X.oGan(['cuoc', 'gieo', 'tuoi'], 1.6) || X.oGan(['cuoc', 'gieo', 'tuoi']), xong: s => s.gieo > 0 || !coO(['cuoc', 'gieo', 'tuoi']) || X.dich().o !== undefined && Math.hypot(toi.x - s.x, toi.z - s.z) > 0.9 },
-            { chu: 'Bấm nút to để gieo hạt. Đất chưa xới thì bấm Cuốc trước.', den: lamO(['cuoc', 'gieo']), xong: s => s.gieo > 0 || !coO(['cuoc', 'gieo']) },
-            { chu: 'Cây khát nước rồi. Bấm Tưới cho mau lớn.', den: lamO(['tuoi']), xong: s => s.tuoi > 0 || !coO(['tuoi']) }] },
+            { chu: 'Chạm vào ô đất trống để chọn hạt gieo. Chạm nhiều ô thì gieo lần lượt. Kéo ngón tay ở góc trái để đi.', den: () => X.oGan(['cuoc', 'gieo']), xong: s => s.gieo > 0 || !coO(['cuoc', 'gieo']) || X.menuHat() },
+            { menu: 1, chu: 'Chọn một hạt, nhân vật sẽ tự chạy tới gieo.', den: () => X.menuHat() ? X.theHat() : null, xong: s => s.gieo > 0 || !coO(['cuoc', 'gieo']), lui: () => !X.menuHat() && !X.chay() },
+            { chu: 'Cây khát nước rồi. Chạm vào cây hoặc bấm Tưới cho mau lớn.', den: () => X.chay() ? null : lamO(['tuoi'])(), xong: s => s.tuoi > 0 || !coO(['tuoi']) }] },
         ban: { ten: 'Hái và bán', khi: () => coO(['hai']), buoc: [
             { chu: 'Cây chín rồi! Bấm Hái, đồ vào kho ngay.', den: lamO(['hai']), xong: s => s.thu > 0 || !coO(['hai']) },
             { chu: 'Mở giỏ đồ rồi vào Kho.', den: () => bang.hidden ? $('z-cn') : X.tabDen(3, 0), xong: () => X.trang() === '3/0' && !bang.hidden },
@@ -76,8 +76,8 @@ export function taoHuongDan(X) {
     function nhip(dt) {
         lucDau += dt; if ((cho -= dt) > 0) return; cho = 0.08; if (!X.choi() || window.KHONG_HD) { goc.hidden = true; return }
         const ck = chamKe(); if (ck && dang !== ck) { tro = dang && [dang, dang !== 'pho' ? 0 : b < 2 && !X.duoc('bep') ? 2 : b]; batDau(ck); tuCham = true }
-        if (capMoi && ranh()) return moLenCap(); if (!dang) { if (!ranh()) return; const k = xemLai || ke(); if (!k) return; batDau(k) }
-        const vuong = () => X.ban() && !(BAI[dang].buoc[b].tro && X.dangTro())
+        if (capMoi && ranh()) return moLenCap(); if (!dang) { if (!ranh() || X.menuHat()) return; const k = xemLai || ke(); if (!k) return; batDau(k) }
+        const vuong = () => X.menuHat() && !BAI[dang].buoc[b].menu || X.ban() && !(BAI[dang].buoc[b].tro && X.dangTro())
         if (vuong() && !BAI[dang].buoc[b].xong(S) || X.xeBat() && dang !== 'xe' || X.oCho() && !BAI[dang].pho) { goc.hidden = true; return }
         for (let i = 0; i < 4 && dang; i++) { const B = BAI[dang].buoc[b]; if (B.xong(S)) sang(); else if (B.lui?.()) buocMoi(0); else break } if (dang) { if (vuong()) goc.hidden = true; else ve() }
     }
@@ -94,5 +94,5 @@ export function taoHuongDan(X) {
         const ke1 = Object.keys(HD).filter(k => t.cap < MO[HD[k]].cap), sap = Math.min(...ke1.map(k => MO[HD[k]].cap)), the = k => { const m = MO[HD[k]], khoa = t.cap < m.cap, e = h('button', khoa ? 'khoa' : '', h('span', 'bt', k === 'gieo' ? '🌱' : m.bt), BAI[k].ten, h('small', '', khoa ? `🔒 Cấp ${m.cap}` : daXem(k) ? 'Xem lại' : 'Chưa xem')); e.onclick = () => { if (khoa) return X.khoaMo(HD[k]); if (X.oCho() && !BAI[k].pho) return tin('Về trại rồi xem phần này nhé'); if (X.xeBat() && k !== 'xe') return tin('Xuống xe rồi xem phần này nhé'); dang = null; xemLai = k; cho = 0; dongBang() }; return e }
         moBang('Hướng dẫn', h('p', 'cach', 'Bấm vào phần muốn xem, game sẽ chỉ từng bước.'), h('div', 'luoi ba', ...Object.keys(HD).filter(k => t.cap >= MO[HD[k]].cap || MO[HD[k]].cap === sap).map(the)), ...MEO.filter(([k]) => X.duoc(k)).map(([, c]) => h('p', '', c)))
     }
-    return { nhip, lenCap, moHuongDan, viec(k, n = 1) { if (k in S) S[k] += n }, get dang() { return dang }, get buoc() { return b }, get hien() { return !goc.hidden }, get dich() { return dang ? BAI[dang].buoc[b].den() : null }, conLai, BAI, boQua: () => het(true) }
+    return { get choBang() { return !!capMoi }, nhip, lenCap, moHuongDan, viec(k, n = 1) { if (k in S) S[k] += n }, get dang() { return dang }, get buoc() { return b }, get hien() { return !goc.hidden }, get dich() { return dang ? BAI[dang].buoc[b].den() : null }, conLai, BAI, boQua: () => het(true) }
 }

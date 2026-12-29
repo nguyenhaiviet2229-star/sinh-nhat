@@ -7,13 +7,13 @@ export function taoHangDiem(X) {
     const { T, toi } = X, ds = [], dau = [], hinh = []; let cuoi = null, dauCu = ''
     const tat = () => toi.dich ? [toi.dich, ...ds] : [...ds]
     const n = X.nut('Dừng', 'go', () => xoa()); n.id = 'dung-di'; n.hidden = true; document.getElementById('hud').append(n)
-    function xoa() { ds.length = 0; toi.dich = cuoi = null; toi.ket = 0 }
+    function xoa() { X.khiXoa?.(); ds.length = 0; toi.dich = cuoi = null; toi.ket = 0 }
     const tiep = () => { toi.dich = ds.shift() || null; toi.ket = 0; return toi.dich }
     /* Thêm một điểm. Chạm đúp chỉ tính một lần, chạm lại điểm đang chờ thì bỏ điểm đó, chạm lại điểm đang chạy tới thì vẫn chạy. Trả về true nếu có thêm */
     function them(d) {
         const luc = performance.now(), co = tat().find(q => giong(q, d)); if (cuoi && giong(cuoi.d, d) && luc - cuoi.luc < CHAM_DUP && (co || cuoi.bo)) { cuoi.luc = luc; return false }
         cuoi = { d, luc }; if (co) { const i = ds.indexOf(co); if (i >= 0) { ds.splice(i, 1); for (const q of ds.slice(i)) q.so--; cuoi.bo = true } return false }
-        const a = tat(); if (a.length >= DIEM_MAX) { X.tin(`Nhớ được ${DIEM_MAX} điểm thôi, đợi chạy bớt nhé`); return false }
+        const a = tat(); if (a.length >= DIEM_MAX && !d.hat) { X.tin(`Nhớ được ${DIEM_MAX} điểm thôi, đợi chạy bớt nhé`); return false }
         d.so = (a.at(-1)?.so || 0) + 1; d.goc = X.goc(); d.tot = Infinity; d.cho = 0; if (toi.dich || ds.length) ds.push(d); else { toi.dich = d; toi.ket = 0 } return true
     }
     /* Còn điểm sau thì chạy lướt qua điểm này, không cần dừng đúng tâm */
@@ -33,11 +33,11 @@ export function taoHangDiem(X) {
         return hinh[i] = new T.MeshBasicMaterial({ map: m, transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false, fog: false })
     }
     let mat = null; function ve() {
-        const a = tat().filter(d => d.so), g = X.goc(), cn = X.canh(), k = a.map(d => d.so + ':' + d.x.toFixed(1) + ',' + d.z.toFixed(1)).join('|') + (cn?.id ?? ''); n.hidden = a.length < 2
+        const a = tat().filter(d => d.so).slice(0, DIEM_MAX), g = X.goc(), cn = X.canh(), k = a.map(d => d.so + ':' + d.x.toFixed(1) + ',' + d.z.toFixed(1)).join('|') + (cn?.id ?? ''); n.hidden = a.length < 2
         if (k !== dauCu) {
             dauCu = k; a.forEach((d, i) => { if (!dau[i]) { mat ??= new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); dau[i] = new T.Mesh(mat, hinhSo(1)); dau[i].renderOrder = 2 } const m = dau[i], lui = d.cay !== undefined ? 1.7 : d.mang !== undefined ? 0.7 : 0; m.material = hinhSo(Math.min(99, d.so)); if (m.parent !== cn) cn.add(m); m.visible = true; m.position.set(d.x + Math.sin(d.goc) * lui, X.nen() + 0.2, d.z + Math.cos(d.goc) * lui); m.scale.setScalar(X.nen() ? 0.55 : 0.85) })
             for (let i = a.length; i < dau.length; i++) dau[i].visible = false
         } for (let i = 0; i < a.length; i++) dau[i].rotation.y = g
     }
-    return { them, xoa, tiep, gan, canh, lach, lech, ve, ds, get dai() { return ds.length }, get chay() { return !!toi.dich || ds.length > 0 }, get dau() { return dau.filter(m => m.visible) } }
+    return { hinhSo, them, xoa, tiep, gan, canh, lach, lech, ve, ds, get dai() { return ds.length }, get chay() { return !!toi.dich || ds.length > 0 }, get dau() { return dau.filter(m => m.visible) } }
 }
