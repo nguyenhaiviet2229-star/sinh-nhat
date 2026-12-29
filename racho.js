@@ -28,8 +28,8 @@ export function taoCho(X) {
     async function chuan() { if (canh) return; dungCanh(); await nghi(10); for (const [i, k] of KHACH.entries()) { dungKhach(k); if (i % 3 === 2) await nghi(10) } if (!t.nhe) DI_DAO.forEach(dungDao); await nghi(10); r.compile(canh, cam) }
     /* Đi và về */
     async function vao() {
-        if (oCho || dangDi || !X.duocDi()) return; dangDi = true; const man = $('man-cho'); man.textContent = 'Đang ra chợ…'; man.hidden = false; await nghi(40)
-        try { await chuan(); traiCu = { x: toi.x, z: toi.z, g: toi.g }; oCho = true; Object.assign(toi, VAO, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.add('o-cho'); not(523, 0.12, 0, 'triangle', 0.12, 784); if (!t.daCho) { t.daCho = 1; luu(); } } catch (e) { console.error(e); tin('Chưa ra chợ được, thử lại nhé') } finally { man.hidden = true; dangDi = false }
+        if (oCho || dangDi || !X.duocDi()) return; dangDi = true; const man = $('man-cho'); man.textContent = 'Đang ra phố…'; man.hidden = false; await nghi(40)
+        try { await chuan(); traiCu = { x: toi.x, z: toi.z, g: toi.g }; oCho = true; Object.assign(toi, VAO, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.add('o-cho'); not(523, 0.12, 0, 'triangle', 0.12, 784); if (!t.daCho) { t.daCho = 1; luu(); } } catch (e) { console.error(e); tin('Chưa ra phố được, thử lại nhé') } finally { man.hidden = true; dangDi = false }
     }
     function ve() { if (!oCho || dangDi) return; oCho = false; Object.assign(toi, traiCu, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.remove('o-cho'); X.dongBang(); not(784, 0.12, 0, 'triangle', 0.12, 523) }
     /* Mở tiệm */
