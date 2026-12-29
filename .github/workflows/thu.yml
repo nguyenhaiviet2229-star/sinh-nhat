@@ -12,8 +12,6 @@ jobs:
         with: { node-version: 24, cache: npm, cache-dependency-path: cong-cu/package-lock.json }
       - run: npm ci --prefix cong-cu
       - run: node cong-cu/dong.mjs "$PWD/" "$PWD/ban-chay/"
-      - if: always()
-        run: mkdir -p ket-qua && CHROME="$(which google-chrome)" timeout 150 node cong-cu/chup-dep.mjs ban-chay ket-qua 2>&1 | tee ket-qua/chup.txt; true
       - run: mkdir -p ket-qua && CHROME="$(which google-chrome)" timeout 300 node cong-cu/thu.mjs ban-chay ket-qua 2>&1 | tee ket-qua/ketqua.txt; test ${PIPESTATUS[0]} -eq 0
         shell: bash
       - if: always()
