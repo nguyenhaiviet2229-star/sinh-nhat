@@ -51,3 +51,7 @@ html.bi-phong,html.bi-phong *{touch-action:pan-x pan-y pinch-zoom}
 .game #zoom #z-cn{width:54px;height:54px;border-radius:16px;font-size:29px!important}
 .tabs{display:flex;gap:6px;margin:0 0 10px;padding-bottom:4px;overflow-x:auto;flex:none;scrollbar-width:none;touch-action:pan-x;position:relative}.tabs::-webkit-scrollbar{display:none}.tabs *{touch-action:pan-x}
 .tabs button{flex:none;display:grid;justify-items:center;gap:1px;min-width:66px;min-height:52px;padding:5px 9px;border:0;border-radius:12px;background:#e6c58f;font-size:12.5px;white-space:nowrap}.tabs button span{font-size:21px;line-height:1.1}.tabs button.chon{background:#3f7fc1;color:#fff}
+
+.ten-ban{position:absolute;transform:translate(-50%,-100%);padding:2px 10px;border-radius:8px;background:rgb(30 60 110/.78);color:#fff;font-size:14px;white-space:nowrap}
+.trong input{display:block;width:100%;min-height:48px;margin-bottom:9px;padding:8px 14px;border:2px solid #caa66b;border-radius:12px;background:#fffaf0;color:#4a2a16;font:500 16px 'Be Vietnam Pro',sans-serif;touch-action:manipulation;user-select:text;-webkit-user-select:text}.trong input:focus-visible{outline:3px solid #3f7fc1}
+.trong .ma-phong{font-size:28px;font-weight:700;letter-spacing:5px;text-align:center;user-select:text;-webkit-user-select:text}.trong .loi-mang{color:#a3240c;font-weight:700}.trong .nho-chu{font-size:13px}.muc:disabled{opacity:.6}

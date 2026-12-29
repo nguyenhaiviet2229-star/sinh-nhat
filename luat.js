@@ -44,10 +44,10 @@ export const CB = {
 // Quầy bán món nấu: khách mua dần, giá cao hơn 20%
 export const QUAY = [8, 6.2], BAN_QUAY = { cho: 4, gia: 1.2, tu: 45, den: 120 }
 export const NANG = {
-    quay: { ten: 'Quầy rộng hơn', bt: '🏪', ta: 'Bày thêm 2 món mỗi bậc', gia: 400, max: 3 },
     dungcu: { ten: 'Dụng cụ xịn', bt: '⛏️', ta: 'Làm việc nhanh hơn 10% mỗi bậc', gia: 150, max: 5 }, giay: { ten: 'Giày chạy', bt: '👟', ta: 'Đi nhanh hơn 6% mỗi bậc', gia: 120, max: 5 }, gio: { ten: 'Khéo bán hàng', bt: '🧺', ta: 'Bán được giá hơn 4% mỗi bậc', gia: 300, max: 5 },
     giong: { ten: 'Giống tốt', bt: '🌱', ta: 'Cây mới gieo lớn nhanh hơn 5% mỗi bậc', gia: 400, max: 5 }, kho: { ten: 'Nới kho', bt: '📦', ta: 'Kho chứa thêm 40 món mỗi bậc', gia: 200, max: 5 }, xuong: { ten: 'Thêm bếp', bt: '🔥', ta: 'Xưởng làm thêm 1 món cùng lúc', gia: 500, max: 4 },
     chuong: { ten: 'Chăm vật nuôi', bt: '🐮', ta: 'Mỗi lần nhặt thêm 1 món', gia: 600, max: 3 },
+    quay: { ten: 'Quầy rộng hơn', bt: '🏪', ta: 'Bày thêm 2 món mỗi bậc', gia: 400, max: 3 },
 }
 export const giaNang = (k, bac) => Math.round(NANG[k].gia * 2.4 ** bac / 10) * 10
 export const PET = { cho: { ten: 'Chó con', bt: '🐶', gia: 600, cap: 4 }, meo: { ten: 'Mèo con', bt: '🐱', gia: 600, cap: 4 } }
