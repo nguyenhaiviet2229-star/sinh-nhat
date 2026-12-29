@@ -9,8 +9,13 @@ export const CAY = {
     vietquat: { gia: 260, ban: 700, phut: 90, xp: 78, cap: 24 }, hoahong: { gia: 320, ban: 900, phut: 150, xp: 98, cap: 27 }, nho: { gia: 420, ban: 1300, phut: 300, xp: 130, cap: 30 }, thanhlong: { gia: 380, ban: 980, phut: 100, xp: 112, cap: 33 }, mia: { gia: 520, ban: 1500, phut: 240, xp: 150, cap: 36 },
     nam: { gia: 450, ban: 1080, phut: 60, xp: 125, cap: 40 }, bapcaitim: { gia: 700, ban: 2100, phut: 360, xp: 200, cap: 44 }, sen: { gia: 800, ban: 2300, phut: 300, xp: 215, cap: 48 }, bivang: { gia: 1000, ban: 3100, phut: 480, xp: 270, cap: 49 }, carotvang: { gia: 1200, ban: 3500, phut: 360, xp: 300, cap: 50 },
 }
-export const QUA = { tao: { ten: 'Táo', ban: 26, phut: 4, xp: 5 }, cam: { ten: 'Cam', ban: 40, phut: 8, xp: 8 }, trung: { ten: 'Trứng gà', ban: 9, xp: 3 }, namcuc: { ten: 'Nấm rừng', ban: 26, xp: 6 }, sua: { ten: 'Sữa bò', ban: 60, xp: 12 } }
-export const NUOI = { ga: { ten: 'Gà', bt: '🐔', sp: 'trung', giaCon: 40, max: 8, gia: 2, phut: 3, cap: 1 }, heo: { ten: 'Heo', bt: '🐷', sp: 'namcuc', giaCon: 250, max: 6, gia: 6, phut: 8, cap: 3 }, bo: { ten: 'Bò', bt: '🐮', sp: 'sua', giaCon: 900, max: 5, gia: 15, phut: 20, cap: 6 } }
+export const QUA = { tao: { ten: 'Táo', ban: 26, phut: 4, xp: 5 }, cam: { ten: 'Cam', ban: 40, phut: 8, xp: 8 }, trung: { ten: 'Trứng gà', ban: 9, xp: 3 }, namcuc: { ten: 'Nấm rừng', ban: 26, xp: 6 }, sua: { ten: 'Sữa bò', ban: 60, xp: 12 },
+    trungvit: { ten: 'Trứng vịt', ban: 15, xp: 4 }, longtho: { ten: 'Lông thỏ', ban: 40, xp: 8 }, len: { ten: 'Cuộn len', ban: 110, xp: 18 }, suade: { ten: 'Sữa dê', ban: 160, xp: 24 }, mat: { ten: 'Mật ong', ban: 260, xp: 34 }, trungda: { ten: 'Trứng đà điểu', ban: 450, xp: 55 }, longcong: { ten: 'Lông công', ban: 700, xp: 80 } }
+export const NUOI = { ga: { ten: 'Gà', bt: '🐔', sp: 'trung', giaCon: 40, max: 8, gia: 2, phut: 3, cap: 1 }, heo: { ten: 'Heo', bt: '🐷', sp: 'namcuc', giaCon: 250, max: 6, gia: 6, phut: 8, cap: 3 }, bo: { ten: 'Bò', bt: '🐮', sp: 'sua', giaCon: 900, max: 5, gia: 15, phut: 20, cap: 6 },
+    vit: { ten: 'Vịt', bt: '🦆', sp: 'trungvit', giaCon: 90, max: 6, gia: 3, phut: 5, cap: 2 }, tho: { ten: 'Thỏ', bt: '🐰', sp: 'longtho', giaCon: 400, max: 6, gia: 10, phut: 12, cap: 5 }, cuu: { ten: 'Cừu', bt: '🐑', sp: 'len', giaCon: 1800, max: 5, gia: 25, phut: 30, cap: 9 },
+    de: { ten: 'Dê', bt: '🐐', sp: 'suade', giaCon: 3000, max: 5, gia: 35, phut: 40, cap: 12 }, ong: { ten: 'Ong', bt: '🐝', sp: 'mat', giaCon: 5000, max: 6, gia: 40, phut: 60, cap: 15 }, dadieu: { ten: 'Đà điểu', bt: '🪶', sp: 'trungda', giaCon: 9000, max: 4, gia: 80, phut: 90, cap: 20 }, cong: { ten: 'Công', bt: '🦚', sp: 'longcong', giaCon: 16000, max: 4, gia: 120, phut: 120, cap: 27 } }
+// Đồng cỏ thứ hai: x0, x1, z0, z1
+export const DONG_CO = [11, 21, 1.9, 8.4]
 export const CAP_CUOI = 50, canXp = n => Math.round(30 * n ** 1.4), TUOI_BOT = 0.35, KHOA = 'nt3d'
 export const NV0 = { kieuToc: 'ngan', mauToc: '#6b3518', mat: '#4a7a3a', da: 0, doMac: 'yem', mauDo: '#3565b8', mauAo: '#e8553a', kieuMu: 'rom', mauMu: '#d23a22', gang: true }
 export const moi = () => ({ xu: 60, xp: 0, cap: 1, o: {}, qua: {}, don: null, soDon: 0, hat: 'carot', gio: 0.06, coNv: false, nv: { ...NV0 }, tieng: true, nhe: false, nuoi: {}, tt: [], x: 0.2, z: 3.2 })
@@ -39,6 +44,8 @@ export const CB = {
     suachua: { ten: 'Sữa chua', bt: '🥛', can: { sua: 2 }, phut: 6, ban: 210, xp: 22, cap: 6 }, banhbi: { ten: 'Bánh bí ngô', bt: '🥧', can: { bingo: 2, trung: 2, sua: 1 }, phut: 15, ban: 800, xp: 50, cap: 7 },
     phomai: { ten: 'Phô mai', bt: '🧀', can: { sua: 4 }, phut: 12, ban: 430, xp: 34, cap: 8 }, sinhto: { ten: 'Sinh tố dưa hấu', bt: '🍉', can: { duahau: 2, sua: 1 }, phut: 20, ban: 1650, xp: 80, cap: 11 },
     banhkem: { ten: 'Bánh kem dứa', bt: '🎂', can: { trung: 6, sua: 4, dua: 1 }, phut: 30, ban: 1800, xp: 100, cap: 19 }, trahoa: { ten: 'Trà hoa hồng', bt: '🍵', can: { hoahong: 2, oaihuong: 1 }, phut: 25, ban: 3700, xp: 150, cap: 27 },
+    banhbao: { ten: 'Bánh bao trứng', bt: '🥟', can: { trungvit: 2, bapcai: 1 }, phut: 6, ban: 260, xp: 22, cap: 5 }, phomaide: { ten: 'Phô mai dê', bt: '🧀', can: { suade: 3 }, phut: 15, ban: 800, xp: 55, cap: 12 },
+    banhmat: { ten: 'Bánh mật ong', bt: '🍯', can: { mat: 2, luami: 2, trung: 1 }, phut: 20, ban: 1050, xp: 65, cap: 15 }, opla: { ten: 'Trứng ốp khổng lồ', bt: '🍳', can: { trungda: 1, hanhtay: 2 }, phut: 12, ban: 950, xp: 60, cap: 20 },
     nuocnho: { ten: 'Nước nho', bt: '🍇', can: { nho: 3 }, phut: 30, ban: 6200, xp: 210, cap: 30 }, nuocmia: { ten: 'Nước mía', bt: '🥤', can: { mia: 2 }, phut: 20, ban: 4700, xp: 180, cap: 36 },
 }
 // Quầy bán món nấu: khách mua dần, giá cao hơn 20%
