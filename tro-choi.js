@@ -130,7 +130,7 @@ export function taoTroChoi(X) {
     }
     function mo(tc = null) { if (!X.san()) return; if (man.hidden) X.khiMo?.(); xem = TRO[tc] ? tc : null; dangLuat = false; chonO = null; chieu = 0; dau = ''; if (xem) daThay[xem] = doc(xem); man.hidden = false; chip.hidden = true; veDau(); capNhat() }
     function dong() { man.hidden = true; xem = null; X.khiDong?.() }
-    addEventListener('keydown', e => { if (!man.hidden && e.code === 'Escape') dong() }); const hen = setInterval(nhip, 400 * TOC)
+    addEventListener('keydown', e => { if (!man.hidden && e.code === 'Escape') dong() }); const hen = setInterval(nhip, Math.max(50, 400 * TOC))
     return { mo, dong, noi, doc, ngoi, roi, di: toiDi, batDau: tc => batDau(tc, doc(tc)), nhip, get dangMo() { return !man.hidden }, get chieu() { return Date.now() < chieu }, bo() { tatDung = true; clearInterval(hen); man.remove(); chip.remove() } }
 }
 const HINH = {
