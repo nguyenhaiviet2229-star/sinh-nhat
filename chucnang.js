@@ -33,7 +33,7 @@ export function taoChucNang(X) {
     /* Đất */
     const soDat = () => t.dat.reduce((a, d) => a + (d ? 1 : 0), 0) + t.khoO.length, toiDaDat = () => Math.min(DAT.max, DAT.dau + t.cap * DAT.moiCap), bienGioi = () => BAN_DO
     // Giá mở n ô: ô có sẵn trong kho thì không tốn xu
-    const giaDat = n => { let g = 0; for (let i = 0; i < n - t.khoO.length; i++) g += DAT.gia(Math.max(0, soDat() - DAT.dau) + i) + (t.voi.mo ? GIA_VOI(1) : 0); return g }, thieuDat = n => { const moi = Math.max(0, n - t.khoO.length), g = giaDat(n); return soDat() + moi > toiDaDat() ? toiDaDat() >= DAT.max ? `Trang trại có tối đa ${DAT.max} ô đất` : `Cấp ${t.cap} có tối đa ${toiDaDat()} ô đất, lên cấp để mở thêm nhé` : t.xu < g ? `Cần ${so(g)} xu, bạn chưa đủ` : '' }
+    const giaDat = n => { let g = 0; for (let i = 0; i < n - t.khoO.length; i++) g += DAT.gia(Math.max(0, soDat() - DAT.dau) + i); return g }, thieuDat = n => { const moi = Math.max(0, n - t.khoO.length), g = giaDat(n); return soDat() + moi > toiDaDat() ? toiDaDat() >= DAT.max ? `Trang trại có tối đa ${DAT.max} ô đất` : `Cấp ${t.cap} có tối đa ${toiDaDat()} ô đất, lên cấp để mở thêm nhé` : t.xu < g ? `Cần ${so(g)} xu, bạn chưa đủ` : '' }
     const datDuoc = (a, b) => { const [x, z] = tamLuoi(a, b); return !X.vuongDo({ k: 'dat', x, z, g: 0 }) }
     function datO(o) { let i = t.dat.indexOf(null); if (i < 0) i = t.dat.length; t.dat[i] = o; t.o[i] = (t.khoO.length ? t.khoO.pop() : null) || {}; const [x, z] = tamLuoi(...o); bat(x, 0.2, z, 12, ['#a5622c', '#8bd450', '#ffd23f'], { r: 0.1, cao: 3 }) }
     const xongDat = () => { napDat(t.dat); W.veDatMo(); veLai(); luu() }
@@ -42,10 +42,10 @@ export function taoChucNang(X) {
     }
     function thuO(i) { t.khoO.push(t.o[i]?.k ? t.o[i] : null); delete t.o[i]; t.dat[i] = null; xongDat() }
     function doiO(i, o) { t.dat[i] = o; xongDat() }
-    function muaVoi() { const g = GIA_VOI(soDat()); if (t.voi.mo) return; if (t.xu < g) return tin(`Cần ${so(g)} xu, bạn chưa đủ`); t.xu -= g; t.voi.mo = 1; reo(); tin('Cả ruộng đã có vòi tưới tự động'); lai(() => moDat()) }
+    function muaVoi() { const g = GIA_VOI; if (t.voi.mo) return; if (t.xu < g) return tin(`Cần ${so(g)} xu, bạn chưa đủ`); t.xu -= g; t.voi.mo = 1; reo(); tin('Cả ruộng đã có vòi tưới tự động'); lai(() => moDat()) }
     function moDat(o) {
-        const manh = o ? [['1 ô', [o]], ['Mảnh 2 x 2', [0, 1].flatMap(b => [0, 1].map(a => [o[0] + a, o[1] + b]))], ['Mảnh 3 x 3', [-1, 0, 1].flatMap(b => [-1, 0, 1].map(a => [o[0] + a, o[1] + b]))]].map(([ten, ds]) => [ten, ds.filter(q => datDuoc(...q))]).filter(([, ds], i) => ds.length > [0, 1, 4][i]) : [], gia = n => giaDat(n) ? so(giaDat(n)) + ' xu' : 'lấy từ kho'
-        moBang('Mở rộng đất', doan(o ? 'Mở ruộng ngay chỗ vừa chạm:' : 'Chạm vào bất cứ chỗ cỏ trống nào ngoài trại là mở được ruộng ở đó.'), ...manh.map(([ten, ds]) => nut(`${ten}${ds.length > 1 ? ` (${ds.length} ô)` : ''}: ${gia(ds.length)}`, 'muc xanh', () => { if (muaDat(ds)) { reo(); tin(`Đã đặt ${ds.length} ô ruộng, gieo hạt thôi`); dongBang() } })), doan(`Bạn có ${soDat()}/${toiDaDat()} ô đất${t.khoO.length ? `, ${t.khoO.length} ô đang ở trong kho` : ''}. Mỗi cấp được thêm ${DAT.moiCap} ô.`), nut('Dời ô đất: thu về kho rồi đặt chỗ khác', 'muc', () => X.vaoThu('dat')), t.voi.mo ? doan('Cả ruộng đã có vòi tưới tự động.') : nut(`Lắp vòi tưới tự động ${so(GIA_VOI(soDat()))} xu`, 'muc', muaVoi))
+        const gia = giaDat(1) ? so(giaDat(1)) + ' xu' : 'lấy từ kho'
+        moBang('Mở rộng đất', doan(o ? 'Mở ruộng ngay chỗ vừa chạm:' : 'Chạm vào chỗ cỏ trống nào cũng mở được ruộng ở đó, hoặc bấm nút này rồi chọn chỗ đặt:'), nut(`Mua 1 ô đất: ${gia}`, 'muc xanh', () => { if (!o) return X.vaoXay('dat'); if (muaDat([o])) { reo(); tin('Đã đặt 1 ô ruộng, gieo hạt thôi'); dongBang() } }), doan(`Bạn có ${soDat()}/${toiDaDat()} ô đất${t.khoO.length ? `, ${t.khoO.length} ô đang ở trong kho` : ''}. Mỗi cấp được thêm ${DAT.moiCap} ô.`), t.voi.mo ? doan('Cả ruộng đã có vòi tưới tự động.') : nut(`Lắp vòi tưới tự động ${so(GIA_VOI)} xu`, 'muc', muaVoi))
     }
     /* Kho */
     function moKho() {

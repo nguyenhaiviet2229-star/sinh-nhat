@@ -28,7 +28,7 @@ export const TEN_GAME = 'Nông Trại Thị Cà'
 // Đất: thứ tự trong danh sách quyết định số ô, chỉ được thêm vào cuối
 // Bản đồ và đất mở thêm: mở từng ô ở bất cứ chỗ trống nào, ô sau đắt hơn ô trước một chút
 export const BAN_DO = { x0: -52, x1: 58, z0: -58, z1: 46 }, DAT = { max: 200, dau: 4, moiCap: 4, gia: n => Math.round((100 + 10 * n + n * n + 0.03 * n ** 3) / 10) * 10 }
-export const GIA_VOI = o => o * 120
+export const GIA_VOI = 50
 // Cá nuôi trong ao: mua cá giống, cho ăn, lớn thì vớt
 export const TRAI_CA = { gia: 300, cap: 3 }, CHO_AO = 8, AN_CA = 2
 export const CA = {
