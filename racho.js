@@ -30,7 +30,7 @@ export function taoCho(X) {
     /* Đi và về */
     async function vao() {
         if (oCho || dangDi || !X.duocDi()) return; dangDi = true; const man = $('man-cho'); man.textContent = 'Đang ra chợ…'; man.hidden = false; await nghi(40)
-        try { await chuan(); traiCu = { x: toi.x, z: toi.z, g: toi.g }; oCho = true; Object.assign(toi, VAO, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.add('o-cho'); bienBay.hidden = false; not(523, 0.12, 0, 'triangle', 0.12, 784); if (!t.daCho) { t.daCho = 1; luu(); tin('Chạm vào một tiệm để vào xem hàng nhé', 4) } } catch (e) { console.error(e); tin('Chưa ra chợ được, thử lại nhé') } finally { man.hidden = true; dangDi = false }
+        try { await chuan(); traiCu = { x: toi.x, z: toi.z, g: toi.g }; oCho = true; Object.assign(toi, VAO, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.add('o-cho'); bienBay.hidden = false; not(523, 0.12, 0, 'triangle', 0.12, 784); if (!t.daCho) { t.daCho = 1; luu(); } } catch (e) { console.error(e); tin('Chưa ra chợ được, thử lại nhé') } finally { man.hidden = true; dangDi = false }
     }
     function ve() { if (!oCho || dangDi) return; oCho = false; Object.assign(toi, traiCu, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.remove('o-cho'); bienBay.hidden = true; X.dongBang(); not(784, 0.12, 0, 'triangle', 0.12, 523) }
     /* Mở tiệm */

@@ -38,7 +38,7 @@ export function taoTroChoi(X) {
     const gheToi = b => b.ghe?.findIndex(g => !g.m && g.k === toi() && g.s === phien) ?? -1, maMoi = () => Math.random().toString(36).slice(2, 9)
     /* Vào bàn, rời bàn, bắt đầu */
     // Trùng lúc với nước đi của người khác thì đợi chút rồi làm lại
-    const lamLai = async (f, xong) => { for (let lan = 0; lan < 5; lan++) { if (await f() === null || xong()) return; await new Promise(q => setTimeout(q, 250)) } }, ngoi = tc => lamLai(() => ngoi1(tc), () => gheToi(doc(tc)) >= 0), roi = tc => lamLai(() => roi1(tc), () => gheToi(doc(tc)) < 0)
+    const lamLai = async (f, xong, dung) => { for (let lan = 0; lan < 5; lan++) { if (await f() === null || xong()) return; if (dung?.()) return; await new Promise(q => setTimeout(q, 250)) } }, ngoi = async tc => { await lamLai(() => man.hidden ? null : ngoi1(tc), () => gheToi(doc(tc)) >= 0, () => man.hidden); if (man.hidden) await roiHet() }, roi = tc => lamLai(() => roi1(tc), () => gheToi(doc(tc)) < 0)
     async function ngoi1(tc) {
         for (const k in TRO) if (k !== tc && gheToi(doc(k)) >= 0) await roi(k); const b = doc(tc), g = { k: toi(), ten: X.ten(), s: phien }, cu = b.ghe?.findIndex(q => !q.m && q.k === toi() && !online(q)) ?? -1; if (gheToi(b) >= 0) return
         if (cu >= 0 && b.tt !== 'xong') return ghi(tc, b, { ...b, ghe: b.ghe.map((q, j) => j === cu ? g : q) }); if (b.tt === 'trong' || b.tt === 'xong') return ghi(tc, b, { id: maMoi(), tt: 'cho', ghe: [g], chu: g.ten, chon: TRO[tc].chon?.[0][1] }); if (b.tt === 'cho' && b.ghe.length < TRO[tc].max) return ghi(tc, b, { ...b, ghe: [...b.ghe, g] })
