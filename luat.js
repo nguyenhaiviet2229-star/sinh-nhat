@@ -58,7 +58,7 @@ export const CB = {
 export const NHOM_BEP = {
     nuoc: { ten: 'Nước ép', bt: '🧃', mon: ['nuoctao', 'nuoccam', 'sinhto', 'nuocluu', 'nuocnho', 'nuocmia'] }, banh: { ten: 'Bánh', bt: '🥐', mon: ['banhmi', 'bapno', 'banhbao', 'banhbi', 'banhmat', 'banhkem'] },
     thit: { ten: 'Món thịt', bt: '🍖', mon: ['thitxao', 'thitkho', 'thitnuong', 'capcuon', 'thitsuplo'] }, ca: { ten: 'Món cá', bt: '🐟', mon: ['cachien', 'canhca', 'cakho', 'casot', 'canuong', 'cahap'] },
-    canh: { ten: 'Trứng, canh, lẩu', bt: '🍲', mon: ['trungchien', 'canhnam', 'lau', 'opla', 'mamco'] }, nhe: { ten: 'Ăn nhẹ', bt: '🥗', mon: ['salad', 'suachua', 'mutdao', 'phomai', 'phomaide', 'trahoa'] },
+    canh: { ten: 'Canh, lẩu', bt: '🍲', mon: ['trungchien', 'canhnam', 'lau', 'opla', 'mamco'] }, nhe: { ten: 'Ăn nhẹ', bt: '🥗', mon: ['salad', 'suachua', 'mutdao', 'phomai', 'phomaide', 'trahoa'] },
 }
 // Chợ nông sản mua món nấu: mỗi phiên 15 phút mua 6 món, giá cao hơn giá gốc. Tính theo giờ nên máy nào cũng thấy cùng 6 món
 export const CHO = { phut: 15, mon: 6, tu: 1.2, buoc: 0.05, bac: 8 }
