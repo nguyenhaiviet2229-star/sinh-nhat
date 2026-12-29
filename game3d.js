@@ -453,7 +453,7 @@ function tuXoay(gat, dt) {
     const con = QUAY.toiDa * k - daXoay, v = Math.min(QUAY.do * k * l, Math.max(0, con) * 1.2), d = Math.min(v * dt, Math.max(0, con)); daXoay += d; gocCam -= Math.sign(gatEm) * d * DO_GOC
 }
 /* Tâm máy quay đi theo người chơi, mềm nhưng không để tụt lại xa */
-function theoTam(dt) { const a = toi.x - tamCam.x, b = toi.z - tamCam.z, d = Math.hypot(a, b); if (d > 14 || !choi) { tamCam.x = toi.x; tamCam.z = toi.z; return } const xa = 1.5 + zoomNay * 0.6, con = Math.min(d * Math.exp(-QUAY.theo * dt), xa); if (d > 1e-6) { tamCam.x = toi.x - a / d * con; tamCam.z = toi.z - b / d * con } }
+function theoTam(dt) { const a = toi.x - tamCam.x, b = toi.z - tamCam.z, d = Math.hypot(a, b); if (d > 14 || !choi) { tamCam.x = toi.x; tamCam.z = toi.z; return } const [q, c] = RACHO.o ? [5, 2.7] : xaCao(zoomNay, xeNay), xa = 0.45 * Math.hypot(q, c) * Math.tan(cam.fov * DO_GOC / 2) * Math.min(1, cam.aspect), con = Math.min(d * Math.exp(-QUAY.theo * dt), xa); if (d > 1e-6) { tamCam.x = toi.x - a / d * con; tamCam.z = toi.z - b / d * con } }
 /* Mỗi khung hình */
 let lechCu = 0, gioG = 0, choi = false, tKhung = 0, nKhung = 0, tDo = 0, khungLe = 0, choCay = 0, buiXe = 0
 const NGAY = DON.phut * 60 // giây cho một ngày đêm
