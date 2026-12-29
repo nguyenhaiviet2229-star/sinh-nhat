@@ -65,10 +65,22 @@ export const vaiCaro = xanh => { const k = 'caro' + !!xanh; if (!nho.has(k)) nho
 // Tán lá: sáng tối theo hình tròn của cả tán chứ không theo từng tấm lá
 export const laMem = m => { m.onBeforeCompile = q => { q.fragmentShader = q.fragmentShader.replace('#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;') }; m.customProgramCacheKey = () => 'lamem'; return m }
 let hHat; const hatMin = m => { hHat ??= hoaTiet(128, 128, (c, w, h) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); for (let i = 0; i < 700; i++) { c.globalAlpha = 0.22; c.fillStyle = i % 2 ? '#fff' : '#000'; const x = ng(w), y = ng(h), r = ng(1, 6); for (const a of [-w, 0, w]) for (const b of [-h, 0, h]) { c.beginPath(); c.arc(x + a, y + b, r, 0, 7); c.fill() } } c.globalAlpha = 1 }, 1, 1, false); m.onBeforeCompile = q => { q.uniforms.uHat = { value: hHat }; q.vertexShader = 'varying vec3 vCho;\n' + q.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvCho=position;'); q.fragmentShader = 'varying vec3 vCho;uniform sampler2D uHat;\n' + q.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nfloat hat0=texture2D(uHat,(vCho.xy+vCho.zx*.63)*1.6).g;diffuseColor.rgb*=.86+.26*hat0;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+(hat0-.5)*.3,.1,1.);') }; m.customProgramCacheKey = () => 'hatmin' }
+/* Chất vải cho nhân vật: vân sợi nổi nhẹ theo vị trí, màu đậm và ấm như bản thiết kế */
+export const chatVai = m => {
+    const bong = m.roughness < 0.5; m.onBeforeCompile = q => {
+        q.vertexShader = 'varying vec3 vP0;\n' + q.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvP0=position;')
+        q.fragmentShader = `varying vec3 vP0;float hs(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float nz(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fb(vec3 p){return nz(p)*.5+nz(p*2.1)*.3+nz(p*4.3)*.2;}
+` + q.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+float vv=fb(vP0*30.),vl2=fb(vP0*5.),gr=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=max(vec3(0.),mix(vec3(gr),diffuseColor.rgb,1.28));diffuseColor.rgb*=${bong ? '.94+.12*vv+.12*vl2' : '.8+.36*vv+.26*vl2'};roughnessFactor=clamp(roughnessFactor+(vv-.5)*.35,.08,1.);`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{vec3 dx=dFdx(vViewPosition),dy=dFdy(vViewPosition);float hx=dFdx(vv),hy=dFdy(vv);vec3 r1=cross(dy,normal),r2=cross(normal,dx);float dt=dot(dx,r1);normal=normalize(abs(dt)*normal-sign(dt)*(hx*r1+hy*r2)*${bong ? '.0008' : '.004'});}`)
+    }; m.customProgramCacheKey = () => 'vai' + bong; return m
+}
 /* Gộp nhiều khối thành ít lần vẽ: màu nướng vào đỉnh, dùng chung vật liệu. Nhóm có userData.khop là khớp cử động, để riêng */
 const vatChung = new Map()
 function chungVat(m) {
-    if (NET.gon) { const k = 'gon' + (m.map?.uuid || ''); if (!vatChung.has(k)) vatChung.set(k, new T.MeshStandardMaterial({ map: m.map, side: T.DoubleSide, vertexColors: true, roughness: 0.6 })); return vatChung.get(k) }
+    if (NET.gon) { const k = 'gon' + (m.map?.uuid || ''); if (!vatChung.has(k)) { const v = new T.MeshStandardMaterial({ map: m.map, side: T.DoubleSide, vertexColors: true, roughness: 0.6 }); vatChung.set(k, !m.map || [HT.caro, HT.caroXanh, HT.bo].includes(m.map) ? chatVai(v) : v) } return vatChung.get(k) }
     const k = [m.map ? m.map.uuid : '-', m.side, m.roughness < 0.42 ? 1 : 0, m.metalness > 0.4 ? 1 : 0, m.alphaTest].join(); if (!vatChung.has(k)) { const v = new T.MeshStandardMaterial({ map: m.map, normalMap: m.normalMap, alphaTest: m.alphaTest, side: m.side, vertexColors: true, roughness: m.roughness < 0.42 ? 0.35 : 0.8, metalness: m.metalness > 0.4 ? 0.5 : 0 }); if (m.alphaTest) laMem(v); else if (!m.map) hatMin(v); vatChung.set(k, v) } return vatChung.get(k)
 }
 export function gopKhoi(goc, sau = true) {
