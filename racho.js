@@ -2,12 +2,14 @@
 import { T, NET, vl, hoaTiet, gopKhoi } from './chung.js'
 import { dungCho, CUA, DAT_SAP, COT, CHAU, KHACH, DI_DAO, DAO } from './cho-lang.js'
 import { thuCung, dangThu } from './thucung.js'
-import { PET, CAP_PET, DO_MUA, NV0, giaDo, coDoMac, so } from './luat.js'
+import { MO, PET, CAP_PET, DO_MUA, NV0, giaDo, coDoMac, so } from './luat.js'
 import { TOC, DO, MU, GIAY, MAU_MU } from './nguoi.js'
 import { banCao } from './nhay.js'
 const NEN = 0.05, BK = 11.7, VAO = { x: 0, z: 7.4, g: Math.PI }
 // Hộp của mỗi tiệm (nửa rộng, sâu trước, sâu sau) để chặn người và nhận chạm
 const HOP = { quanao: [2.8, 2.5, 1.95], thucung: [2.8, 2.5, 1.95], trochoi: [2.8, 2.5, 1.95], nongsan: [3.1, 1.95, 2.5] }
+// Tiệm nào theo tính năng nào trong bảng MO: chưa mở thì treo biển ổ khoá trước cửa, chạm vào chỉ báo cấp cần tới
+const KHOA = { quanao: 'quanao', thucung: 'pet', trochoi: 'casino' }
 // Màu hợp với từng bộ khi mặc thử lần đầu, mua rồi đổi màu ở mục Sửa nhân vật
 const MAU_HOP = { aodai: { mauAo: '#d8433a', mauQuan: '#fff3dc' }, gaubong: { mauAo: '#c98a5a' }, sieunhan: { mauAo: '#3a62a8', mauDo: '#d8433a' }, congchua: { mauDo: '#ff8fb8' }, depbong: { mauGiay: '#fff3dc' }, canh: { mauGiay: '#7fb2e8' } }
 const NHOM = { doMac: ['👗', 'Quần áo', DO], kieuToc: ['💇', 'Tóc', TOC], kieuMu: ['🎩', 'Mũ', MU], kieuGiay: ['👟', 'Giày', GIAY] }
@@ -17,10 +19,13 @@ export function taoCho(X) {
     const tronChan = [[0, -2.2, 1.72], ...DAT_SAP.map(([, x, z]) => [x, z, 1.25]), ...COT.map(([x, z]) => [x, z, 0.16]), ...CHAU.map(([x, z]) => [x, z, 0.42]), ...KHACH.slice(1).map(([x, z]) => [x, z, 0.32])]
     const trongTiem = (k, x, z) => { const c = CUA[k], a = Math.cos(c.g), b = Math.sin(c.g), dx = x - c.x, dz = z - c.z; return [dx * a - dz * b, dx * b + dz * a] }, raTiem = (k, u, v) => { const c = CUA[k], a = Math.cos(c.g), b = Math.sin(c.g); return [c.x + u * a + v * b, c.z - u * b + v * a] }
     function bienTen(c) { const m = new T.MeshStandardMaterial({ roughness: 0.7, map: hoaTiet(512, 112, (g, w, q) => { g.fillStyle = '#fff3e0'; g.fillRect(0, 0, w, q); g.fillStyle = '#6b3a4c'; g.font = "800 66px 'Be Vietnam Pro',sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c, w / 2, q / 2 + 5, w - 36) }) }); return new T.Mesh(new T.PlaneGeometry(2.74, 0.6), m) }
+    function bienKhoa(c) { const m = new T.SpriteMaterial({ transparent: true, fog: false, toneMapped: false, map: hoaTiet(384, 128, (g, w, q) => { g.fillStyle = '#fff8ee'; g.strokeStyle = '#8a3450'; g.lineWidth = 8; g.beginPath(); g.roundRect(6, 6, w - 12, q - 12, 40); g.fill(); g.stroke(); g.lineWidth = 11; g.strokeStyle = '#8d6a77'; g.beginPath(); g.arc(72, 54, 18, Math.PI, 0); g.lineTo(90, 66); g.moveTo(54, 54); g.lineTo(54, 66); g.stroke(); g.fillStyle = '#f0b52e'; g.beginPath(); g.roundRect(42, 60, 60, 42, 9); g.fill(); g.fillStyle = '#6b3a4c'; g.fillRect(68, 72, 8, 18); g.font = "800 68px 'Be Vietnam Pro',sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(`Cấp ${c}`, 238, q / 2 + 4, 236) }) }), b = new T.Sprite(m); b.scale.set(2.1, 0.7, 1); return b }
+    const khoa = {}, xemKhoa = () => { for (const k in khoa) khoa[k].visible = !X.duoc(KHOA[k]) }
     function dungCanh() {
         canh = new T.Scene(); canh.background = hoaTiet(4, 256, (g, w, q) => { const m = g.createLinearGradient(0, 0, 0, q); m.addColorStop(0, '#8ecbf2'); m.addColorStop(0.55, '#cfeafb'); m.addColorStop(1, '#fdf1ee'); g.fillStyle = m; g.fillRect(0, 0, w, q) }); canh.fog = new T.Fog('#dff0fa', 26, 62); canh.environment = X.phanChieu; canh.environmentIntensity = 0.45
         nang = new T.DirectionalLight('#fff0d8', 2.5); nang.castShadow = true; nang.shadow.mapSize.set(1536, 1536); nang.shadow.normalBias = 0.04; nang.shadow.bias = -0.0008; Object.assign(nang.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 60 }); canh.add(new T.HemisphereLight('#fff6f2', '#e8c4ac', 1.35), nang, nang.target)
         cho = gopKhoi(dungCho()); for (const k in CUA) { const c = CUA[k], b = bienTen(c.bien), ns = k === 'nongsan', [x, z] = raTiem(k, 0, ns ? 1.37 : 1.79); b.position.set(x, (ns ? 4.12 : 3.42) + 0.03, z); b.rotation.y = c.g; cho.add(b) } canh.add(cho); napCao()
+        for (const k in KHOA) { const b = khoa[k] = bienKhoa(MO[KHOA[k]].cap), [x, z] = raTiem(k, 0, 2.45); b.position.set(x, 2.25, z); canh.add(b) } xemKhoa()
     }
     // Người đứng chợ: tạo dáng xong gộp cả người thành một khối nên rất nhẹ. Người đi dạo thì giữ khớp để bước chân
     function dungKhach([x, z, g, k, o]) { const cu = NET.game; NET.game = false; try { return dungGon(() => { const n = N.nguoi({ ...NV0, gang: false, ...o }), b = new T.Group(); N.tuThe(n, k, 1.1); b.add(n); gopKhoi(b); b.position.set(x, o.cao || NEN, z); b.rotation.y = g; canh.add(b); dung.push({ b, y: b.position.y, g, i: dung.length }); return b }) } finally { NET.game = cu } }
@@ -34,7 +39,7 @@ export function taoCho(X) {
     }
     function ve() { if (!oCho || dangDi) return; oCho = false; Object.assign(toi, traiCu, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.remove('o-cho'); X.dongBang(); not(784, 0.12, 0, 'triangle', 0.12, 523) }
     /* Mở tiệm */
-    const mo = k => { if (k === 'nongsan') return X.moCho(); if (k === 'quanao') return X.khoaMo('quanao') || moQuanAo(); if (k === 'thucung') return moThuCung(); const g = window.NT?.TROCHOI; g?.mo ? g.mo() : tin('Casino sắp mở, quay lại sau nhé') }
+    const mo = k => { if (k === 'nongsan') return X.moCho(); if (k === 'quanao') return X.khoaMo('quanao') || moQuanAo(); if (k === 'thucung') return X.khoaMo('pet') || moThuCung(); const g = window.NT?.TROCHOI; g?.mo ? g.mo() : tin('Casino sắp mở, quay lại sau nhé') }
     function tra(g) { if (t.xu < g) return tin(`Cần ${so(g)} xu, bạn chưa đủ`), false; t.xu -= g; hienSo(); luu(); reo(); return true }
     const the = (hinh, ten, dong, lop, f) => { const b = h('button', lop, hinh, ten, h('small', '', dong)); b.onclick = f; return b }
     let xemThu = 'cho', nhomDo = 'doMac'; const xemDo = {}
@@ -72,11 +77,11 @@ export function taoCho(X) {
         caoNay = dt < 0 ? cao : caoNay + (cao - caoNay) * (1 - Math.exp(-3 * dt)); cam.position.set(bx, caoNay, bz); const tr = doc ? 2.6 : 3; cam.lookAt(cam.position.x - Math.sin(goc) * (xa + tr), doc ? 1.75 : 1.45, cam.position.z - Math.cos(goc) * (xa + tr))
     }
     function chay(dt, g) {
-        if (!oCho) return; nang.target.position.set(toi.x, 0, toi.z - 2); nang.position.set(toi.x - 9, 19, toi.z + 9); nang.castShadow = X.coBong()
+        if (!oCho) return; xemKhoa(); nang.target.position.set(toi.x, 0, toi.z - 2); nang.position.set(toi.x - 9, 19, toi.z + 9); nang.castShadow = X.coBong()
         for (const d of dung) { d.b.position.y = d.y + Math.abs(Math.sin(g * 2.1 + d.i * 1.7)) * (d.i % 4 === 3 ? 0.1 : 0.035); d.b.rotation.y = d.g + Math.sin(g * 0.6 + d.i * 2.1) * 0.22; d.b.rotation.z = Math.sin(g * 1.4 + d.i) * 0.025 }
         for (const d of dao) { const x = DAO.x + Math.sin(d.a) * DAO.r, z = DAO.z + Math.cos(d.a) * DAO.r, gan = Math.hypot(x - toi.x, z - toi.z) < 0.9, v = gan ? 0 : d.v; d.a += d.c * v / DAO.r * dt; veGoc(d.n); d.n.position.set(x, NEN, z); d.n.rotation.y = d.a + d.c * Math.PI / 2; if (v) { d.pha += dt * 6.6; N.tuThe(d.n, 'di', d.pha); d.n.userData.than.position.y += Math.abs(Math.cos(d.pha)) * 0.05 } else N.tuThe(d.n, 'vay') }
         
     }
     function veHinh() { const sang = r.toneMappingExposure; r.toneMappingExposure = 0.92; r.render(canh, cam); r.toneMappingExposure = sang }
-    return { vao, ve, mo, muaThu, lenCap, chan, cao, CAO_MAX: TRAN - 1.85, get vatCan() { return [['Đài phun nước', 0, -2.2, 1.72], ...DAT_SAP.map(([k, x, z]) => ['Sạp ' + k, x, z, 1.25]), ...COT.map(([x, z]) => ['Cột đèn', x, z, 0.16]), ...CHAU.map(([x, z]) => ['Chậu cây', x, z, 0.42]), ...KHACH.slice(1).map(([x, z]) => ['Khách', x, z, 0.32]), ...Object.keys(HOP).map(k => ['Tiệm ' + k, CUA[k].x, CUA[k].z, 2.8])] }, cham, chay, mayQuay, veHinh, CUA, NEN, get o() { return oCho }, get canh() { return canh }, get dangDi() { return dangDi }, get traiCu() { return traiCu } }
+    return { vao, ve, mo, muaThu, xemThuCung: moThuCung, khoa, lenCap, chan, cao, CAO_MAX: TRAN - 1.85, get vatCan() { return [['Đài phun nước', 0, -2.2, 1.72], ...DAT_SAP.map(([k, x, z]) => ['Sạp ' + k, x, z, 1.25]), ...COT.map(([x, z]) => ['Cột đèn', x, z, 0.16]), ...CHAU.map(([x, z]) => ['Chậu cây', x, z, 0.42]), ...KHACH.slice(1).map(([x, z]) => ['Khách', x, z, 0.32]), ...Object.keys(HOP).map(k => ['Tiệm ' + k, CUA[k].x, CUA[k].z, 2.8])] }, cham, chay, mayQuay, veHinh, CUA, NEN, get o() { return oCho }, get canh() { return canh }, get dangDi() { return dangDi }, get traiCu() { return traiCu } }
 }

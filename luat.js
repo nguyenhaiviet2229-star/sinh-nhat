@@ -5,9 +5,9 @@ export const MO = {
     don: { ten: 'Đơn hàng', ta: 'Gom đủ đồ khách cần, bấm Gửi đơn là có nhiều xu', bt: '📋', cap: 2 },
     dat: { ten: 'Mua thêm đất', ta: 'Chạm bãi cỏ trống để mở thêm ruộng', bt: '🟫', cap: 3 },
     nuoi: { ten: 'Chuồng và vật nuôi', ta: 'Mua chuồng, nuôi con vật lấy trứng, thịt', bt: '🐔', cap: 3 },
-    bep: { ten: 'Nấu ăn', ta: 'Nấu nông sản thành món ăn', bt: '🍳', cap: 4 },
+    bep: { ten: 'Nấu ăn', ta: 'Nấu nông sản thành món, mang ra phố bán giá cao', bt: '🍳', cap: 4 },
     cayqua: { ten: 'Cây ăn quả', ta: 'Trồng một lần, hái quả nhiều lần', bt: '🌳', cap: 4 },
-    pho: { ten: 'Ra phố, tiệm nông sản', ta: 'Mang món ăn ra phố bán giá cao', bt: '🏪', cap: 5 },
+    pho: { ten: 'Ra phố, tiệm nông sản', ta: 'Đi dạo khu phố, xem các tiệm, gặp bạn bè', bt: '🏪', cap: 1 },
     voi: { ten: 'Vòi tưới tự động', ta: 'Ruộng tự tưới, khỏi phải tưới tay', bt: '💧', cap: 5 },
     trangtri: { ten: 'Trang trí, xây dựng', ta: 'Rào, đèn, hoa, nhà, đặt đâu tuỳ bạn', bt: '🪴', cap: 6 },
     xe: { ten: 'Máy cày', ta: 'Làm 9 ô ruộng một lượt', bt: '🚜', cap: 7 },
@@ -18,7 +18,7 @@ export const MO = {
     casino: { ten: 'Casino', ta: 'Chơi trò chơi cùng cả nhà ở phố', bt: '🎲', cap: 12 },
 }
 // Bài hướng dẫn và tính năng của nó, hiện theo đúng thứ tự này. Tên bài đã xem được ghi vào nv.hd nên đừng đổi tên cũ
-export const HD = { gieo: 'ruong', ban: 'ruong', don: 'don', dat: 'dat', nuoi: 'nuoi', bep: 'bep', cayqua: 'cayqua', pho: 'pho', voi: 'voi', trangtri: 'trangtri', xe: 'xe', ao: 'ao', quanao: 'quanao', nangcap: 'nangcap', pet: 'pet', casino: 'casino' }
+export const HD = { gieo: 'ruong', ban: 'ruong', pho: 'pho', don: 'don', dat: 'dat', nuoi: 'nuoi', bep: 'bep', cayqua: 'cayqua', voi: 'voi', trangtri: 'trangtri', xe: 'xe', ao: 'ao', quanao: 'quanao', nangcap: 'nangcap', pet: 'pet', casino: 'casino' }
 export const sachHd = ds => Array.isArray(ds) ? Object.keys(HD).filter(k => ds.includes(k)) : []
 const nangCap = (ds, k) => { for (const d of ds) d.cap = Math.max(d.cap, MO[k].cap) }
 export const CAY = {
