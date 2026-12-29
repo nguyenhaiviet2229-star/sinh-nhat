@@ -64,7 +64,7 @@ body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellips
 .go,.game #don.xg .dau-don{background:rgb(248 236 228/.94);border:2px solid var(--phan);box-shadow:0 3px 10px rgb(120 60 80/.18)}
 .game #don.xg .dau-don{background:#e3efd6;border-color:#b5cf9c}
 #buoi,.game #don .dau-don,.game #mon>b,.tieude,#vi p,#zoom button{color:var(--man);text-shadow:none}
-#thanh{box-shadow:0 -80px 0 80px var(--kem),0 3px 10px rgb(120 60 80/.18);border-width:0 0 2px;border-radius:0 0 18px 18px}
+#thanh{top:6px;left:8px;right:8px;height:42px;padding:0 7px 0 17px;border-width:2px;border-radius:21px;clip-path:none;box-shadow:0 3px 10px rgb(120 60 80/.2)}
 .game #vi p{background:var(--kem2);border:0;color:var(--man);border-radius:14px}
 .khung{border-radius:50%}.khung>.anh{border:0;border-radius:50%;background:#ffe3e4}#xp{background:#fff;border-color:var(--phan)}#xp i{background:var(--hong)}
 .game #don .dau-don{border-radius:16px;padding:5px 14px}.gio-don{color:#b9506d}#don .than-don div,#don div{background:var(--kem);clip-path:none;border-radius:0 0 16px 16px;box-shadow:0 4px 10px rgb(120 60 80/.16)}#don .du{color:#4c8038}
@@ -89,3 +89,4 @@ body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellips
 
 .nho.mo,.duong b{color:var(--man)}.duong .qua b,.duong .nay b{color:#fff}
 .game #cu button.chon.tat{filter:none;background:radial-gradient(circle at 35% 28%,#fbf1ea,#ecd5d2);border-color:var(--phan);color:var(--man);text-shadow:none}
+.game #n-nv{top:58px!important}.game #xp{top:129px}.game #zoom{top:148px}.game #don{top:58px}
