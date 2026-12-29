@@ -273,7 +273,7 @@ function vatDuoi(px, py) { // món gần mắt nhất nằm dưới ngón tay
     for (const d of t.tt) xet(hopCua(d.k), d); xet(hopNha, { k: 'nha', x: VAT_CAN[0][0], z: VAT_CAN[0][1], g: 0 })
     if (tia.ray.intersectPlane(mp, diemDo)) { const i = oTai(diemDo.x, diemDo.z); if (i >= 0 && diemDo.distanceTo(o) < gan) { const [x, z] = tamO(i); vat = { k: 'dat', x, z, g: 0, i } } } return vat
 }
-function theoNgon() { if (xay.ngon !== null && nhinTu(xay.px, xay.py).intersectPlane(mp, diemDo) && diemDo.distanceTo(cam.position) < 40) { xay.fx = diemDo.x + xay.lx; xay.fz = diemDo.z + xay.lz } return [xay.fx, xay.fz] }
+function theoNgon() { if (xay.ngon !== null && nhinTu(xay.px, xay.py).intersectPlane(mp, diemDo) && diemDo.distanceTo(cam.position) < 80) { xay.fx = diemDo.x + xay.lx; xay.fz = diemDo.z + xay.lz } return [xay.fx, xay.fz] }
 function nhacDo(d) { toi.lam = 0; toi.dich = null; moXay(d.k, { doi: d, g: d.g, ngon: null, fx: d.x, fz: d.z }) }
 function hienChon(d, x, y) { // hai nút hiện ngay phía trên ngón tay, luôn nằm gọn trong màn hình
     const dongChon = f => () => { chonDo.hidden = true; f() }, ten = DO[d.k].ten; chonDo.replaceChildren(h('b', '', ten), nut('Di chuyển', 'muc xanh', dongChon(() => nhacDo(d))), nut('Thu về kho', 'muc', dongChon(() => { thuDo(d); chuBay(d.x, 1, d.z, 'Về kho'); not(420, 0.12, 0, 'triangle', 0.14, 260); tin(`Đã thu ${ten.toLowerCase()} về kho`); hienSo() })))
