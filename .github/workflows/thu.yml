@@ -1,0 +1,18 @@
+name: thu link
+on: { push: { branches: [thu-link] } }
+permissions: { contents: read }
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: mkdir -p ket-qua && CHROME="$(which google-chrome)" timeout 280 node thu-link.mjs https://nguyenhaiviet2229-star.github.io/sinh-nhat/3d/ ket-qua 2>&1 | tee ket-qua/ketqua.txt; test ${PIPESTATUS[0]} -eq 0
+        shell: bash
+      - if: always()
+        run: sleep 1; rm -rf ket-qua/hoso-* || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ket-qua, path: ket-qua, retention-days: 3 }
