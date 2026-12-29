@@ -1,0 +1,65 @@
+{
+  "rules": {
+    "nguoi": {
+      "$u": {
+        ".read": "auth != null && auth.uid === $u",
+        ".write": "auth != null && auth.uid === $u",
+        "ten": { ".validate": "newData.isString() && newData.val().length <= 30" },
+        "luc": { ".validate": "newData.isNumber()" },
+        "trai": { "$ma": { ".validate": "newData.val() === true && $ma.matches(/^[A-Z0-9]{6}$/)" } },
+        "$khac": { ".validate": false }
+      }
+    },
+    "trai": {
+      "$ma": {
+        ".read": "auth != null && (data.child('cho/n0').val() === auth.uid || data.child('cho/n1').val() === auth.uid || data.child('cho/n2').val() === auth.uid || data.child('cho/n3').val() === auth.uid)",
+        ".validate": "$ma.matches(/^[A-Z0-9]{6}$/)",
+        "chu": {
+          ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+        },
+        "ten": {
+          ".read": "auth != null",
+          ".write": "auth != null && data.parent().child('chu').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "cho": {
+          ".read": "auth != null",
+          "$n": {
+            ".write": "auth != null && data.parent().parent().child('chu').exists() && ((!data.exists() && newData.val() === auth.uid) || (!newData.exists() && (data.val() === auth.uid || data.parent().parent().child('chu').val() === auth.uid)))",
+            ".validate": "$n.matches(/^n[0-3]$/)"
+          }
+        },
+        "ng": {
+          "$u": {
+            ".write": "auth != null && auth.uid === $u && (data.parent().parent().child('cho/n0').val() === auth.uid || data.parent().parent().child('cho/n1').val() === auth.uid || data.parent().parent().child('cho/n2').val() === auth.uid || data.parent().parent().child('cho/n3').val() === auth.uid)",
+            "ten": { ".validate": "newData.isString() && newData.val().length <= 30" }
+          }
+        },
+        "lan": {
+          "$k": {
+            ".write": "auth != null && $k.beginsWith(auth.uid + '_') && (data.parent().parent().child('cho/n0').val() === auth.uid || data.parent().parent().child('cho/n1').val() === auth.uid || data.parent().parent().child('cho/n2').val() === auth.uid || data.parent().parent().child('cho/n3').val() === auth.uid)",
+            ".validate": "newData.isNumber()"
+          }
+        },
+        "d": {
+          ".write": "auth != null && newData.exists() && (data.parent().child('cho/n0').val() === auth.uid || data.parent().child('cho/n1').val() === auth.uid || data.parent().child('cho/n2').val() === auth.uid || data.parent().child('cho/n3').val() === auth.uid)",
+          "xu": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000000000000" },
+          "xp": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000000000000" },
+          "o": {
+            "$c": {
+              ".validate": "$c.matches(/^c[0-9]{1,3}$/) && newData.hasChildren(['l', 'v']) && ((!data.exists() && newData.child('v').val() === 1) || newData.child('v').val() === data.child('v').val() + 1)",
+              "l": { ".validate": "newData.isString() && newData.val().length <= 6" },
+              "k": { ".validate": "newData.isString() && newData.val().length <= 12" },
+              "$so": { ".validate": "$so.matches(/^[sewmv]$/) && newData.isNumber()" }
+            }
+          },
+          "don": { "$i": { ".validate": "$i.matches(/^d[0-2]$/)" } },
+          "dat": { "$k": { ".validate": "$k.matches(/^m[0-9]{1,2}$/) && newData.val() === true" } },
+          "xes": { "$k": { ".validate": "newData.val() === true && $k.length <= 12" } },
+          "giup": { "$k": { ".validate": "newData.val() === true && $k.length <= 12" } },
+          "$khac": { ".validate": false }
+        }
+      }
+    }
+  }
+}

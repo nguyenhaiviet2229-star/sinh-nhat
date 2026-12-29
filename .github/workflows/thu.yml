@@ -1,0 +1,69 @@
+name: thu game
+on: { push: { branches: [thu-caycoi] } }
+permissions: { contents: read }
+concurrency: { group: thu-caycoi, cancel-in-progress: true }
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: cong-cu/package-lock.json }
+      - run: npm ci --prefix cong-cu
+      - run: node cong-cu/dong.mjs "$PWD/" "$PWD/ban-chay/"
+      - run: mkdir -p ket-qua && CHROME="$(which google-chrome)" timeout 300 node cong-cu/thu.mjs ban-chay ket-qua 2>&1 | tee ket-qua/ketqua.txt; test ${PIPESTATUS[0]} -eq 0
+        shell: bash
+      - if: always()
+        run: cp -r ban-chay ket-qua/; sleep 1; rm -rf ket-qua/hoso-* || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ket-qua, path: ket-qua, retention-days: 3 }
+  anh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: cong-cu/package-lock.json }
+      - run: npm ci --prefix cong-cu
+      - run: node cong-cu/dong.mjs "$PWD/" "$PWD/ban-chay/"
+      - run: mkdir -p ket-qua && CHROME="$(which google-chrome)" timeout 150 node cong-cu/chup-dep.mjs ban-chay ket-qua 2>&1 | tee ket-qua/chup.txt; rm -rf ket-qua/hoso-* || true
+      - uses: actions/upload-artifact@v4
+        with: { name: anh-dep, path: ket-qua, retention-days: 3 }
+  chung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: cong-cu/package-lock.json }
+      - run: npm ci --prefix cong-cu
+      - run: node cong-cu/dong.mjs "$PWD/" "$PWD/ban-chay/" && mkdir -p ket-qua
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25 }
+      - run: CHROME="$(which google-chrome)" timeout 240 npx -y firebase-tools emulators:exec --project demo-nt --only auth,database "node --experimental-eventsource cong-cu/thu-chung.mjs ban-chay ket-qua" 2>&1 | tee ket-qua/ketqua-chung.txt; test ${PIPESTATUS[0]} -eq 0
+        shell: bash
+      - if: always()
+        run: sleep 1; rm -rf ket-qua/hoso-* || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ket-qua-chung, path: ket-qua, retention-days: 3 }
+  bon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: cong-cu/package-lock.json }
+      - run: npm ci --prefix cong-cu
+      - run: node cong-cu/dong.mjs "$PWD/" "$PWD/ban-chay/" && mkdir -p ket-qua
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25 }
+      - run: CHROME="$(which google-chrome)" timeout 240 npx -y firebase-tools emulators:exec --project demo-nt --only auth,database "node --experimental-eventsource cong-cu/thu-bon.mjs ban-chay ket-qua" 2>&1 | tee ket-qua/ketqua-bon.txt; test ${PIPESTATUS[0]} -eq 0
+        shell: bash
+      - if: always()
+        run: sleep 1; rm -rf ket-qua/hoso-* || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ket-qua-bon, path: ket-qua, retention-days: 3 }
