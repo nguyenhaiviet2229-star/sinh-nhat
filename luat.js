@@ -18,33 +18,16 @@ export const NUOI = { ga: { ten: 'Gà', bt: '🐔', sp: 'trung', giaCon: 40, max
     de: { ten: 'Dê', bt: '🐐', sp: 'suade', giaCon: 3000, max: 5, gia: 35, ngay: 5, giaChuong: 4500, cap: 12 }, ong: { ten: 'Ong', bt: '🐝', sp: 'mat', giaCon: 5000, max: 6, gia: 40, ngay: 3, giaChuong: 7000, cap: 15 }, dadieu: { ten: 'Đà điểu', bt: '🪶', sp: 'trungda', giaCon: 9000, max: 4, gia: 80, ngay: 6, giaChuong: 13000, cap: 20 }, cong: { ten: 'Công', bt: '🦚', sp: 'longcong', giaCon: 16000, max: 4, gia: 120, ngay: 7, giaChuong: 24000, cap: 27 } }
 // Nuôi tính theo ngày trong game, mỗi ngày 10 phút thật
 export const NGAY_PHUT = 10; for (const d of Object.values(NUOI)) d.phut = d.ngay * NGAY_PHUT
-// Mỗi loài một chuồng riêng: [x, z] của chuồng, mg là máng ăn, vung là chỗ đi lại x0, x1, z0, z1
-export const CHUONG = {
-    ga: { x: -4.6, z: -10.05, mg: [-6.1, -10.25], vung: [-6.5, -4.3, -8.8, -2.4] }, heo: { x: -7.95, z: -10.05, mg: [-9.45, -10.25], vung: [-9.8, -7.7, -8.8, -2.4] }, bo: { x: -11.3, z: -10.05, mg: [-12.8, -10.25], vung: [-13.1, -11.1, -8.6, -2.6] },
-    vit: { x: -14.7, z: 3.2, mg: [-14.6, 5.2], vung: [-11.3, -7.9, 3.3, 5.9] },
-    tho: { x: 13.4, z: 2.75, mg: [11.95, 2.65], vung: [11.7, 13.7, 3.9, 4.8] }, cuu: { x: 16.75, z: 2.75, mg: [15.3, 2.65], vung: [15, 17, 3.9, 4.8] }, de: { x: 20.1, z: 2.75, mg: [18.65, 2.65], vung: [18.3, 20.3, 3.9, 4.8] },
-    ong: { x: 13.4, z: 7.5, nguoc: 1, mg: [11.95, 7.6], vung: [11.7, 13.7, 5.5, 6.4] }, dadieu: { x: 16.75, z: 7.5, nguoc: 1, mg: [15.3, 7.6], vung: [15, 17, 5.5, 6.4] }, cong: { x: 20.1, z: 7.5, nguoc: 1, mg: [18.65, 7.6], vung: [18.3, 20.3, 5.5, 6.4] },
-}
-// Đồng cỏ thứ hai: x0, x1, z0, z1
-export const DONG_CO = [11, 21, 1.9, 8.4]
 export const CAP_CUOI = 50, canXp = n => Math.round(30 * n ** 1.4), TUOI_BOT = 0.35, KHOA = 'nt3d'
 export const NV0 = { kieuToc: 'ngan', mauToc: '#6b3518', mat: '#4a7a3a', da: 0, doMac: 'yem', mauDo: '#3565b8', mauAo: '#e8553a', kieuMu: 'rom', mauMu: '#d23a22', gang: true }
-export const moi = () => ({ xu: 60, xp: 0, cap: 1, o: {}, qua: {}, don: null, soDon: 0, hat: 'carot', gio: 0.06, coNv: false, nv: { ...NV0 }, tieng: true, nhe: false, nuoi: {}, tt: [], x: 0.2, z: 3.2 })
+export const moi = () => ({ pb: 3, xu: 60, xp: 0, cap: 1, o: { 0: {}, 1: {}, 2: {}, 3: {} }, dat: [[0, 2], [1, 2], [0, 3], [1, 3]], khoDo: {}, khoO: [], qua: {}, don: null, soDon: 0, hat: 'carot', gio: 0.06, coNv: false, nv: { ...NV0 }, tieng: true, nhe: false, nuoi: {}, tt: [{ k: 'c_tao', x: 7.15, z: -7.35, g: 0, q: 0 }], x: -1.2, z: -3 })
 export const so = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : Math.floor(n).toLocaleString('vi-VN')
 export const phutChu = p => p < 1 ? Math.ceil(p * 60) + ' giây' : p < 60 ? (p % 1 && p < 10 ? p.toFixed(1).replace('.', ',') : Math.ceil(p)) + ' phút' : Math.floor(p / 60) + ' giờ' + (p % 60 >= 1 ? ' ' + Math.floor(p % 60) + ' phút' : '')
 export const TEN_GAME = 'Nông Trại Thị Cà'
 // Đất: thứ tự trong danh sách quyết định số ô, chỉ được thêm vào cuối
-export const KHU = [
-    { k: 'nha', ten: 'Ruộng nhà', cot: 6, hang: 7, gx: 1.75, gz: -0.6, gia: 0, cap: 1 },
-    { k: 'nam', ten: 'Ruộng trước ngõ', cot: 6, hang: 4, gx: 1.75, gz: 21.6, gia: 1500, cap: 4 },
-    { k: 'dong', ten: 'Đồng phía đông', cot: 4, hang: 6, gx: 26.5, gz: -0.6, gia: 8000, cap: 10 },
-    { k: 'tay', ten: 'Nương phía tây', cot: 4, hang: 5, gx: -30.5, gz: -0.6, gia: 25000, cap: 18 },
-    { k: 'bac', ten: 'Đồi phía bắc', cot: 6, hang: 3, gx: 1.75, gz: -30.5, gia: 60000, cap: 26 },
-]
 // Bản đồ và đất mở thêm: mở từng ô ở bất cứ chỗ trống nào, ô sau đắt hơn ô trước một chút
-export const BAN_DO = { x0: -52, x1: 58, z0: -58, z1: 46 }, DAT = { max: 160, moiCap: 4, gia: n => Math.round(60 * 1.045 ** n / 5) * 5 }
+export const BAN_DO = { x0: -52, x1: 58, z0: -58, z1: 46 }, DAT = { max: 200, dau: 4, moiCap: 4, gia: n => Math.round(60 * 1.045 ** n / 5) * 5 }
 export const GIA_VOI = o => o * 120
-export const AO = [-9.6, 4.6, 2.6]
 // Cá nuôi trong ao: mua cá giống, cho ăn, lớn thì vớt
 export const TRAI_CA = { gia: 300, cap: 3 }, CHO_AO = 8, AN_CA = 2
 export const CA = {
@@ -71,7 +54,7 @@ export const CB = {
     nuocnho: { ten: 'Nước nho', bt: '🍇', can: { nho: 3 }, phut: 30, ban: 6200, xp: 210, cap: 30 }, nuocmia: { ten: 'Nước mía', bt: '🥤', can: { mia: 2 }, phut: 20, ban: 4700, xp: 180, cap: 36 },
 }
 // Quầy bán món nấu: khách mua dần, giá cao hơn 20%
-export const QUAY = [8, 6.2], BAN_QUAY = { cho: 4, gia: 1.2, tu: 45, den: 120 }
+export const QUAY_MUA = { gia: 200, cap: 2 }, BAN_QUAY = { cho: 4, gia: 1.2, tu: 45, den: 120 }
 export const NANG = {
     dungcu: { ten: 'Dụng cụ xịn', bt: '⛏️', ta: 'Làm việc nhanh hơn 10% mỗi bậc', gia: 150, max: 5 }, giay: { ten: 'Giày chạy', bt: '👟', ta: 'Đi nhanh hơn 6% mỗi bậc', gia: 120, max: 5 }, gio: { ten: 'Khéo bán hàng', bt: '🧺', ta: 'Bán được giá hơn 4% mỗi bậc', gia: 300, max: 5 },
     giong: { ten: 'Giống tốt', bt: '🌱', ta: 'Cây mới gieo lớn nhanh hơn 5% mỗi bậc', gia: 400, max: 5 }, kho: { ten: 'Nới kho', bt: '📦', ta: 'Kho chứa thêm 40 món mỗi bậc', gia: 200, max: 5 }, xuong: { ten: 'Thêm bếp', bt: '🔥', ta: 'Xưởng làm thêm 1 món cùng lúc', gia: 500, max: 4 },

@@ -1,6 +1,7 @@
 // Cây mới từ cấp 13 và đồ trang trí người chơi tự đặt. Hình tự dựng
 import { T, vl, luoi, cau, hop, tru, ong, tien, nhom, thanh, VL, HT } from './chung.js'
 import * as C from './cay.js'
+import { chuongCon } from './vatnuoi.js'
 const { bui, xoay, vong, cuong, laCong } = C
 const hai = { side: T.DoubleSide }, vat = (g, x = 0, y = 0, z = 0, r = 0) => { g.position.set(x, y, z); g.rotation.y = r; return g }
 const non = (r, h, m, x, y, z, n = 12) => luoi(new T.ConeGeometry(r, h, n), m, x, y, z), vongTron = (R, r, m, x, y, z, n = 20) => luoi(new T.TorusGeometry(R, r, 6, n), m, x, y, z)
@@ -32,6 +33,8 @@ const cotRao = (h, r, m) => [-L / 2, L / 2].map(x => tru(r, r * 1.1, h, m, x, h 
 const heoVang = m => { const g = C.heo(); g.traverse(o => { if (o.isMesh && o.material.color.getHexString() !== '1c1216') o.material = m }); return g }
 // ten, gia, cap, r (bán kính chắn đường, 0 là đi qua được), v (dựng hình), rao, sang (độ cao đèn), quay (phần tự quay)
 export const DO = {
+    duong: { ten: 'Đường gạch', gia: 15, cap: 1, nen: 1, v: () => { const g = nhom(), m = ['#b5603f', '#c47a55', '#a65338', '#d8b48c', '#bd6a48', '#cfa27a']; for (let h = 0; h < 4; h++) for (let i = 0; i < 3; i++) g.add(luoi(new T.BoxGeometry(0.43, 0.06, 0.31), m[(h * 5 + i * 2) % 6], (i - 1) * 0.45, 0.03, (h - 1.5) * 0.3375)); return g } },
+    den: { ten: 'Đèn đường', gia: 200, cap: 2, r: 0.3, sang: 2.72, v: () => C.den(false) },
     raogo: { ten: 'Rào gỗ', gia: 12, cap: 1, rao: 1, v: () => nhom(...cotRao(0.95, 0.075, VL.go), ...[0.35, 0.72].map(y => thanh([-L / 2 - 0.08, y, 0.05], [L / 2 + 0.08, y + 0.02, 0.05], 0.05, VL.go))) },
     chauhoa: { ten: 'Chậu hoa', gia: 40, cap: 2, r: 0.3, v: () => nhom(chau(0.27, 0.32), cau(0.24, '#4c9a34', 0, 0.38, 0, 1, 0.7, 1, 12), ...vong(8, (i, a) => vat(bong(['#ff5f7f', '#ffd23f', '#fff'][i % 3], 0.075, '#ff9a1f'), Math.sin(a) * (i % 2 ? 0.2 : 0.1), 0.49 + (i % 2 ? 0 : 0.07), Math.cos(a) * (i % 2 ? 0.2 : 0.1)))) },
     raotrang: { ten: 'Rào trắng', gia: 20, cap: 3, rao: 1, v: () => nhom(...[0.3, 0.62].map(y => hop(L, 0.07, 0.04, TR(), 0, y, -0.03, 0.01)), ...Array.from({ length: 5 }, (_, i) => { const x = -L / 2 + L / 10 + i * L / 5; return nhom(hop(0.15, 0.78, 0.045, TR(), x, 0.42, 0.01, 0.015), vat(luoi(new T.ConeGeometry(0.106, 0.14, 4, 1, false, Math.PI / 4).scale(1, 1, 0.3), TR()), x, 0.88, 0.01)) })) },
@@ -70,3 +73,8 @@ export const DO = {
     laudai: { ten: 'Lâu đài nhỏ', gia: 60000, cap: 49, r: 1.7, v: () => { const m = vl('#efe6da', { roughness: 0.7 }), x2 = vl('#4f7fd0', { roughness: 0.5 }), g = nhom(hop(2, 1.5, 1.6, m, 0, 0.75, 0, 0.03), hop(0.62, 0.95, 0.1, VL.goDam, 0, 0.47, 0.8, 0.04), tru(0.5, 0.52, 2.7, m, 0, 1.6, -0.2, 16), non(0.68, 1.1, x2, 0, 3.5, -0.2, 16), tru(0.02, 0.02, 0.6, SAT(), 0, 4.25, -0.2, 5), hop(0.36, 0.2, 0.02, '#ff5f7f', 0.19, 4.42, -0.2, 0.004)); for (const a of [-1, 1]) for (const b of [-1, 1]) g.add(tru(0.36, 0.38, 2, m, a, 1, b * 0.8, 14), non(0.5, 0.8, x2, a, 2.4, b * 0.8, 14), hop(0.14, 0.3, 0.05, '#ffe08a', a, 1.45, b * 0.8 + b * 0.35, 0.02)); for (let i = -2; i <= 2; i++) g.add(hop(0.22, 0.2, 0.2, m, i * 0.36, 1.6, 0.72, 0.02)); g.add(hop(0.24, 0.42, 0.06, '#ffe08a', 0, 2.45, 0.3, 0.03)); return g } },
 }
 export const DAI_RAO = L
+/* Sân chuồng 4,6 x 4,6: rào ba mặt, cửa mở về +z. Nhà ở góc trái phía sau, máng ăn dựng riêng ở CHO_MANG */
+export const NUA_CHUONG = 2.3, CHO_NHA = [-1.05, -1.5], CHO_MANG = [0.85, -1.6]
+export const sanChuong = k => { const n = NUA_CHUONG, g = nhom(luoi(new T.BoxGeometry(n * 2, 0.03, n * 2), vl('#c9925e', { roughness: 1 }), 0, 0.01, 0), vat(chuongCon(k), ...[CHO_NHA[0], 0, CHO_NHA[1]])); g.add(vat(C.rao(2, n), -n, 0, -n), vat(C.rao(2, n), -n, 0, -n, -Math.PI / 2), vat(C.rao(2, n), n, 0, -n, -Math.PI / 2)); return g }
+/* Ô đất cầm trên tay */
+export const oDat = () => { const n = 1.31, g = nhom(luoi(new T.BoxGeometry(2.56, 0.05, 2.56), vl('#9a5a2a', { roughness: 1 }), 0, 0.02, 0)); for (const [a, b, c, d] of [[-n, -n, n, -n], [n, -n, n, n], [n, n, -n, n], [-n, n, -n, -n]]) g.add(thanh([a, 0.06, b], [c, 0.06, d], 0.065, VL.goDam)); return g }
