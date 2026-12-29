@@ -1,0 +1,32 @@
+name: thu casino
+on: { push: { branches: [thu-casino] } }
+permissions: { contents: read }
+concurrency: { group: casino, cancel-in-progress: true }
+jobs:
+  man:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: mkdir -p ket && node thu-luat.mjs | tee ket/luat.txt
+      - run: CHROME="$(which google-chrome)" timeout 240 node thu-man.mjs 2>&1 | tee ket/man.txt; test ${PIPESTATUS[0]} -eq 0
+        shell: bash
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: man, path: ket, retention-days: 3 }
+  mang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25 }
+      - run: mkdir -p ket && timeout 200 npx -y firebase-tools emulators:exec --project demo-nt --only auth,database "node --experimental-eventsource thu-mang.mjs" 2>&1 | tee ket/mang.txt; test ${PIPESTATUS[0]} -eq 0
+        shell: bash
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: mang, path: ket, retention-days: 3 }

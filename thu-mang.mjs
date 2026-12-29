@@ -1,0 +1,10 @@
+// Ba máy thật nối vào Firebase giả lập: chỉ một người ghi được mỗi nước
+const kho = {}, ngu = ms => new Promise(f => setTimeout(f, ms)); Object.assign(globalThis, { location: { hostname: 'localhost', search: '?mc=thu', origin: '', pathname: '' }, localStorage: { getItem: k => kho[k] ?? null, setItem: (k, v) => { kho[k] = v }, removeItem: k => { delete kho[k] } }, document: { addEventListener() { }, removeEventListener() { }, hidden: false }, addEventListener() { }, removeEventListener() { } })
+const { taoMang } = await import('./choichung.js'); let ma = 0; const bao = (ok, ten, t = '') => { console.log(ok ? 'DAT ' : 'HONG', ten, ok ? '' : JSON.stringify(t)); if (!ok) ma = 2 }, ds = []
+for (const ten of ['Thị Cà', 'Bé Na', 'Bé Hai']) { const m = taoMang(); await m.vaoTen(ten); for (let i = 0; i < 50 && !m.phong.noi; i++) await ngu(100); await m.phong.gui({ x: 0, z: 0, g: 0, a: '', xe: 0 }, '{}'); ds.push(m) }
+const D = 'd/don/d2/ban/caro', xem = m => m.phong.S.d?.don?.d2; let sai = 0
+for (let v = 1; v <= 8; v++) { const k = 'v' + String(v).padStart(7, '0'), r = await Promise.all(ds.map((m, i) => m.phong.taoMoi(`${D}/${k}`, 'nguoi' + i))); if (r.filter(Boolean).length !== 1) sai++; const ai = r.indexOf(true); for (let i = 0; i < 40 && !ds.every(m => xem(m)?.ban?.caro?.[k] === 'nguoi' + ai); i++) await ngu(50); if (!ds.every(m => xem(m)?.ban?.caro?.[k] === 'nguoi' + ai)) sai += 10 }
+bao(sai === 0, 'ba may bam cung luc 8 lan: moi lan dung mot nguoi duoc, ca ba thay giong nhau', sai)
+await ds[0].phong.ghiGop(D, { v0000001: null, v0000002: null }); await ngu(500); bao(ds.every(m => Object.keys(xem(m).ban.caro).length === 6), 'don ban cu', Object.keys(xem(ds[1]).ban.caro))
+await Promise.all(ds.map(m => m.phong.ghiGop('d/don/d2/thang/bena', { ten: 'Bé Na', n: { '.sv': { increment: 1 } } }))); await ngu(500); bao(ds.every(m => xem(m).thang.bena.n === 3), 'dem so van thang khong mat', xem(ds[0]).thang)
+await ds[1].phong.ghiGop('d/don/d2/noi', { bena: '{"c":"👏","l":1}' }); await ngu(400); bao(xem(ds[2]).noi.bena.includes('👏'), 'gui hinh cho nhau'); process.exit(ma)
