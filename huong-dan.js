@@ -11,7 +11,7 @@ export function taoHuongDan(X) {
     const coO = v => X.oGan(v) !== null, lamO = v => () => v.includes(X.dich().viec) ? X.nLam : X.oGan(v)
     const BAI = {
         gieo: { ten: 'Gieo hạt, tưới cây', buoc: [
-            { chu: 'Chạm vào ô ruộng để đi tới đó. Kéo ngón tay ở góc trái cũng đi được.', den: () => X.oGan(['cuoc', 'gieo', 'tuoi']), xong: () => X.dich().o !== undefined },
+            { chu: 'Chạm vào ô ruộng để đi tới đó. Chạm nhiều chỗ, nhân vật sẽ chạy lần lượt. Kéo ngón tay ở góc trái cũng đi được.', den: () => X.oGan(['cuoc', 'gieo', 'tuoi'], 1.6) || X.oGan(['cuoc', 'gieo', 'tuoi']), xong: s => s.gieo > 0 || !coO(['cuoc', 'gieo', 'tuoi']) || X.dich().o !== undefined && Math.hypot(toi.x - s.x, toi.z - s.z) > 0.9 },
             { chu: 'Bấm nút to để gieo hạt. Đất chưa xới thì bấm Cuốc trước.', den: lamO(['cuoc', 'gieo']), xong: s => s.gieo > 0 || !coO(['cuoc', 'gieo']) },
             { chu: 'Cây khát nước rồi. Bấm Tưới cho mau lớn.', den: lamO(['tuoi']), xong: s => s.tuoi > 0 || !coO(['tuoi']) }] },
         ban: { ten: 'Hái và bán', khi: () => coO(['hai']), buoc: [
@@ -48,7 +48,7 @@ export function taoHuongDan(X) {
     const conLai = () => Object.keys(HD).filter(k => t.cap >= MO[HD[k]].cap && !daXem(k))
     const ranh = () => bang.hidden && !X.ban() && !X.xeBat() && !toi.nhay
     function ke() { for (const k of conLai()) { const d = BAI[k]; if (d.bo?.()) { danhDau([k]); continue } if ((!d.khi || d.khi()) && (d.pho || !X.oCho())) return k } return null }
-    const buocMoi = i => { b = i; S = { gieo: 0, tuoi: 0, thu: 0, xu: 0, dat: 0, don: 0, bep0: t.bep.length, co0: (t.nv.co || []).length } }
+    const buocMoi = i => { b = i; S = { x: toi.x, z: toi.z, gieo: 0, tuoi: 0, thu: 0, xu: 0, dat: 0, don: 0, bep0: t.bep.length, co0: (t.nv.co || []).length } }
     function batDau(k) { dang = k; lucDau = 0; buocMoi(0) }
     function het(bo) { if (!dang) return; const k = dang; dang = null; goc.hidden = true; danhDau([k]); if (!bo) tin(xemLai && lucDau < 1 ? 'Phần này bạn làm được rồi!' : 'Giỏi lắm!'); xemLai = null; cho = 0.6 }
     const sang = () => { if (dang) b + 1 < BAI[dang].buoc.length ? buocMoi(b + 1) : het() }

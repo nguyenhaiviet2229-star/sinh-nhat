@@ -21,7 +21,7 @@ let ma = 1; try {
     if (process.env.PHAN !== 'man') {
     /* Người mới: chào ngày mới trước, đóng bảng rồi mới hướng dẫn */
     await dung('cap 1: bang ngay moi khong nhac don hang, chua hien huong dan', "!I('bang').hidden&&!I('bang').textContent.includes('Đơn hàng')&&!HD.hien||[I('bang').textContent,HD.hien]"); await chay('DONG();B(10);1')
-    await dung('cap 1: huong dan gieo hien ngay, dang dung trong ruong thi chi luon nut Gieo', "HD.dang==='gieo'&&HD.buoc<=1&&HD.hien||[HD.dang,HD.buoc,HD.hien]"); await chup('hd-1')
+    await dung('cap 1: huong dan gieo hien ngay, chi vao o ruong, co cau cham nhieu cho', "HD.dang==='gieo'&&HD.buoc===0&&HD.hien&&document.getElementById('hd').textContent.includes('Chạm nhiều chỗ, nhân vật sẽ chạy lần lượt.')||[HD.dang,HD.buoc,HD.hien]"); await chup('hd-1')
     await dung('cap 1: di toi ruong thi sang buoc bam nut to', "(()=>{const [x,z]=NT.G.tamO(0);D(x,z+.95,Math.PI);B(6);return HD.dang==='gieo'&&HD.buoc===1&&HD.dich===$$('#cu button')[3]||[HD.dang,HD.buoc]})()"); await chup('hd-2')
     await dung('cap 1: gieo xong thi chi nut Tuoi, tuoi xong thi het bai', "(()=>{NT.t.hat='xalach';NT.lamO(0,'gieo');B(6);const a=[HD.dang,HD.buoc];NT.lamO(0,'tuoi');B(6);return a.join()==='gieo,2'&&NT.t.nv.hd.join()==='gieo'&&HD.dang!=='gieo'||[a,NT.t.nv.hd,HD.dang]})()")
     await dung('cap 1: cay chua chin thi chua day hai', "(B(20),!HD.dang&&!HD.hien)||HD.dang")

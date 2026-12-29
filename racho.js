@@ -34,7 +34,7 @@ export function taoCho(X) {
     }
     function ve() { if (!oCho || dangDi) return; oCho = false; Object.assign(toi, traiCu, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.remove('o-cho'); X.dongBang(); not(784, 0.12, 0, 'triangle', 0.12, 523) }
     /* Mở tiệm */
-    const mo = k => { toi.dich = null; if (k === 'nongsan') return X.moCho(); if (k === 'quanao') return X.khoaMo('quanao') || moQuanAo(); if (k === 'thucung') return moThuCung(); const g = window.NT?.TROCHOI; g?.mo ? g.mo() : tin('Casino sắp mở, quay lại sau nhé') }
+    const mo = k => { if (k === 'nongsan') return X.moCho(); if (k === 'quanao') return X.khoaMo('quanao') || moQuanAo(); if (k === 'thucung') return moThuCung(); const g = window.NT?.TROCHOI; g?.mo ? g.mo() : tin('Casino sắp mở, quay lại sau nhé') }
     function tra(g) { if (t.xu < g) return tin(`Cần ${so(g)} xu, bạn chưa đủ`), false; t.xu -= g; hienSo(); luu(); reo(); return true }
     const the = (hinh, ten, dong, lop, f) => { const b = h('button', lop, hinh, ten, h('small', '', dong)); b.onclick = f; return b }
     let xemThu = 'cho', nhomDo = 'doMac'; const xemDo = {}
@@ -65,7 +65,7 @@ export function taoCho(X) {
         for (const [x, z, d] of tronChan) { const a = p.x - x, b = p.z - z, k = Math.hypot(a, b), m = d + R; if (k < m && k > 0) { p.x = x + a / k * m; p.z = z + b / k * m; if (mot && m - k > mot) return } } const k = Math.hypot(p.x, p.z); if (k > BK) { p.x *= BK / k; p.z *= BK / k } }
     }
     const tiaT = new T.Ray(), hop = new T.Box3(), vt = new T.Vector3()
-    function cham(tia, mp) { let gan = 1e9, k0 = null; for (const k in HOP) { const [a, tr, sa] = HOP[k], c = CUA[k], ca = Math.cos(c.g), sb = Math.sin(c.g), [u, v] = trongTiem(k, tia.origin.x, tia.origin.z), d = tia.direction; tiaT.origin.set(u, tia.origin.y, v); tiaT.direction.set(d.x * ca - d.z * sb, d.y, d.x * sb + d.z * ca); hop.min.set(-a, 0, -sa); hop.max.set(a, 5, tr); if (hop.containsPoint(tiaT.origin) || !tiaT.intersectBox(hop, vt)) continue; const l = vt.distanceTo(tiaT.origin); if (l < gan) { gan = l; k0 = k } } if (k0 && gan < 40) return mo(k0); if (tia.intersectPlane(mp, vt) && Math.hypot(vt.x, vt.z) < BK + 4) toi.dich = { x: vt.x, z: vt.z, gan: 0.25 }; toi.ket = 0 }
+    function cham(tia, mp, di) { let gan = 1e9, k0 = null; for (const k in HOP) { const [a, tr, sa] = HOP[k], c = CUA[k], ca = Math.cos(c.g), sb = Math.sin(c.g), [u, v] = trongTiem(k, tia.origin.x, tia.origin.z), d = tia.direction; tiaT.origin.set(u, tia.origin.y, v); tiaT.direction.set(d.x * ca - d.z * sb, d.y, d.x * sb + d.z * ca); hop.min.set(-a, 0, -sa); hop.max.set(a, 5, tr); if (hop.containsPoint(tiaT.origin) || !tiaT.intersectBox(hop, vt)) continue; const l = vt.distanceTo(tiaT.origin); if (l < gan) { gan = l; k0 = k } } if (k0 && gan < 40) return mo(k0); if (tia.intersectPlane(mp, vt) && Math.hypot(vt.x, vt.z) < BK + 4) { const p = { x: vt.x, z: vt.z }; chan(p, 0.32); di({ x: p.x, z: p.z, gan: 0.25 }) } }
     /* Máy quay thấp hơn ở trại để thấy cả mặt tiền; chui vào trong tiệm thì nâng lên khỏi mái */
     function mayQuay(goc, zoom, dt) {
         const doc = cam.aspect < 1, xa = (doc ? 5.4 : 4.6) + zoom * 3.4, bx = toi.x + Math.sin(goc) * xa, bz = toi.z + Math.cos(goc) * xa; let cao = 2.7 + zoom * 2.3; for (const k in HOP) { const [a, tr, sa] = HOP[k], [u, v] = trongTiem(k, bx, bz); if (Math.abs(u) < a + 0.8 && v < tr + 0.8 && v > -sa - 0.8) cao = Math.max(cao, 6.2) }
