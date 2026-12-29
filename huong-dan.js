@@ -27,14 +27,14 @@ export function taoHuongDan(X) {
         nuoi: { ten: 'Chuồng và vật nuôi', buoc: [gio, tab(0, 3, 'Vào Giống, chọn Vật nuôi.'), the('Mua chuồng gà, đặt đâu cũng được. Có chuồng rồi mua gà về.', '.luoi button')] },
         bep: { ten: 'Nấu ăn', buoc: [gio, tab(2, null, 'Vào mục Nấu ăn.'), the('Chọn một món. Đủ nguyên liệu thì bấm Nấu, nấu xong mang ra phố bán nhé.', '.cong-thuc .muc', () => t.bep.length > S.bep0)] },
         cayqua: { ten: 'Cây ăn quả', buoc: [gio, tab(0, 1, 'Vào Giống, chọn Cây quả.'), the('Chọn cây rồi trồng trên cỏ. Hái xong cây lại ra quả.', '.luoi button:not(.khoa)')] },
-        // Phố mở từ cấp 1 nên đợi học xong gieo, hái, bán. Chưa có Nấu ăn thì chỉ dẫn đi dạo, không nhắc bán món
-        pho: { ten: 'Ra phố', pho: 1, khi: () => daXem('gieo') && daXem('ban'), buoc: [
+        // Phố mở từ cấp 1 nên đợi học xong gieo, hái, bán, lái xe. Chưa có Nấu ăn thì chỉ dẫn đi dạo, không nhắc bán món
+        pho: { ten: 'Ra phố', pho: 1, khi: () => daXem('gieo') && daXem('ban') && daXem('xe'), buoc: [
             { get chu() { return X.duoc('bep') ? 'Bấm Ra phố để đi dạo và bán món ăn.' : 'Bấm Ra phố để đi dạo, xem các tiệm.' }, den: () => $('z-cho'), xong: () => X.oCho() },
             { doc: 1, get chu() { return X.duoc('bep') ? 'Chạm vào tiệm Nông sản. Món nấu bán ở đây được giá cao.' : 'Chạm vào tiệm để xem. Tiệm có ổ khoá thì lên đủ cấp sẽ mở.' }, den: () => X.tiem('nongsan'), xong: () => tieuDe() === 'Tiệm nông sản' || !X.oCho() },
             { get chu() { return X.duoc('bep') ? 'Bán xong thì đóng bảng, rồi bấm Về trại.' : 'Đi dạo xong thì bấm Về trại nhé.' }, den: () => bang.hidden ? $('ve-trai') : trongBang('.dong'), xong: () => !X.oCho() }] },
         voi: { ten: 'Vòi tưới tự động', bo: () => !!t.voi.mo, buoc: [{ luon: 1, chu: 'Chạm vào bãi cỏ trống để mở bảng đất.', den: () => X.coTrong(), xong: () => tieuDe() === 'Mở rộng đất' }, the('Lắp vòi này thì cả ruộng tự tưới.', '.mua-voi', () => t.voi.mo)] },
         trangtri: { ten: 'Trang trí', buoc: [gio, tab(1, null, 'Vào mục Trang trí.'), the('Chọn một món rồi đặt ở chỗ bạn thích.', '.luoi button:not(.khoa)')] },
-        xe: { ten: 'Lái máy cày', buoc: [
+        xe: { ten: 'Lái máy cày', khi: () => daXem('gieo') && daXem('ban'), buoc: [
             { chu: 'Đi tới ruộng mới lái được máy cày.', den: () => X.oGan(null), xong: () => X.oRuong() },
             { chu: 'Bấm Xe để lên máy cày.', den: () => X.nXe, xong: () => X.xeBat(), lui: () => !X.oRuong() },
             { doc: 1, chu: 'Giữ nút to, xe làm 9 ô một lượt. Bấm Xe lần nữa để xuống.', den: () => X.nLam, xong: () => !X.xeBat() }] },

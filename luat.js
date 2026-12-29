@@ -10,15 +10,15 @@ export const MO = {
     pho: { ten: 'Ra phố, tiệm nông sản', ta: 'Đi dạo khu phố, xem các tiệm, gặp bạn bè', bt: '🏪', cap: 1 },
     voi: { ten: 'Vòi tưới tự động', ta: 'Ruộng tự tưới, khỏi phải tưới tay', bt: '💧', cap: 5 },
     trangtri: { ten: 'Trang trí, xây dựng', ta: 'Rào, đèn, hoa, nhà, đặt đâu tuỳ bạn', bt: '🪴', cap: 6 },
-    xe: { ten: 'Máy cày', ta: 'Làm 9 ô ruộng một lượt', bt: '🚜', cap: 7 },
-    ao: { ten: 'Ao cá', ta: 'Thả cá giống, cho ăn, lớn thì vớt', bt: '🐟', cap: 8 },
+    xe: { ten: 'Máy cày', ta: 'Làm 9 ô ruộng một lượt', bt: '🚜', cap: 1 },
+    ao: { ten: 'Ao cá', ta: 'Thả cá giống, cho ăn, lớn thì vớt', bt: '🐟', cap: 7 },
     quanao: { ten: 'Tiệm quần áo', ta: 'Tiệm ở phố, mua đồ mới cho nhân vật', bt: '👗', cap: 8 },
     nangcap: { ten: 'Nâng cấp, phân bón', ta: 'Mua phân bón, dụng cụ xịn ở Cửa hàng', bt: '⛏️', cap: 9 },
     pet: { ten: 'Thú cưng', ta: 'Tiệm ở phố, đón thú cưng đi cùng bạn', bt: '🐶', cap: 10 },
     casino: { ten: 'Casino', ta: 'Chơi trò chơi cùng cả nhà ở phố', bt: '🎲', cap: 12 },
 }
 // Bài hướng dẫn và tính năng của nó, hiện theo đúng thứ tự này. Tên bài đã xem được ghi vào nv.hd nên đừng đổi tên cũ
-export const HD = { gieo: 'ruong', ban: 'ruong', pho: 'pho', don: 'don', dat: 'dat', nuoi: 'nuoi', bep: 'bep', cayqua: 'cayqua', voi: 'voi', trangtri: 'trangtri', xe: 'xe', ao: 'ao', quanao: 'quanao', nangcap: 'nangcap', pet: 'pet', casino: 'casino' }
+export const HD = { gieo: 'ruong', ban: 'ruong', xe: 'xe', pho: 'pho', don: 'don', dat: 'dat', nuoi: 'nuoi', bep: 'bep', cayqua: 'cayqua', voi: 'voi', trangtri: 'trangtri', ao: 'ao', quanao: 'quanao', nangcap: 'nangcap', pet: 'pet', casino: 'casino' }
 export const sachHd = ds => Array.isArray(ds) ? Object.keys(HD).filter(k => ds.includes(k)) : []
 const nangCap = (ds, k) => { for (const d of ds) d.cap = Math.max(d.cap, MO[k].cap) }
 export const CAY = {
@@ -61,8 +61,8 @@ export const GIA_VOI = 50
 // capCu: cấp mở của bản trước, chỉ dùng cho trại đã có ao từ hồi đó
 export const TRAI_CA = { gia: 300, cap: MO.ao.cap }, CHO_AO = 8, AN_CA = 2
 export const CA = {
-    caro: { ten: 'Cá rô', bt: '🐟', giong: 4, phut: 3, ban: 12, xp: 1, cap: 8, capCu: 1, mau: '#8fa3a8' }, catre: { ten: 'Cá trê', bt: '🐡', giong: 9, phut: 6, ban: 22, xp: 2, cap: 8, capCu: 2, mau: '#6b5a4a' }, cachep: { ten: 'Cá chép', bt: '🐠', giong: 18, phut: 12, ban: 40, xp: 3, cap: 8, capCu: 4, mau: '#ff7a2a' },
-    cahoi: { ten: 'Cá hồi', bt: '🍣', giong: 45, phut: 30, ban: 95, xp: 6, cap: 8, capCu: 8, mau: '#f08a78' }, cavang: { ten: 'Cá vàng', bt: '✨', giong: 170, phut: 90, ban: 300, xp: 12, cap: 15, mau: '#ffc928' },
+    caro: { ten: 'Cá rô', bt: '🐟', giong: 4, phut: 3, ban: 12, xp: 1, cap: 7, capCu: 1, mau: '#8fa3a8' }, catre: { ten: 'Cá trê', bt: '🐡', giong: 9, phut: 6, ban: 22, xp: 2, cap: 7, capCu: 2, mau: '#6b5a4a' }, cachep: { ten: 'Cá chép', bt: '🐠', giong: 18, phut: 12, ban: 40, xp: 3, cap: 7, capCu: 4, mau: '#ff7a2a' },
+    cahoi: { ten: 'Cá hồi', bt: '🍣', giong: 45, phut: 30, ban: 95, xp: 6, cap: 7, capCu: 7, mau: '#f08a78' }, cavang: { ten: 'Cá vàng', bt: '✨', giong: 170, phut: 90, ban: 300, xp: 12, cap: 15, mau: '#ffc928' },
 }
 nangCap(Object.values(CA), 'ao')
 // Đơn hàng: tồn tại đúng một ngày trong game, càng lên cấp càng khó và trả càng hậu
