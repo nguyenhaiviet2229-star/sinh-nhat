@@ -56,3 +56,4 @@ html.bi-phong,html.bi-phong *{touch-action:pan-x pan-y pinch-zoom}
 .trong input{display:block;width:100%;min-height:48px;margin-bottom:9px;padding:8px 14px;border:2px solid #caa66b;border-radius:12px;background:#fffaf0;color:#4a2a16;font:500 16px 'Be Vietnam Pro',sans-serif;touch-action:manipulation;user-select:text;-webkit-user-select:text}.trong input:focus-visible{outline:3px solid #3f7fc1}
 .trong .ma-phong{font-size:28px;font-weight:700;letter-spacing:5px;text-align:center;user-select:text;-webkit-user-select:text}.trong .loi-mang{color:#a3240c;font-weight:700}.trong .nho-chu{font-size:13px}.muc:disabled{opacity:.6}
 #bang{grid-template-columns:minmax(0,1fr)}#bang .tam{min-width:0}#bang .giay2{overflow:hidden}
+.gio-don{font-style:normal;font-size:13px;font-variant-numeric:tabular-nums;color:#ffe9a8}.gio-don:empty{display:none}

@@ -11,10 +11,10 @@ export const CAY = {
 }
 export const QUA = { tao: { ten: 'Táo', ban: 12, phut: 4, xp: 3, gia: 150, cap: 1, mau: '#ee2f22', la: '#58a832' }, cam: { ten: 'Cam', ban: 20, phut: 7, xp: 5, gia: 300, cap: 3, mau: '#ff9a1f', la: '#7cbf3a' }, le: { ten: 'Lê', ban: 28, phut: 10, xp: 7, gia: 500, cap: 5, mau: '#d6dc52', la: '#6db33a', cao: 1.3 },
     dao: { ten: 'Đào', ban: 38, phut: 14, xp: 9, gia: 800, cap: 7, mau: '#ff9a86', la: '#5fae4a' }, xoai: { ten: 'Xoài', ban: 55, phut: 20, xp: 12, gia: 1400, cap: 10, mau: '#ffc02e', la: '#3f8f34', cao: 1.35 }, luu: { ten: 'Lựu', ban: 75, phut: 28, xp: 16, gia: 2200, cap: 13, mau: '#c8203c', la: '#4f9f3a' },
-    buoi: { ten: 'Bưởi', ban: 110, phut: 40, xp: 21, gia: 3500, cap: 16, mau: '#c9dc4a', la: '#4a9434', to: 1.5 }, anhdao: { ten: 'Anh đào', ban: 150, phut: 55, xp: 27, gia: 5500, cap: 20, mau: '#a80f2e', la: '#6cb648', to: 0.75 }, vai: { ten: 'Vải', ban: 210, phut: 75, xp: 35, gia: 8500, cap: 24, mau: '#d9434f', la: '#3f8f3a', to: 0.85 }, saurieng: { ten: 'Sầu riêng', ban: 400, phut: 120, xp: 60, gia: 15000, cap: 30, mau: '#9aa83a', la: '#3a7f30', to: 1.7, cao: 1.2 }, trung: { ten: 'Trứng gà', ban: 9, xp: 3 }, namcuc: { ten: 'Nấm rừng', ban: 26, xp: 6 }, sua: { ten: 'Sữa bò', ban: 60, xp: 12 },
+    buoi: { ten: 'Bưởi', ban: 110, phut: 40, xp: 21, gia: 3500, cap: 16, mau: '#c9dc4a', la: '#4a9434', to: 1.5 }, anhdao: { ten: 'Anh đào', ban: 150, phut: 55, xp: 27, gia: 5500, cap: 20, mau: '#a80f2e', la: '#6cb648', to: 0.75 }, vai: { ten: 'Vải', ban: 210, phut: 75, xp: 35, gia: 8500, cap: 24, mau: '#d9434f', la: '#3f8f3a', to: 0.85 }, saurieng: { ten: 'Sầu riêng', ban: 400, phut: 120, xp: 60, gia: 15000, cap: 30, mau: '#9aa83a', la: '#3a7f30', to: 1.7, cao: 1.2 }, trung: { ten: 'Trứng gà', ban: 9, xp: 3 }, namcuc: { ten: 'Nấm rừng', ban: 26, xp: 6 }, sua: { ten: 'Sữa bò', ban: 60, xp: 12 }, thitheo: { ten: 'Thịt heo', ban: 45, xp: 8 },
     trungvit: { ten: 'Trứng vịt', ban: 15, xp: 4 }, longtho: { ten: 'Lông thỏ', ban: 40, xp: 8 }, len: { ten: 'Cuộn len', ban: 110, xp: 18 }, suade: { ten: 'Sữa dê', ban: 160, xp: 24 }, mat: { ten: 'Mật ong', ban: 260, xp: 34 }, trungda: { ten: 'Trứng đà điểu', ban: 450, xp: 55 }, longcong: { ten: 'Lông công', ban: 700, xp: 80 } }
 export const CAY_TOI_DA = 40, laCay = k => !!QUA[k]?.gia
-export const NUOI = { ga: { ten: 'Gà', bt: '🐔', sp: 'trung', giaCon: 40, max: 8, gia: 2, phut: 3, cap: 1 }, heo: { ten: 'Heo', bt: '🐷', sp: 'namcuc', giaCon: 250, max: 6, gia: 6, phut: 8, cap: 3 }, bo: { ten: 'Bò', bt: '🐮', sp: 'sua', giaCon: 900, max: 5, gia: 15, phut: 20, cap: 6 },
+export const NUOI = { ga: { ten: 'Gà', bt: '🐔', sp: 'trung', giaCon: 40, max: 8, gia: 2, phut: 3, cap: 1 }, heo: { ten: 'Heo', bt: '🐷', sp: 'namcuc', sp2: 'thitheo', giaCon: 250, max: 6, gia: 6, phut: 8, cap: 3 }, bo: { ten: 'Bò', bt: '🐮', sp: 'sua', giaCon: 900, max: 5, gia: 15, phut: 20, cap: 6 },
     vit: { ten: 'Vịt', bt: '🦆', sp: 'trungvit', giaCon: 90, max: 6, gia: 3, phut: 5, cap: 2 }, tho: { ten: 'Thỏ', bt: '🐰', sp: 'longtho', giaCon: 400, max: 6, gia: 10, phut: 12, cap: 5 }, cuu: { ten: 'Cừu', bt: '🐑', sp: 'len', giaCon: 1800, max: 5, gia: 25, phut: 30, cap: 9 },
     de: { ten: 'Dê', bt: '🐐', sp: 'suade', giaCon: 3000, max: 5, gia: 35, phut: 40, cap: 12 }, ong: { ten: 'Ong', bt: '🐝', sp: 'mat', giaCon: 5000, max: 6, gia: 40, phut: 60, cap: 15 }, dadieu: { ten: 'Đà điểu', bt: '🪶', sp: 'trungda', giaCon: 9000, max: 4, gia: 80, phut: 90, cap: 20 }, cong: { ten: 'Công', bt: '🦚', sp: 'longcong', giaCon: 16000, max: 4, gia: 120, phut: 120, cap: 27 } }
 // Đồng cỏ thứ hai: x0, x1, z0, z1
@@ -35,10 +35,14 @@ export const KHU = [
 ]
 export const GIA_VOI = o => o * 120
 export const AO = [-9.6, 4.6, 2.6]
+// Cá nuôi trong ao: mua cá giống, cho ăn, lớn thì vớt
+export const CHO_AO = 8, AN_CA = 2
 export const CA = {
-    caro: { ten: 'Cá rô', bt: '🐟', ban: 8, xp: 3, tile: 45, cap: 1 }, catre: { ten: 'Cá trê', bt: '🐡', ban: 18, xp: 5, tile: 28, cap: 1 }, cachep: { ten: 'Cá chép', bt: '🐠', ban: 40, xp: 9, tile: 17, cap: 2 },
-    cahoi: { ten: 'Cá hồi', bt: '🍣', ban: 90, xp: 16, tile: 8, cap: 8 }, cavang: { ten: 'Cá vàng may mắn', bt: '✨', ban: 400, xp: 50, tile: 1, cap: 1 }, ung: { ten: 'Chiếc ủng cũ', bt: '🥾', ban: 1, xp: 1, tile: 6, cap: 1 },
+    caro: { ten: 'Cá rô', bt: '🐟', giong: 4, phut: 3, ban: 10, xp: 3, cap: 1, mau: '#8fa3a8' }, catre: { ten: 'Cá trê', bt: '🐡', giong: 9, phut: 6, ban: 22, xp: 5, cap: 2, mau: '#6b5a4a' }, cachep: { ten: 'Cá chép', bt: '🐠', giong: 18, phut: 12, ban: 45, xp: 9, cap: 4, mau: '#ff7a2a' },
+    cahoi: { ten: 'Cá hồi', bt: '🍣', giong: 45, phut: 30, ban: 110, xp: 16, cap: 8, mau: '#f08a78' }, cavang: { ten: 'Cá vàng', bt: '✨', giong: 170, phut: 90, ban: 400, xp: 45, cap: 15, mau: '#ffc928' },
 }
+// Đơn hàng: đổi sau mỗi 5 phút, càng lên cấp càng khó và trả càng hậu
+export const DON = { phut: 5, bac: [{ ten: 'đồng', bt: '🥉', tu: 1, nhan: 1.5 }, { ten: 'bạc', bt: '🥈', tu: 8, nhan: 1.8 }, { ten: 'vàng', bt: '🥇', tu: 20, nhan: 2.2 }] }
 export const CB = {
     nuoctao: { ten: 'Nước táo', bt: '🧃', can: { tao: 3 }, phut: 2, ban: 65, xp: 8, cap: 2 }, banhmi: { ten: 'Bánh mì', bt: '🍞', can: { luami: 3 }, phut: 3, ban: 230, xp: 18, cap: 3 },
     nuoccam: { ten: 'Nước cam', bt: '🍊', can: { cam: 3 }, phut: 3, ban: 105, xp: 11, cap: 3 }, trungchien: { ten: 'Trứng chiên hành', bt: '🍳', can: { trung: 3, hanhtay: 1 }, phut: 3, ban: 150, xp: 14, cap: 3 },
@@ -50,6 +54,10 @@ export const CB = {
     banhbao: { ten: 'Bánh bao trứng', bt: '🥟', can: { trungvit: 2, bapcai: 1 }, phut: 6, ban: 260, xp: 22, cap: 5 }, phomaide: { ten: 'Phô mai dê', bt: '🧀', can: { suade: 3 }, phut: 15, ban: 800, xp: 55, cap: 12 },
     banhmat: { ten: 'Bánh mật ong', bt: '🍯', can: { mat: 2, luami: 2, trung: 1 }, phut: 20, ban: 1050, xp: 65, cap: 15 }, opla: { ten: 'Trứng ốp khổng lồ', bt: '🍳', can: { trungda: 1, hanhtay: 2 }, phut: 12, ban: 950, xp: 60, cap: 20 },
     mutdao: { ten: 'Mứt đào', bt: '🍑', can: { dao: 4 }, phut: 8, ban: 260, xp: 22, cap: 7 }, sinhtoxoai: { ten: 'Sinh tố xoài', bt: '🥭', can: { xoai: 3, sua: 1 }, phut: 10, ban: 380, xp: 30, cap: 10 }, nuocluu: { ten: 'Nước lựu', bt: '🍹', can: { luu: 3 }, phut: 10, ban: 380, xp: 30, cap: 13 }, kemsau: { ten: 'Kem sầu riêng', bt: '🍨', can: { saurieng: 2, suade: 1 }, phut: 25, ban: 1650, xp: 95, cap: 30 },
+    cachien: { ten: 'Cá rô chiên', bt: '🐟', can: { caro: 2, xalach: 2 }, phut: 2, ban: 45, xp: 7, cap: 2 }, canhca: { ten: 'Canh cá trê', bt: '🍲', can: { catre: 2, khoaitay: 2 }, phut: 4, ban: 170, xp: 16, cap: 3 }, thitxao: { ten: 'Thịt heo xào rau', bt: '🥘', can: { thitheo: 2, xalach: 3, carot: 1 }, phut: 4, ban: 165, xp: 16, cap: 3 },
+    thitkho: { ten: 'Thịt kho trứng', bt: '🍖', can: { thitheo: 2, trung: 2, hanhtay: 1 }, phut: 6, ban: 230, xp: 20, cap: 4 }, thitnuong: { ten: 'Thịt nướng ngô', bt: '🍢', can: { thitheo: 3, ngo: 2 }, phut: 7, ban: 380, xp: 27, cap: 6 }, capcuon: { ten: 'Bắp cải cuộn thịt', bt: '🥬', can: { thitheo: 3, bapcai: 2 }, phut: 9, ban: 540, xp: 36, cap: 8 },
+    casot: { ten: 'Cá chép sốt cà', bt: '🍅', can: { cachep: 2, cachua: 2, toi: 1 }, phut: 10, ban: 640, xp: 40, cap: 9 }, canuong: { ten: 'Cá hồi nướng', bt: '🍣', can: { cahoi: 2, cachua: 2 }, phut: 10, ban: 620, xp: 40, cap: 10 }, thitsuplo: { ten: 'Súp lơ xào thịt', bt: '🥦', can: { thitheo: 3, suplo: 2, toi: 1 }, phut: 14, ban: 1150, xp: 62, cap: 12 },
+    lau: { ten: 'Lẩu thịt cá', bt: '🫕', can: { thitheo: 3, cahoi: 2, bapcai: 2, namcuc: 2 }, phut: 15, ban: 950, xp: 60, cap: 16 }, cahap: { ten: 'Cá hồi hấp đậu', bt: '🍱', can: { cahoi: 3, dauhalan: 3 }, phut: 18, ban: 1600, xp: 85, cap: 22 }, mamco: { ten: 'Mâm cỗ Thị Cà', bt: '🍽️', can: { thitheo: 5, cahoi: 3, bapcaitim: 1 }, phut: 30, ban: 3900, xp: 170, cap: 44 },
     nuocnho: { ten: 'Nước nho', bt: '🍇', can: { nho: 3 }, phut: 30, ban: 6200, xp: 210, cap: 30 }, nuocmia: { ten: 'Nước mía', bt: '🥤', can: { mia: 2 }, phut: 20, ban: 4700, xp: 180, cap: 36 },
 }
 // Quầy bán món nấu: khách mua dần, giá cao hơn 20%
@@ -59,13 +67,14 @@ export const NANG = {
     giong: { ten: 'Giống tốt', bt: '🌱', ta: 'Cây mới gieo lớn nhanh hơn 5% mỗi bậc', gia: 400, max: 5 }, kho: { ten: 'Nới kho', bt: '📦', ta: 'Kho chứa thêm 40 món mỗi bậc', gia: 200, max: 5 }, xuong: { ten: 'Thêm bếp', bt: '🔥', ta: 'Xưởng làm thêm 1 món cùng lúc', gia: 500, max: 4 },
     chuong: { ten: 'Chăm vật nuôi', bt: '🐮', ta: 'Mỗi lần nhặt thêm 1 món', gia: 600, max: 3 },
     quay: { ten: 'Quầy rộng hơn', bt: '🏪', ta: 'Bày thêm 2 món mỗi bậc', gia: 400, max: 3 },
+    ao: { ten: 'Ao rộng hơn', bt: '🐟', ta: 'Nuôi thêm 4 con cá mỗi bậc', gia: 350, max: 3 },
 }
 export const giaNang = (k, bac) => Math.round(NANG[k].gia * 2.4 ** bac / 10) * 10
 export const PET = { cho: { ten: 'Chó con', bt: '🐶', gia: 600, cap: 4 }, meo: { ten: 'Mèo con', bt: '🐱', gia: 600, cap: 4 } }
 export const PHAN = { gia: 30, goi: 5 }
-export const VIEC = { thu: ['Thu hoạch', 20, 12], gieo: ['Gieo hạt', 20, 12], tuoi: ['Tưới cây', 15, 10], nhat: ['Nhặt đồ của vật nuôi', 8, 4], cau: ['Câu được cá', 4, 3], don: ['Giao đơn hàng', 2, 1], bep: ['Nấu xong món ăn', 2, 2] }
+export const VIEC = { thu: ['Thu hoạch', 20, 12], gieo: ['Gieo hạt', 20, 12], tuoi: ['Tưới cây', 15, 10], nhat: ['Nhặt đồ của vật nuôi', 8, 4], cau: ['Vớt cá nuôi', 6, 5], don: ['Giao đơn hàng', 2, 1], bep: ['Nấu xong món ăn', 2, 2] }
 export const QUA_NGAY = [50, 80, 120, 160, 220, 300, 500]
 export const DANH = [
     ['thu', 50, 'Tay hái mới', 100], ['thu', 500, 'Thợ gặt', 800], ['thu', 5000, 'Vua mùa màng', 6000], ['tuoi', 100, 'Bạn của cây', 200], ['tuoi', 1000, 'Thần mưa', 2000], ['nhat', 40, 'Người chăn nuôi', 300], ['nhat', 400, 'Chủ trại lớn', 2500],
-    ['cau', 10, 'Cần thủ nhí', 150], ['cau', 100, 'Vua câu cá', 1500], ['don', 5, 'Giao hàng chăm chỉ', 250], ['don', 50, 'Cả làng yêu quý', 3000], ['bep', 5, 'Đầu bếp tập sự', 250], ['bep', 60, 'Siêu đầu bếp', 3500], ['dat', 1, 'Mở mang bờ cõi', 500], ['dat', 4, 'Địa chủ Thị Cà', 10000], ['xu', 10000, 'Hũ tiền đầy', 500], ['xu', 1000000, 'Triệu phú nông trại', 20000],
+    ['cau', 10, 'Người nuôi cá', 150], ['cau', 100, 'Vua ao cá', 1500], ['don', 5, 'Giao hàng chăm chỉ', 250], ['don', 50, 'Cả làng yêu quý', 3000], ['bep', 5, 'Đầu bếp tập sự', 250], ['bep', 60, 'Siêu đầu bếp', 3500], ['dat', 1, 'Mở mang bờ cõi', 500], ['dat', 4, 'Địa chủ Thị Cà', 10000], ['xu', 10000, 'Hũ tiền đầy', 500], ['xu', 1000000, 'Triệu phú nông trại', 20000],
 ]
