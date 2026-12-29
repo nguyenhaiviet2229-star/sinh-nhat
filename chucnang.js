@@ -48,13 +48,16 @@ export function taoChucNang(X) {
         moBang('Mở rộng đất', doan(o ? 'Mở ruộng ngay chỗ vừa chạm:' : 'Chạm vào chỗ cỏ trống nào cũng mở được ruộng ở đó, hoặc bấm nút này rồi chọn chỗ đặt:'), nut(`Mua 1 ô đất: ${gia}`, 'muc xanh', () => { if (!o) return X.vaoXay('dat'); if (muaDat([o])) { reo(); dongBang() } }), doan(`Bạn có ${soDat()}/${toiDaDat()} ô đất${t.khoO.length ? `, ${t.khoO.length} ô đang ở trong kho` : ''}. Mỗi cấp được thêm ${DAT.moiCap} ô.`), t.voi.mo ? doan('Cả ruộng đã có vòi tưới tự động.') : nut(`Lắp vòi tưới tự động ${so(GIA_VOI)} xu`, 'muc', () => muaVoi(o)))
     }
     /* Kho */
-    function moKho(muc = 'nong') {
-        const ve = () => moKho(muc)
+    /* Nông sản trong kho chia 3 nhóm; mở kho mà nhóm đang xem trống thì nhảy sang nhóm có đồ */
+    const NHOM_NONG = [['cay', '🌱', 'Cây trồng'], ['qua', '🍎', 'Cây ăn quả'], ['vat', '🐔', 'Vật nuôi']], nhomNong = k => laCay(k) ? 'qua' : CAY[k] ? 'cay' : 'vat'; let nhomKho = 'cay'
+    function moKho(muc = 'nong', giu) {
+        const ve = () => moKho(muc, true)
         if (muc === 'tt' || muc === 'dat') return moBang(muc === 'tt' ? 'Kho: Trang trí' : 'Kho: Cây, chuồng', ...X.phanKhoDo(muc))
-        const mon = muc === 'mon', ds = Object.keys(t.kho).filter(k => t.kho[k] > 0 && NGUON(k) && !!CB[k] === mon), ban = (k, n) => { n = Math.min(n, t.kho[k]); if (n < 1) return; t.kho[k] -= n; if (!t.kho[k]) delete t.kho[k]; themXu(giaBan(k) * n); not(880, 0.1, 0, 'triangle', 0.12, 1200) }
+        const mon = muc === 'mon', het = Object.keys(t.kho).filter(k => t.kho[k] > 0 && NGUON(k) && !!CB[k] === mon); if (!mon && !giu && !het.some(k => nhomNong(k) === nhomKho)) nhomKho = NHOM_NONG.find(([n]) => het.some(k => nhomNong(k) === n))?.[0] || 'cay'
+        const ds = mon ? het : het.filter(k => nhomNong(k) === nhomKho), tenNhom = NHOM_NONG.find(([n]) => n === nhomKho)[2].toLowerCase(), ban = (k, n) => { n = Math.min(n, t.kho[k]); if (n < 1) return; t.kho[k] -= n; if (!t.kho[k]) delete t.kho[k]; themXu(giaBan(k) * n); not(880, 0.1, 0, 'triangle', 0.12, 1200) }
         const o = h('div', 'luoi', ...ds.map(k => { const b = the(hinhMon(k), tenMon(k) + (dangGiaCao(k) ? ' ⭐' : ''), mon ? `Có ${t.kho[k]}, bán ở chợ` : `Có ${t.kho[k]}, bán ${so(giaBan(k))} xu`); b.onclick = () => { if (mon) return moCho(); ban(k, 1); lai(ve) }; return b }))
         if (mon) return moBang('Kho: Món ăn', doan(ds.length ? 'Món ăn bán ở khu chợ. Bấm vào món để xem chợ đang mua gì.' : 'Chưa có món nào. Vào mục Nấu ăn để nấu nhé.'), o)
-        moBang('Kho: Nông sản', doan(ds.length ? 'Hái về là vào đây. Bấm nông sản để bán 1, món có ⭐ hôm nay được giá gấp rưỡi.' : 'Chưa có nông sản nào. Đi hái về là vào đây ngay.'), o, ...(ds.length ? [nut('Bán hết, chừa đồ của đơn hàng', 'muc do', () => { for (const k of ds) ban(k, t.kho[k] - X.canDon(k)); lai(ve) })] : []))
+        moBang('Kho: Nông sản', h('div', 'nhomcon', ...NHOM_NONG.map(([n, bt, ten]) => X.nutTab(bt, ten, n === nhomKho, () => { nhomKho = n; not(620, 0.07); ve() }))), doan(ds.length ? 'Hái về là vào đây. Bấm nông sản để bán 1, món có ⭐ hôm nay được giá gấp rưỡi.' : het.length ? `Chưa có gì ở nhóm ${tenNhom}.` : 'Chưa có nông sản nào. Đi hái về là vào đây ngay.'), o, ...(ds.length ? [nut(`Bán hết ${tenNhom}, chừa đồ của đơn hàng`, 'muc do', () => { for (const k of ds) ban(k, t.kho[k] - X.canDon(k)); lai(ve) })] : []))
     }
 
     /* Xưởng nấu ăn */
