@@ -43,7 +43,7 @@ export function taoTraiChung({ t, may, ap, tong, datTong, nay, giayNgay }) {
         if (ops.length) { seq = Math.max(seq + 1, Date.now()); bay = { seq, ops }; goc = c; guiBay() }
     }
     const nhat = () => structuredClone(Object.fromEntries(KHOA_CHUNG.map(k => [k, t[k]]))), CO_HET = { dat: 1, tt: 1, dan: 1, ngay: 1 }
-    function phuc() { const r = t.rieng; if (!r) return; delete t.rieng; if (r.ban) Object.assign(t, r.ban); t.trai = r.trai; t.chao = Math.min(t.chao, t.ngay); goc = bay = luu0 = null; ma = null; datTong(r.tong + r.gop); ap(CO_HET) }
+    function phuc() { const r = t.rieng; if (!r) return; delete t.rieng; if (r.ban) Object.assign(t, r.ban); t.trai = r.trai; t.chao = Math.min(t.chao, t.ngay); goc = bay = luu0 = p = null; ma = null; datTong(r.tong + r.gop); ap(CO_HET) }
     /* Vào một trại. Trại của mình thì mang theo nông trại đang chơi, trại người khác thì cất nông trại của mình đi */
     function vao(q) {
         p = q; const S0 = may0(), co = S0.ngay !== undefined; if (!co && !p.laChu) { p = null; return false }
@@ -55,7 +55,7 @@ export function taoTraiChung({ t, may, ap, tong, datTong, nay, giayNgay }) {
     function nhanGio(dau) { const s = may0().gio; if (!s || s === gioCu && !dau) return; gioCu = s; const { g, l } = docJ(s, {}); if (!(g >= 0)) return; const qua = nay() - l, m = Math.min(0.9999, g + (qua > 0 && qua < 40000 ? qua / 1000 / giayNgay : 0)); if (dau || Math.abs(m - t.gio) > 0.004) t.gio = m }
     const laTruong = () => !p?.daVao || p.nguoi().every(([k]) => k > p.uid)
     function nhip(dt, goiMua) {
-        if (!p?.daVao || !p.noi) return; if ((choKhop -= dt) < 0 && p.lan !== lan) { choKhop = 0.1; lan = p.lan; khop(); if (!laTruong()) nhanGio() }
+        if (!p?.daVao || !p.noi || !goc) return; if ((choKhop -= dt) < 0 && p.lan !== lan) { choKhop = 0.1; lan = p.lan; khop(); if (!laTruong()) nhanGio() }
         const m = may0().mua; if (m && m !== muaCu) { muaCu = m; const { l, n, u } = docJ(m, {}); if (u !== may() && nay() - l < 15000) goiMua(Math.min(65, +n || 0)) }
         if ((cho -= dt) < 0) { cho = 0.35; day() }
         if (muaGui || laTruong() && (choGio -= dt) < 0) { choGio = 5; const b = {}; if (laTruong()) b.gio = gioCu = JSON.stringify({ g: +t.gio.toFixed(5), l: Math.round(nay()) }); if (muaGui) b.mua = muaCu = muaGui; muaGui = null; p.guiTrai(b).catch(() => { }) }
