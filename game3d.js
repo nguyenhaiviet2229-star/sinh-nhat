@@ -11,6 +11,8 @@ const h = (tag, lop, ...con) => { const e = document.createElement(tag); if (lop
 const veCayQua = (k, chiQua) => { const q = QUA[k], g = C.cayTo(q.la, q.mau, { n: chiQua ? 0 : 130, qua: 11, chiQua }); if (!chiQua) return C.cayTo(q.la, null, { n: 130 }); for (const o of g.children) { o.scale.multiplyScalar(q.to || 1); o.scale.y *= q.cao || 1 } return g }
 for (const k in QUA) if (laCay(k)) DO['c_' + k] = { ten: 'Cây ' + QUA[k].ten.toLowerCase(), gia: QUA[k].gia, cap: QUA[k].cap, r: 0.7, qua: k, v: () => veCayQua(k, false) }
 /* Lưu */
+/* Bắt đầu lại từ đầu: máy nào còn dữ liệu của đợt trước (trại, tên, nhân vật) thì dọn sạch đúng một lần. Muốn làm lại lần nữa thì tăng DOT và đổi mã trại ở maychu.js */
+const DOT = '2'; try { if (localStorage.getItem('nt3d-dot') !== DOT) { for (const k of Object.keys(localStorage)) if (/^(nt3d|nt-)/.test(k)) localStorage.removeItem(k); localStorage.setItem('nt3d-dot', DOT) } } catch { }
 MANG_NET = taoMang(); const KHOA = KHOA0 + (MANG_NET.traiThu ? '-thu' : ''); const docMay = () => { try { const c = JSON.parse(localStorage.getItem(KHOA)); if (c && c.pb !== 3) { localStorage.setItem(KHOA + '_cu', JSON.stringify(c)); return { ...moi(), nv: { ...NV0, ...c.nv }, coNv: !!c.coNv, tieng: c.tieng !== false, nhe: !!c.nhe } } return c } catch { return null } }
 /* Có hai bản lưu, trên máy và trên mạng. Cùng một tài khoản thì lấy bản mới hơn; bản trên máy chưa thuộc ai thì lấy bản chơi được nhiều hơn; bản của tài khoản khác thì không đụng tới */
 const chonBan = (c, may, uid) => { const xa = may?.ban?.pb === 3 ? may : null; if (c?.chuTk === uid) return xa && xa.luc > (c.luuLuc || 0) ? xa.ban : c; if (!c || c.chuTk) return xa?.ban || null; return xa && (xa.ban.cap - c.cap || xa.ban.xp - c.xp) >= 0 ? xa.ban : c }

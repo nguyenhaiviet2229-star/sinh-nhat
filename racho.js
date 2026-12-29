@@ -13,7 +13,6 @@ const NHOM = { doMac: ['👗', 'Quần áo', DO], kieuToc: ['💇', 'Tóc', TOC]
 export function taoCho(X) {
     const { t, s, cam, r, N, toi, tin, h, nut, moBang, not, reo, $, luu, hienSo, dungGon, anh, hinhNv, hinhThu } = X
     let canh = null, oCho = false, dangDi = false, cho = null, nang = null, dao = [], dung = [], traiCu = null, ngay = 0
-    const nhan = {}, bienBay = $('cho-bien')
     const tronChan = [[0, -2.2, 1.72], ...DAT_SAP.map(([, x, z]) => [x, z, 1.25]), ...COT.map(([x, z]) => [x, z, 0.16]), ...CHAU.map(([x, z]) => [x, z, 0.42]), ...KHACH.slice(1).map(([x, z]) => [x, z, 0.32])]
     const trongTiem = (k, x, z) => { const c = CUA[k], a = Math.cos(c.g), b = Math.sin(c.g), dx = x - c.x, dz = z - c.z; return [dx * a - dz * b, dx * b + dz * a] }, raTiem = (k, u, v) => { const c = CUA[k], a = Math.cos(c.g), b = Math.sin(c.g); return [c.x + u * a + v * b, c.z - u * b + v * a] }
     function bienTen(c) { const m = new T.MeshStandardMaterial({ roughness: 0.7, map: hoaTiet(512, 112, (g, w, q) => { g.fillStyle = '#fff3e0'; g.fillRect(0, 0, w, q); g.fillStyle = '#6b3a4c'; g.font = "800 66px 'Be Vietnam Pro',sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c, w / 2, q / 2 + 5, w - 36) }) }); return new T.Mesh(new T.PlaneGeometry(2.74, 0.6), m) }
@@ -30,12 +29,11 @@ export function taoCho(X) {
     /* Đi và về */
     async function vao() {
         if (oCho || dangDi || !X.duocDi()) return; dangDi = true; const man = $('man-cho'); man.textContent = 'Đang ra chợ…'; man.hidden = false; await nghi(40)
-        try { await chuan(); traiCu = { x: toi.x, z: toi.z, g: toi.g }; oCho = true; Object.assign(toi, VAO, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.add('o-cho'); bienBay.hidden = false; not(523, 0.12, 0, 'triangle', 0.12, 784); if (!t.daCho) { t.daCho = 1; luu(); } } catch (e) { console.error(e); tin('Chưa ra chợ được, thử lại nhé') } finally { man.hidden = true; dangDi = false }
+        try { await chuan(); traiCu = { x: toi.x, z: toi.z, g: toi.g }; oCho = true; Object.assign(toi, VAO, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.add('o-cho'); not(523, 0.12, 0, 'triangle', 0.12, 784); if (!t.daCho) { t.daCho = 1; luu(); } } catch (e) { console.error(e); tin('Chưa ra chợ được, thử lại nhé') } finally { man.hidden = true; dangDi = false }
     }
-    function ve() { if (!oCho || dangDi) return; oCho = false; Object.assign(toi, traiCu, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.remove('o-cho'); bienBay.hidden = true; X.dongBang(); not(784, 0.12, 0, 'triangle', 0.12, 523) }
+    function ve() { if (!oCho || dangDi) return; oCho = false; Object.assign(toi, traiCu, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.remove('o-cho'); X.dongBang(); not(784, 0.12, 0, 'triangle', 0.12, 523) }
     /* Mở tiệm */
     const mo = k => { toi.dich = null; if (k === 'nongsan') return X.moCho(); if (k === 'quanao') return moQuanAo(); if (k === 'thucung') return moThuCung(); const g = window.NT?.TROCHOI; g?.mo ? g.mo() : tin('Casino sắp mở, quay lại sau nhé') }
-    for (const k in CUA) { const b = nut(CUA[k].ten, 'bien-tiem', () => mo(k)); b.dataset.k = k; nhan[k] = b; bienBay.append(b) }
     function tra(g) { if (t.xu < g) return tin(`Cần ${so(g)} xu, bạn chưa đủ`), false; t.xu -= g; hienSo(); luu(); reo(); return true }
     const the = (hinh, ten, dong, lop, f) => { const b = h('button', lop, hinh, ten, h('small', '', dong)); b.onclick = f; return b }
     let xemThu = 'cho', nhomDo = 'doMac'; const xemDo = {}
@@ -68,7 +66,7 @@ export function taoCho(X) {
         if (!oCho) return; nang.target.position.set(toi.x, 0, toi.z - 2); nang.position.set(toi.x - 9, 19, toi.z + 9); nang.castShadow = X.coBong()
         for (const d of dung) { d.b.position.y = d.y + Math.abs(Math.sin(g * 2.1 + d.i * 1.7)) * (d.i % 4 === 3 ? 0.1 : 0.035); d.b.rotation.y = d.g + Math.sin(g * 0.6 + d.i * 2.1) * 0.22; d.b.rotation.z = Math.sin(g * 1.4 + d.i) * 0.025 }
         for (const d of dao) { const x = DAO.x + Math.sin(d.a) * DAO.r, z = DAO.z + Math.cos(d.a) * DAO.r, gan = Math.hypot(x - toi.x, z - toi.z) < 0.9, v = gan ? 0 : d.v; d.a += d.c * v / DAO.r * dt; veGoc(d.n); d.n.position.set(x, NEN, z); d.n.rotation.y = d.a + d.c * Math.PI / 2; if (v) { d.pha += dt * 6.6; N.tuThe(d.n, 'di', d.pha); d.n.userData.than.position.y += Math.abs(Math.cos(d.pha)) * 0.05 } else N.tuThe(d.n, 'vay') }
-        const an = X.bangMo() || $('hud').hidden; bienBay.hidden = an; if (!an) for (const k in CUA) { const c = CUA[k], [x, z] = raTiem(k, 0, 1.2); vt.set(x, k === 'nongsan' ? 6.3 : 5.55, z).project(cam); const b = nhan[k], ngoai = vt.z > 1 || Math.abs(vt.x) > 1.05 || vt.y < -0.9; b.hidden = ngoai; if (!ngoai) { const y = Math.max(innerHeight * 0.17, (1 - vt.y) / 2 * innerHeight), nua = b.offsetWidth / 2 + 8, trai = y < 150 ? 74 : 0; b.style.left = Math.max(trai + nua, Math.min(innerWidth - nua, (vt.x + 1) / 2 * innerWidth)) + 'px'; b.style.top = y + 'px' } }
+        
     }
     function veHinh() { const sang = r.toneMappingExposure; r.toneMappingExposure = 0.92; r.render(canh, cam); r.toneMappingExposure = sang }
     return { vao, ve, mo, chan, cham, chay, mayQuay, veHinh, CUA, NEN, get o() { return oCho }, get canh() { return canh }, get dangDi() { return dangDi }, get traiCu() { return traiCu } }
