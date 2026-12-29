@@ -20,7 +20,7 @@ export const NUOI = { ga: { ten: 'Gà', bt: '🐔', sp: 'trung', giaCon: 40, max
 export const NGAY_PHUT = 10; for (const d of Object.values(NUOI)) d.phut = d.ngay * NGAY_PHUT
 export const CAP_CUOI = 50, canXp = n => Math.round(30 * n ** 1.4), TUOI_BOT = 0.35, KHOA = 'nt3d'
 export const NV0 = { kieuToc: 'ngan', mauToc: '#6b3518', mat: '#4a7a3a', da: 0, doMac: 'yem', mauDo: '#3565b8', mauAo: '#e8553a', kieuMu: 'rom', mauMu: '#d23a22', gang: true }
-export const moi = () => ({ pb: 3, xu: 60, xp: 0, cap: 1, o: { 0: {}, 1: {}, 2: {}, 3: {} }, dat: [[0, 2], [1, 2], [0, 3], [1, 3]], khoDo: {}, khoO: [], qua: {}, don: null, soDon: 0, hat: 'carot', gio: 0.06, ngay: 1, coNv: false, nv: { ...NV0 }, tieng: true, nhe: false, nuoi: {}, tt: [{ k: 'c_tao', x: 7.15, z: -7.35, g: 0, q: 0 }], x: -1.2, z: -3 })
+export const moi = () => ({ pb: 3, xu: 60, xp: 0, cap: 1, o: { 0: {}, 1: {}, 2: {}, 3: {} }, dat: [[0, 2], [1, 2], [0, 3], [1, 3]], khoDo: {}, khoO: [], qua: {}, don: null, soDon: 0, hat: 'carot', gio: 0.06, ngay: 1, chao: 0, coNv: false, nv: { ...NV0 }, tieng: true, nhe: false, nuoi: {}, tt: [{ k: 'c_tao', x: 7.15, z: -7.35, g: 0, q: 0 }], x: -1.2, z: -3 })
 export const so = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : Math.floor(n).toLocaleString('vi-VN')
 export const phutChu = p => p < 1 ? Math.ceil(p * 60) + ' giây' : p < 60 ? (p % 1 && p < 10 ? p.toFixed(1).replace('.', ',') : Math.ceil(p)) + ' phút' : Math.floor(p / 60) + ' giờ' + (p % 60 >= 1 ? ' ' + Math.floor(p % 60) + ' phút' : '')
 export const TEN_GAME = 'Nông Trại Thị Cà'

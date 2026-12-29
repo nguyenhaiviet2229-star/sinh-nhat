@@ -40,7 +40,7 @@ html.bi-phong,html.bi-phong *{touch-action:pan-x pan-y pinch-zoom}
 
 /* Thanh ngang trên cùng và đơn hàng thu vào, mở ra */
 #thanh{position:absolute;left:0;right:0;top:0;height:42px;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 12px;border-width:0 0 2px;border-radius:0 0 12px 12px;box-shadow:0 -80px 0 80px #c97f42,0 3px 5px rgb(0 0 0/.4);clip-path:inset(-80px 0 -8px)}
-#buoi{margin-right:auto;font-size:14px;color:#fff;text-shadow:0 1px 2px #3a1602;white-space:nowrap}.game #vi{position:static;display:flex;gap:8px}.game #vi p{border-radius:12px;padding:4px 11px;min-width:70px;font-size:15px}.game #dongho{position:static;width:32px;height:32px;flex:none}
+#bang.chao .dau .dong{display:none}#bang.chao h2{flex:1;text-align:center}#bang.chao .loi-chuc{margin:6px 0 14px;font-size:19px;line-height:1.4;text-align:center}#buoi{margin-right:auto;font-size:14px;color:#fff;text-shadow:0 1px 2px #3a1602;white-space:nowrap}.game #vi{position:static;display:flex;gap:8px}.game #vi p{border-radius:12px;padding:4px 11px;min-width:70px;font-size:15px}.game #dongho{position:static;width:32px;height:32px;flex:none}
 .game #n-nv{top:50px!important}.game #sao-cap .sao{top:38px!important}.game #xp{top:121px}.game #zoom{top:140px;gap:6px}.game #zoom button{width:42px;height:42px}
 .game #don{top:52px;width:auto;max-width:206px;display:grid;justify-items:end}.game #don button{font:inherit;color:inherit;text-align:left}
 .game #don .dau-don{position:relative;z-index:1;display:flex;align-items:center;gap:7px;min-height:38px;padding:5px 12px;border-radius:9px;font-size:14px;color:#fff;text-shadow:0 1px 2px #3a1602}.dau-don i{font-style:normal;font-size:17px;line-height:1}.game #don.xg .dau-don{background:linear-gradient(#7cc23f,#4f9a24)}
