@@ -97,7 +97,7 @@ export function taoChucNang(X) {
     /* Ao cá */
     const oAo = (x, z) => Math.hypot(x - AO[0], z - AO[1]) < AO[2] + 0.75, choAo = () => CHO_AO + 4 * bac('ao'), caLon = q => nay() >= q.xong, dongCa = {}
     const viecAo = () => t.ao.some(caLon) ? 'votca' : t.ao.some(q => !q.an) ? 'choca' : 'nuoica'
-    const nhacAo = () => { const v = viecAo(); if (v === 'votca') return `${t.ao.filter(caLon).length} con cá lớn rồi, bấm Vớt`; if (v === 'choca') return `Cho cá ăn ${t.ao.filter(q => !q.an).length * AN_CA} xu, cá mau lớn hơn`; return t.ao.length ? `Ao có ${t.ao.length}/${choAo()} con, con sớm nhất lớn sau ${phutChu((Math.min(...t.ao.map(q => q.xong)) - nay()) / 6e4)}` : 'Ao đang trống, thả cá giống vào nuôi nhé' }
+    const nhacAo = () => { const v = viecAo(); return v === 'votca' || !t.ao.length ? '' : v === 'choca' ? `Cho cá ăn ${t.ao.filter(q => !q.an).length * AN_CA} xu` : `Cá ${phutChu(Math.max(0, Math.min(...t.ao.map(q => q.xong)) - nay()) / 6e4).replace(' giây', 's')}` }
     function lamAo(v) {
         const toe = n => bat(AO[0], 0.2, AO[1], n, ['#c9efff', '#fff', '#6cc8f5'], { r: 0.06, cao: 4, xa: 2 })
         if (v === 'votca') { const ds = t.ao.filter(caLon); if (!ds.length) return; t.ao = t.ao.filter(q => !caLon(q)); toe(24); ds.forEach((q, i) => nhan(q.k, toi.x + (i % 3 - 1) * 0.6, 1.4 + Math.floor(i / 3) * 0.35, toi.z)); dem('cau', ds.length); not(660, 0.1, 0, 'triangle', 0.14, 990); hienSo(); luu() }
