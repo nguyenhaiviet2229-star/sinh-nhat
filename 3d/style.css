@@ -55,3 +55,6 @@ html.bi-phong,html.bi-phong *{touch-action:pan-x pan-y pinch-zoom}
 .duong{display:grid;gap:5px}.duong div{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:11px;background:#fff4d9;font-size:14px;font-weight:500}.duong b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#d8b98a;color:#fff;font-size:14px}.duong .qua b{background:#5fae35}.duong .nay{box-shadow:0 0 0 3px #3f7fc1}.duong .nay b{background:#3f7fc1}
 @media (orientation:landscape) and (max-height:520px){#zoom{flex-direction:row}#z-tt{margin:0}}
 @media (orientation:portrait) and (max-width:760px){#nhac{top:36%}#tin{top:43%}}
+
+#z-cn{font-size:24px!important}.bt{display:grid;place-items:center;height:62px;font-size:40px;line-height:1}.luoi.ba{grid-template-columns:repeat(3,1fr)}.muc.xanh{background:#a9d977}
+.nho{border:0;border-radius:11px;min-height:42px;padding:6px 12px;background:#7cc23f;color:#fff;font-size:14px;flex:none}.nho.mo{background:#b9a58a}.dong-khu{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;padding:9px 11px;border-radius:12px;background:#fff4d9;font-size:15px}.trong .cach{margin-top:12px}
