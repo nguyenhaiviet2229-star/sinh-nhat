@@ -23,9 +23,9 @@ const B = 0.1, LUI = 18, NGANG = [-0.28, -0.14, 0, 0.14, 0.28], VUOT = 0.15
 export function tinhNhay({ x, z, g, chan, cao, nhin = 3, caoMax = 5, daiMax = 6.5 }) {
     const dx = Math.sin(g), dz = Math.cos(g), q = { x: 0, z: 0 }, day = s => { q.x = x + dx * s; q.z = z + dz * s; const a = q.x, b = q.z; chan(q); return Math.hypot(q.x - a, q.z - b) }
     let cham = -1; for (let s = 0.06; s <= nhin; s += 0.06) { const d = day(s); if (d > 0.015) { const vuong = -((q.x - x - dx * s) * dx + (q.z - z - dz * s) * dz) / d; if (vuong < 0.55) return { luot: true, cham: s }; cham = s; break } } if (cham < 0) return null
-    const N = Math.ceil((cham + daiMax) / B), tho = new Float32Array(N + LUI + 5), h = new Float32Array(N + LUI + 1), trong = []; for (let i = 0; i < tho.length; i++) { const s = (i - LUI - 2) * B; let m = 0; for (const k of NGANG) m = Math.max(m, cao(x + dx * s + dz * k, z + dz * s - dx * k)); tho[i] = m > 0.12 ? m + VUOT : 0 }
-    for (let i = 0; i < h.length; i++) h[i] = Math.max(tho[i], tho[i + 1], tho[i + 2], tho[i + 3], tho[i + 4]) // người dày chừng 40 cm
-    const dap = i => trong[i + LUI] ??= day(i * B) < 0.008 ? 1 : 2; let tot = null
+    const N = Math.ceil((cham + daiMax) / B), tho = new Float32Array(N + LUI + 7), h = new Float32Array(N + LUI + 1), trong = []; for (let i = 0; i < tho.length; i++) { const s = (i - LUI - 3) * B; let m = 0; for (const k of NGANG) m = Math.max(m, cao(x + dx * s + dz * k, z + dz * s - dx * k)); tho[i] = m > 0.12 ? m + VUOT : 0 }
+    for (let i = 0; i < h.length; i++) h[i] = Math.max(tho[i], tho[i + 1], tho[i + 2], tho[i + 3], tho[i + 4], tho[i + 5], tho[i + 6]) // người dày chừng 40 cm, chừa thêm 10 cm mỗi đầu
+    const dap = i => trong[i + LUI] ??= day(i * B) < 0.0041 ? 1 : 2; let tot = null
     for (let a = Math.floor(cham / B); a >= -LUI; a--) {
         if (a < 0 && dap(a) === 2) break; const phat = a < 0 ? 0.8 - a * B * 0.6 : 0
         for (let b = Math.max(a + 9, Math.ceil(cham / B) + 3); b < N && (b - a) * B <= daiMax; b++) {
