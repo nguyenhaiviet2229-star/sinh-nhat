@@ -21,13 +21,14 @@ export const NGAY_PHUT = 7; for (const d of Object.values(NUOI)) d.phut = d.ngay
 export const CAP_CUOI = 50, canXp = n => Math.round(30 * n ** 1.4), TUOI_BOT = 0.35, KHOA = 'nt3d'
 export const NV0 = { kieuToc: 'ngan', mauToc: '#6b3518', mat: '#4a7a3a', da: 0, doMac: 'yem', mauDo: '#3565b8', mauAo: '#e8553a', kieuMu: 'rom', mauMu: '#d23a22', kieuGiay: 'thethao', mauGiay: '#a5522a', gang: true }
 export const NV_NHA = [{ kieuToc: 'bob', mauToc: '#7a4028', mat: '#3a8ad0', doMac: 'hoodie', mauAo: '#ff8fb8', mauQuan: '#fff3dc', kieuMu: 'khong', mauGiay: '#57b7b0' }, { kieuToc: 'haibui', mauToc: '#ff6fa3', mat: '#8a5ad0', doMac: 'hocsinh', mauDo: '#7fb2e8', mauAo: '#d8433a', kieuMu: 'khong', kieuGiay: 'bupbe', mauGiay: '#d8433a' }, { kieuToc: 're', mauToc: '#4a2a1c', mat: '#4f9a4a', doMac: 'hoodie', mauAo: '#ffcf4a', mauQuan: '#3a62a8', kieuMu: 'khong', mauGiay: '#d8433a' }, { kieuToc: 'bim', mauToc: '#e3b98a', mat: '#2f9a8a', doMac: 'vay', mauDo: '#ff8fb8', mauAo: '#fff3dc', kieuMu: 'hoa', mauMu: '#ff7fae', mauGiay: '#ff8fb8' }].map(v => ({ ...NV0, gang: false, ...v })) // dáng ban đầu của 4 nhân vật
-export const moi = () => ({ pb: 3, xu: 60, xp: 0, cap: 1, o: { 0: {}, 1: {}, 2: {}, 3: {} }, dat: [[0, 2], [1, 2], [0, 3], [1, 3]], khoDo: {}, khoO: [], qua: {}, don: null, soDon: 0, hat: 'carot', gio: 0.06, ngay: 1, chao: 0, coNv: false, nv: { ...NV0 }, tieng: true, nhe: false, nuoi: {}, tt: [{ k: 'c_tao', x: 7.15, z: -7.35, g: 0, q: 0 }], x: -1.2, z: -3 })
+// Trại mới: 500 xu và 16 ô đã cuốc xếp vuông 4 x 4 ngay trước mặt người chơi
+export const moi = () => ({ pb: 3, xu: 500, xp: 0, cap: 1, o: Object.fromEntries(Array.from({ length: DAT.dau }, (_, i) => [i, {}])), dat: Array.from({ length: DAT.dau }, (_, i) => [i % 4 - 2, 2 + (i >> 2)]), khoDo: {}, khoO: [], qua: {}, don: null, soDon: 0, hat: 'carot', gio: 0.06, ngay: 1, chao: 0, coNv: false, nv: { ...NV0 }, tieng: true, nhe: false, nuoi: {}, tt: [{ k: 'c_tao', x: 8.6, z: -7.35, g: 0, q: 0 }], x: -1.2, z: -3 })
 export const so = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : Math.floor(n).toLocaleString('vi-VN')
 export const phutChu = p => p < 1 ? Math.ceil(p * 60) + ' giây' : p < 60 ? (p % 1 && p < 10 ? p.toFixed(1).replace('.', ',') : Math.ceil(p)) + ' phút' : Math.floor(p / 60) + ' giờ' + (p % 60 >= 1 ? ' ' + Math.floor(p % 60) + ' phút' : '')
 export const TEN_GAME = 'Nông Trại Thị Cà'
 // Đất: thứ tự trong danh sách quyết định số ô, chỉ được thêm vào cuối
 // Bản đồ và đất mở thêm: mở từng ô ở bất cứ chỗ trống nào, ô sau đắt hơn ô trước một chút
-export const BAN_DO = { x0: -52, x1: 58, z0: -58, z1: 46 }, DAT = { max: 200, dau: 4, moiCap: 4, gia: n => Math.round((100 + 10 * n + n * n + 0.03 * n ** 3) / 10) * 10 }
+export const BAN_DO = { x0: -52, x1: 58, z0: -58, z1: 46 }, DAT = { max: 200, dau: 16, moiCap: 4, gia: n => Math.round((100 + 10 * n + n * n + 0.03 * n ** 3) / 10) * 10 }
 export const GIA_VOI = 50
 // Cá nuôi trong ao: mua cá giống, cho ăn, lớn thì vớt
 export const TRAI_CA = { gia: 300, cap: 3 }, CHO_AO = 8, AN_CA = 2
