@@ -35,7 +35,7 @@ export function taoHangDiem(X) {
     let mat = null; function ve() {
         const a = tat().filter(d => d.so), g = X.goc(), cn = X.canh(), k = a.map(d => d.so + ':' + d.x.toFixed(1) + ',' + d.z.toFixed(1)).join('|') + (cn?.id ?? ''); n.hidden = a.length < 2
         if (k !== dauCu) {
-            dauCu = k; a.forEach((d, i) => { if (!dau[i]) { mat ??= new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); dau[i] = new T.Mesh(mat, hinhSo(1)); dau[i].renderOrder = 2 } const m = dau[i], lui = d.cay !== undefined ? 1.7 : d.mang !== undefined ? 0.7 : 0; m.material = hinhSo(Math.min(99, d.so)); if (m.parent !== cn) cn.add(m); m.visible = true; m.position.set(d.x + Math.sin(d.goc) * lui, X.nen() + 0.2, d.z + Math.cos(d.goc) * lui); m.scale.setScalar(0.85) })
+            dauCu = k; a.forEach((d, i) => { if (!dau[i]) { mat ??= new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); dau[i] = new T.Mesh(mat, hinhSo(1)); dau[i].renderOrder = 2 } const m = dau[i], lui = d.cay !== undefined ? 1.7 : d.mang !== undefined ? 0.7 : 0; m.material = hinhSo(Math.min(99, d.so)); if (m.parent !== cn) cn.add(m); m.visible = true; m.position.set(d.x + Math.sin(d.goc) * lui, X.nen() + 0.2, d.z + Math.cos(d.goc) * lui); m.scale.setScalar(X.nen() ? 0.55 : 0.85) })
             for (let i = a.length; i < dau.length; i++) dau[i].visible = false
         } for (let i = 0; i < a.length; i++) dau[i].rotation.y = g
     }
