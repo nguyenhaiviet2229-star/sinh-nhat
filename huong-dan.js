@@ -16,7 +16,7 @@ export function taoHuongDan(X) {
             { chu: 'Cây khát nước rồi. Chạm vào cây hoặc bấm Tưới cho mau lớn.', den: () => X.chay() ? null : lamO(['tuoi'])(), xong: s => s.tuoi > 0 || !coO(['tuoi']) }] },
         ban: { ten: 'Hái và bán', khi: () => coO(['hai']), buoc: [
             { chu: 'Cây chín rồi! Bấm Hái, đồ vào kho ngay.', den: lamO(['hai']), xong: s => s.thu > 0 || !coO(['hai']) },
-            { chu: 'Mở giỏ đồ rồi vào Kho.', den: () => bang.hidden ? $('z-cn') : X.tabDen(3, 0), xong: () => X.trang() === '3/0' && !bang.hidden },
+            { chu: 'Bấm nút Kho để xem đồ vừa hái.', den: () => bang.hidden ? $('z-kho') : X.tabDen(3, 0), xong: () => X.trang() === '3/0' && !bang.hidden },
             the('Bấm vào nông sản để bán lấy xu.', '.luoi button', () => S.xu > 0)] },
         don: { ten: 'Đơn hàng', khi: () => !t.don.xong, buoc: [
             { chu: 'Mỗi ngày có một đơn hàng. Bấm vào đây xem khách cần gì.', den: () => $('don').querySelector('.dau-don'), xong: () => t.donMo || t.don.xong || tieuDe().startsWith('Đơn của') },
@@ -25,7 +25,7 @@ export function taoHuongDan(X) {
             { luon: 1, chu: 'Chạm vào bãi cỏ trống để mở thêm ruộng.', den: () => X.coTrong(), xong: () => tieuDe() === 'Mở rộng đất' },
             the('Bấm đây để mua 1 ô đất.', '.muc.xanh', () => S.dat > 0)] },
         nuoi: { ten: 'Chuồng và vật nuôi', buoc: [gio, tab(0, 3, 'Vào Giống, chọn Vật nuôi.'), the('Mua chuồng gà, đặt đâu cũng được. Có chuồng rồi mua gà về.', '.luoi button')] },
-        bep: { ten: 'Nấu ăn', buoc: [gio, tab(2, null, 'Vào mục Nấu ăn.'), the('Chọn một món. Đủ nguyên liệu thì bấm Nấu, nấu xong mang ra phố bán nhé.', '.cong-thuc .muc', () => t.bep.length > S.bep0)] },
+        bep: { ten: 'Nấu ăn', buoc: [{ chu: 'Bấm nút Nấu ăn.', den: () => $('z-bep'), xong: () => !bang.hidden && X.trang().startsWith('4/') }, the('Chọn một món. Đủ nguyên liệu thì bấm Nấu, nấu xong mang ra phố bán nhé.', '.cong-thuc .muc', () => t.bep.length > S.bep0)] },
         cayqua: { ten: 'Cây ăn quả', buoc: [gio, tab(0, 1, 'Vào Giống, chọn Cây quả.'), the('Chọn cây rồi trồng trên cỏ. Hái xong cây lại ra quả.', '.luoi button:not(.khoa)')] },
         // Phố mở từ cấp 1 nên đợi học xong gieo, hái, bán, lái xe. Chưa có Nấu ăn thì chỉ dẫn đi dạo, không nhắc bán món
         pho: { ten: 'Ra phố', pho: 1, khi: () => daXem('gieo') && daXem('ban') && daXem('xe'), buoc: [
@@ -37,12 +37,12 @@ export function taoHuongDan(X) {
         xe: { ten: 'Lái máy cày', khi: () => daXem('gieo') && daXem('ban'), buoc: [
             { chu: 'Đi tới ruộng mới lái được máy cày.', den: () => X.oGan(null), xong: () => X.oRuong() },
             { chu: 'Bấm Xe để lên máy cày.', den: () => X.nXe, xong: () => X.xeBat(), lui: () => !X.oRuong() },
-            { doc: 1, chu: 'Giữ nút to, xe làm 9 ô một lượt. Bấm Xe lần nữa để xuống.', den: () => X.nLam, xong: () => !X.xeBat() }] },
+            { doc: 1, chu: 'Giữ nút to, xe làm 4 ô một lượt. Bấm Xe lần nữa để xuống.', den: () => X.nLam, xong: () => !X.xeBat() }] },
         ao: { ten: 'Ao cá', buoc: [gio, tab(0, 2, 'Vào Giống, chọn Ao cá.'), the('Mua ao đặt xuống rồi thả cá giống. Cá lớn thì vớt.', '.trong .muc.xanh,.luoi button')] },
         // Bài có cham: không tự hiện, đợi lần đầu người chơi tự vào đúng tiệm đó
         quanao: { ten: 'Tiệm quần áo', pho: 1, cham: () => tieuDe() === 'Tiệm quần áo', buoc: [raPho('Bấm Ra phố để tới tiệm quần áo.'), tiem('quanao', 'Tiệm quần áo', 'Chạm vào tiệm Quần áo.'), the('Thích món nào thì chọn rồi bấm Mua.', '.xem-hang .muc', () => (t.nv.co || []).length > S.co0)] },
-        phanbon: { ten: 'Phân bón', bo: () => daXem('nangcap'), buoc: [gio, tab(4, null, 'Vào Cửa hàng.'), the('Mua phân bón, bón cho cây đã tưới thì cây mau lớn.', '.luoi button')] },
-        nangcap: { ten: 'Nâng cấp dụng cụ', buoc: [gio, tab(4, null, 'Vào Cửa hàng.'), the('Nâng cấp một lần là dùng mãi, làm việc nhanh hơn.', '.luoi button:nth-child(2)')] },
+        phanbon: { ten: 'Phân bón', bo: () => daXem('nangcap'), buoc: [gio, tab(2, null, 'Vào Cửa hàng.'), the('Mua phân bón, bón cho cây đã tưới thì cây mau lớn.', '.luoi button')] },
+        nangcap: { ten: 'Nâng cấp dụng cụ', buoc: [gio, tab(2, null, 'Vào Cửa hàng.'), the('Nâng cấp một lần là dùng mãi, làm việc nhanh hơn.', '.luoi button:nth-child(2)')] },
         pet: { ten: 'Thú cưng', pho: 1, buoc: [raPho('Bấm Ra phố đón thú cưng.'), tiem('thucung', 'Tiệm thú cưng', 'Chạm vào tiệm Thú cưng.'), the('Chọn bạn nhỏ bạn thích rồi bấm Mua.', '.xem-hang .muc', () => (t.nv.co || []).length > S.co0)] },
         casino: { ten: 'Casino', pho: 1, cham: () => X.dangTro(), buoc: [raPho('Bấm Ra phố để tới Casino.'), { chu: 'Chạm vào Casino để chơi cùng cả nhà.', den: () => X.tiem('trochoi'), xong: () => X.dangTro(), lui: () => !X.oCho() }, { doc: 1, tro: 1, chu: 'Chọn một trò để chơi. Không đặt cược nên không mất xu, thiếu người thì có máy chơi cùng.', den: () => document.querySelector('#tro-choi .tc-the'), xong: () => !X.dangTro() || !document.querySelector('#tro-choi .tc-the') }] },
     }

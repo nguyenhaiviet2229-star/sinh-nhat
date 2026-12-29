@@ -10,7 +10,7 @@ export const MO = {
     pho: { ten: 'Ra phố, tiệm nông sản', ta: 'Đi dạo khu phố, xem các tiệm, gặp bạn bè', bt: '🏪', cap: 1 },
     voi: { ten: 'Vòi tưới tự động', ta: 'Ruộng tự tưới, khỏi phải tưới tay', bt: '💧', cap: 5 },
     trangtri: { ten: 'Trang trí, xây dựng', ta: 'Rào, đèn, hoa, nhà, đặt đâu tuỳ bạn', bt: '🪴', cap: 6 },
-    xe: { ten: 'Máy cày', ta: 'Làm 9 ô ruộng một lượt', bt: '🚜', cap: 1 },
+    xe: { ten: 'Máy cày', ta: 'Làm 4 ô ruộng một lượt', bt: '🚜', cap: 1 },
     ao: { ten: 'Ao cá', ta: 'Thả cá giống, cho ăn, lớn thì vớt', bt: '🐟', cap: 7 },
     quanao: { ten: 'Tiệm quần áo', ta: 'Tiệm ở phố, mua đồ mới cho nhân vật', bt: '👗', cap: 1 },
     phanbon: { ten: 'Phân bón', ta: 'Mua ở Cửa hàng, bón cho cây mau lớn', bt: '💩', cap: 8 },

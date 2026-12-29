@@ -97,7 +97,7 @@ body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellips
 
 /* Giỏ đồ gọn: menu lớn chia đều một hàng, mục con là nút nhỏ, thẻ đồ nhỏ lại */
 .tam{width:min(440px,100%);max-height:min(82vh,640px);padding:7px}.giay2{padding:11px}.dau{margin-bottom:8px}.dau .dong{min-height:40px}
-#bang:has(.tabs:not([hidden])) .tam{height:min(78vh,560px);height:min(78dvh,560px);max-height:none}#bang .trong{flex:1 1 auto;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--phan) transparent}#bang:has(.tabs:not([hidden])) .trong{scrollbar-gutter:stable}@media (max-height:520px){#bang:has(.tabs:not([hidden])) .tam{height:calc(100vh - 20px);height:calc(100dvh - 20px)}}
+#bang.co-trang .tam{height:min(78vh,560px);height:min(78dvh,560px);max-height:none}#bang .trong{flex:1 1 auto;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--phan) transparent}#bang.co-trang .trong{scrollbar-gutter:stable}@media (max-height:520px){#bang.co-trang .tam{height:calc(100vh - 20px);height:calc(100dvh - 20px)}}
 .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;margin:0 0 8px;padding:0;overflow:visible}.tabs button{min-width:0;min-height:48px;padding:4px 0;font-size:11.5px;letter-spacing:-.2px}.tabs button span{font-size:19px}
 .tabcon{display:grid;grid-template-columns:repeat(4,auto);gap:5px;margin:0 0 9px;flex:none}.tabcon:has(:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}.tabcon button{min-height:36px;padding:4px 5px;border:0;border-radius:18px;background:#fff;color:var(--man);font-size:12.5px;white-space:nowrap}.tabcon button span{margin-right:4px}.tabcon button.chon{background:#d6e7c5;box-shadow:inset 0 0 0 2px #8fb574}
 .luoi{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}.luoi button{position:relative;padding:5px 3px;border-width:2px;border-radius:13px;font-size:12.5px;line-height:1.25}.luoi button img{width:48px;height:48px;padding:3px;box-sizing:border-box}.luoi small{font-size:11.5px;line-height:1.25}.bt{height:44px;font-size:30px}
@@ -128,7 +128,7 @@ body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellips
 /* Nút Ra chợ, Về trại và khu chợ */
 .game #hud .nut-tron,.game #zoom .nut-tron{position:relative;width:54px;height:62px;padding:0;border:0;border-radius:18px;background:none;box-shadow:none;color:#fff;font:700 11.5px/1 'Be Vietnam Pro',sans-serif;text-shadow:none}.nut-tron span{display:grid;place-items:center;width:54px;height:54px;border-radius:50%}.nut-tron svg{display:block;width:33px;height:33px}.nut-tron b{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:4px 8px;border:1.5px solid #fff3ea;border-radius:12px;background:var(--hong);white-space:nowrap}
 .game #hud #ve-trai{position:absolute;display:none;left:14px;top:58px}.game #hud.o-cho #ve-trai{display:block}
-.o-cho #don,.o-cho #n-nv,.o-cho #sao-cap,.o-cho #xp,.o-cho #mon,.o-cho #cu,.o-cho #zoom,.o-cho #dongho,.o-cho #vi p+p,.o-cho #buoi{display:none!important}.o-cho #thanh:before{content:'Phố Cà Chua';font-weight:700;font-size:16px;color:var(--man);align-self:center;margin-right:auto}.game .o-cho #vi{right:12px}
+.o-cho #don,.o-cho #n-nv,.o-cho #sao-cap,.o-cho #xp,.o-cho #mon,.o-cho #cu,.o-cho #zoom>:not(#z-kho),.o-cho #dongho,.o-cho #vi p+p,.o-cho #buoi{display:none!important}.o-cho #thanh:before{content:'Phố Cà Chua';font-weight:700;font-size:16px;color:var(--man);align-self:center;margin-right:auto}.game .o-cho #vi{right:12px}
 #cho-bien{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none}
 #man-cho{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#f7dfe0;color:var(--man);font:700 20px/1.3 'Be Vietnam Pro',sans-serif}
 .nhomcon.bon{grid-template-columns:repeat(4,minmax(0,1fr))}.xem-hang{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;margin:0 0 9px;padding:8px;border-radius:16px;background:#fff}.xem-hang img{display:block;width:112px;height:112px;border-radius:13px;background:#ffe3e4;object-fit:cover}.xem-hang div{min-width:0;display:grid;gap:3px}.xem-hang b{font-size:16px}.xem-hang small{font-size:13px;font-weight:500;color:#8a5a6a}.xem-hang .muc{margin-top:5px}
@@ -171,3 +171,12 @@ body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellips
 @media (max-width:389px){.mh-het span{display:block}.game .mh-dau .mh-het{font-size:11.5px}}
 @media (orientation:landscape) and (max-height:520px){.game #menu-hat{left:246px;margin:0}}
 @media (hover:hover) and (pointer:fine){.game #menu-hat{left:8px;margin:0 auto}}
+
+/* Kho, Nấu ăn, Ra phố cùng một hàng, giỏ đồ ở hàng dưới. Mở đơn hàng trên máy hẹp thì xếp 2 x 2 để không nằm dưới đơn */
+.game #zoom{display:grid;grid-template-columns:repeat(3,54px);gap:6px 7px;top:156px}.game #zoom #z-cn{order:9}
+.game #zoom .nut-tron b{padding:4px 6px}#z-bep i{position:absolute;right:-3px;top:-3px;min-width:21px;height:21px;box-sizing:border-box;padding:0 5px;border:2px solid #fff;border-radius:11px;background:#3f7d2b;color:#fff;font:700 12px/17px 'Be Vietnam Pro',sans-serif;text-align:center}#z-bep i[hidden]{display:none}
+@media (max-width:399px){.game #zoom{left:8px;column-gap:3px}.game #zoom .nut-tron b{padding:4px 5px}}
+@media (max-width:389px){.game .don-mo #zoom{grid-template-columns:repeat(2,54px)}}
+@media (max-width:345px){.game #don .than-don{width:190px;justify-self:end}}
+@media (orientation:landscape) and (max-height:520px){.game #zoom,.game .don-mo #zoom{left:102px;top:58px;grid-template-columns:repeat(4,54px);column-gap:4px}}
+.game .o-cho #zoom{left:75px;top:58px}
