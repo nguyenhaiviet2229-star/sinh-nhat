@@ -20,7 +20,7 @@ export const NUOI = { ga: { ten: 'Gà', bt: '🐔', sp: 'trung', giaCon: 40, max
 export const NGAY_PHUT = 10; for (const d of Object.values(NUOI)) d.phut = d.ngay * NGAY_PHUT
 export const CAP_CUOI = 50, canXp = n => Math.round(30 * n ** 1.4), TUOI_BOT = 0.35, KHOA = 'nt3d'
 export const NV0 = { kieuToc: 'ngan', mauToc: '#6b3518', mat: '#4a7a3a', da: 0, doMac: 'yem', mauDo: '#3565b8', mauAo: '#e8553a', kieuMu: 'rom', mauMu: '#d23a22', gang: true }
-export const moi = () => ({ pb: 3, xu: 60, xp: 0, cap: 1, o: { 0: {}, 1: {}, 2: {}, 3: {} }, dat: [[0, 2], [1, 2], [0, 3], [1, 3]], khoDo: {}, khoO: [], qua: {}, don: null, soDon: 0, hat: 'carot', gio: 0.06, coNv: false, nv: { ...NV0 }, tieng: true, nhe: false, nuoi: {}, tt: [{ k: 'c_tao', x: 7.15, z: -7.35, g: 0, q: 0 }], x: -1.2, z: -3 })
+export const moi = () => ({ pb: 3, xu: 60, xp: 0, cap: 1, o: { 0: {}, 1: {}, 2: {}, 3: {} }, dat: [[0, 2], [1, 2], [0, 3], [1, 3]], khoDo: {}, khoO: [], qua: {}, don: null, soDon: 0, hat: 'carot', gio: 0.06, ngay: 1, coNv: false, nv: { ...NV0 }, tieng: true, nhe: false, nuoi: {}, tt: [{ k: 'c_tao', x: 7.15, z: -7.35, g: 0, q: 0 }], x: -1.2, z: -3 })
 export const so = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : Math.floor(n).toLocaleString('vi-VN')
 export const phutChu = p => p < 1 ? Math.ceil(p * 60) + ' giây' : p < 60 ? (p % 1 && p < 10 ? p.toFixed(1).replace('.', ',') : Math.ceil(p)) + ' phút' : Math.floor(p / 60) + ' giờ' + (p % 60 >= 1 ? ' ' + Math.floor(p % 60) + ' phút' : '')
 export const TEN_GAME = 'Nông Trại Thị Cà'
@@ -34,8 +34,8 @@ export const CA = {
     caro: { ten: 'Cá rô', bt: '🐟', giong: 4, phut: 3, ban: 10, xp: 3, cap: 1, mau: '#8fa3a8' }, catre: { ten: 'Cá trê', bt: '🐡', giong: 9, phut: 6, ban: 22, xp: 5, cap: 2, mau: '#6b5a4a' }, cachep: { ten: 'Cá chép', bt: '🐠', giong: 18, phut: 12, ban: 45, xp: 9, cap: 4, mau: '#ff7a2a' },
     cahoi: { ten: 'Cá hồi', bt: '🍣', giong: 45, phut: 30, ban: 110, xp: 16, cap: 8, mau: '#f08a78' }, cavang: { ten: 'Cá vàng', bt: '✨', giong: 170, phut: 90, ban: 400, xp: 45, cap: 15, mau: '#ffc928' },
 }
-// Đơn hàng: đổi sau mỗi 5 phút, càng lên cấp càng khó và trả càng hậu
-export const DON = { phut: 5, bac: [{ ten: 'đồng', bt: '🥉', tu: 1, nhan: 1.5 }, { ten: 'bạc', bt: '🥈', tu: 8, nhan: 1.8 }, { ten: 'vàng', bt: '🥇', tu: 20, nhan: 2.2 }] }
+// Đơn hàng: tồn tại đúng một ngày trong game, càng lên cấp càng khó và trả càng hậu
+export const DON = { phut: NGAY_PHUT, bac: [{ ten: 'đồng', bt: '🥉', tu: 1, nhan: 1.5 }, { ten: 'bạc', bt: '🥈', tu: 8, nhan: 1.8 }, { ten: 'vàng', bt: '🥇', tu: 20, nhan: 2.2 }] }
 export const CB = {
     nuoctao: { ten: 'Nước táo', bt: '🧃', can: { tao: 3 }, phut: 2, ban: 65, xp: 8, cap: 2 }, banhmi: { ten: 'Bánh mì', bt: '🍞', can: { luami: 3 }, phut: 3, ban: 230, xp: 18, cap: 3 },
     nuoccam: { ten: 'Nước cam', bt: '🍊', can: { cam: 3 }, phut: 3, ban: 105, xp: 11, cap: 3 }, trungchien: { ten: 'Trứng chiên hành', bt: '🍳', can: { trung: 3, hanhtay: 1 }, phut: 3, ban: 150, xp: 14, cap: 3 },
@@ -65,7 +65,9 @@ export const NANG = {
 export const giaNang = (k, bac) => Math.round(NANG[k].gia * 2.4 ** bac / 10) * 10
 export const PET = { cho: { ten: 'Chó con', bt: '🐶', gia: 600, cap: 4 }, meo: { ten: 'Mèo con', bt: '🐱', gia: 600, cap: 4 } }
 export const PHAN = { gia: 30, goi: 5 }
-export const VIEC = { thu: ['Thu hoạch', 20, 12], gieo: ['Gieo hạt', 20, 12], tuoi: ['Tưới cây', 15, 10], nhat: ['Nhặt đồ của vật nuôi', 8, 4], cau: ['Vớt cá nuôi', 6, 5], don: ['Giao đơn hàng', 2, 1], bep: ['Nấu xong món ăn', 2, 2] }
+export const VIEC = { thu: 'Thu hoạch', gieo: 'Gieo hạt', tuoi: 'Tưới cây', nhat: 'Nhặt đồ của vật nuôi', cau: 'Vớt cá nuôi', don: 'Giao đơn hàng', bep: 'Nấu xong món ăn' }
+// Một ngày 10 phút chia đều ba buổi
+export const BUOI = ['Sáng', 'Trưa', 'Tối'], buoi = gio => Math.min(2, Math.floor(gio * 3))
 export const QUA_NGAY = [50, 80, 120, 160, 220, 300, 500]
 export const DANH = [
     ['thu', 50, 'Tay hái mới', 100], ['thu', 500, 'Thợ gặt', 800], ['thu', 5000, 'Vua mùa màng', 6000], ['tuoi', 100, 'Bạn của cây', 200], ['tuoi', 1000, 'Thần mưa', 2000], ['nhat', 40, 'Người chăn nuôi', 300], ['nhat', 400, 'Chủ trại lớn', 2500],

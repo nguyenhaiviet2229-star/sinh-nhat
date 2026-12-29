@@ -57,7 +57,7 @@ export function taoTheGioi() {
     /* Đom đóm */
     const nd = 40, gd2 = new T.BufferGeometry(), pd = new Float32Array(nd * 3); gd2.setAttribute('position', new T.BufferAttribute(pd, 3)); const dom = new T.Points(gd2, new T.PointsMaterial({ map: hinhQuang(), color: '#d8ff6a', size: 0.3, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); dom.frustumCulled = false; s.add(dom)
     /* Đổi giờ: 0 đến 1 là một ngày đêm */
-    const MOC = [[0, 'sang'], [0.52, 'sang'], [0.62, 'chieu'], [0.67, 'chieu'], [0.75, 'dem'], [0.93, 'dem'], [1, 'sang']], tron = (k, a, b, p, dich) => dich.copy(M.set(GIO[a][k])).lerp(M2.set(GIO[b][k]), p)
+    const MOC = [[0, 'som'], [0.27, 'som'], [0.37, 'sang'], [0.57, 'sang'], [0.64, 'chieu'], [0.7, 'dem'], [0.95, 'dem'], [1, 'som']], tron = (k, a, b, p, dich) => dich.copy(M.set(GIO[a][k])).lerp(M2.set(GIO[b][k]), p)
     let toi = 0; function datGio(t, tam, dt, g, cam, soi = 0) {
         let i = 0; while (i < MOC.length - 2 && t >= MOC[i + 1][0]) i++; const a = MOC[i][1], b = MOC[i + 1][1], p = a === b ? 0 : (t - MOC[i][0]) / (MOC[i + 1][0] - MOC[i][0]), so = k => GIO[a][k] + (GIO[b][k] - GIO[a][k]) * p; toi = (a === 'dem' ? 1 - p : 0) + (b === 'dem' ? p : 0)
         tron('tren', a, b, p, uT.a.value); tron('giua', a, b, p, uT.b.value); tron('chan', a, b, p, uT.c.value); tron('may', a, b, p, mMay.color); mMay.opacity = 0.95 - toi * 0.25; tron('nui', a, b, p, mNui.color); mNui.emissive.copy(mNui.color).multiplyScalar(0.3); tron('suong', a, b, p, s.fog.color); tron('nang', a, b, p, nang.color); nang.intensity = so('manh') + toi * 0.75; tron('troi', a, b, p, hemi.color); tron('dat', a, b, p, hemi.groundColor); hemi.intensity = so('phu') * 1.08 + toi * 1.0
