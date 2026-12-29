@@ -19,7 +19,7 @@ export function taoChucNang(X) {
     /* Đếm việc, việc trong ngày, thành tích */
     function dem(k, n = 1) {
         t.tk[k] = (t.tk[k] || 0) + n; luu()
-        DANH.forEach(([m, can, ten, xu], i) => { if (m === k && t.tk[k] >= can && !t.danh.includes(i)) { t.danh.push(i); t.xu += xu; tin(`Danh hiệu mới: ${ten}! Thưởng ${so(xu)} xu`, 4); reo() } })
+        DANH.forEach(([m, can, ten, xu], i) => { if (m === k && t.tk[k] >= can && !t.danh.includes(i)) { t.danh.push(i); t.xu += xu; reo() } })
     }
     function kiemNgay() {
         const n = ngay()
@@ -42,10 +42,10 @@ export function taoChucNang(X) {
     }
     function thuO(i) { t.khoO.push(t.o[i]?.k ? t.o[i] : null); delete t.o[i]; t.dat[i] = null; xongDat() }
     function doiO(i, o) { t.dat[i] = o; xongDat() }
-    function muaVoi(o) { const g = GIA_VOI; if (t.voi.mo) return; if (t.xu < g) return tin(`Cần ${so(g)} xu, bạn chưa đủ`); t.xu -= g; t.voi.mo = 1; reo(); tin('Cả ruộng đã có vòi tưới tự động'); lai(() => moDat(o)) }
+    function muaVoi(o) { const g = GIA_VOI; if (t.voi.mo) return; if (t.xu < g) return tin(`Cần ${so(g)} xu, bạn chưa đủ`); t.xu -= g; t.voi.mo = 1; reo(); lai(() => moDat(o)) }
     function moDat(o) {
         const gia = giaDat(1) ? so(giaDat(1)) + ' xu' : 'lấy từ kho'
-        moBang('Mở rộng đất', doan(o ? 'Mở ruộng ngay chỗ vừa chạm:' : 'Chạm vào chỗ cỏ trống nào cũng mở được ruộng ở đó, hoặc bấm nút này rồi chọn chỗ đặt:'), nut(`Mua 1 ô đất: ${gia}`, 'muc xanh', () => { if (!o) return X.vaoXay('dat'); if (muaDat([o])) { reo(); tin('Đã đặt 1 ô ruộng, gieo hạt thôi'); dongBang() } }), doan(`Bạn có ${soDat()}/${toiDaDat()} ô đất${t.khoO.length ? `, ${t.khoO.length} ô đang ở trong kho` : ''}. Mỗi cấp được thêm ${DAT.moiCap} ô.`), t.voi.mo ? doan('Cả ruộng đã có vòi tưới tự động.') : nut(`Lắp vòi tưới tự động ${so(GIA_VOI)} xu`, 'muc', () => muaVoi(o)))
+        moBang('Mở rộng đất', doan(o ? 'Mở ruộng ngay chỗ vừa chạm:' : 'Chạm vào chỗ cỏ trống nào cũng mở được ruộng ở đó, hoặc bấm nút này rồi chọn chỗ đặt:'), nut(`Mua 1 ô đất: ${gia}`, 'muc xanh', () => { if (!o) return X.vaoXay('dat'); if (muaDat([o])) { reo(); dongBang() } }), doan(`Bạn có ${soDat()}/${toiDaDat()} ô đất${t.khoO.length ? `, ${t.khoO.length} ô đang ở trong kho` : ''}. Mỗi cấp được thêm ${DAT.moiCap} ô.`), t.voi.mo ? doan('Cả ruộng đã có vòi tưới tự động.') : nut(`Lắp vòi tưới tự động ${so(GIA_VOI)} xu`, 'muc', () => muaVoi(o)))
     }
     /* Kho */
     function moKho(muc = 'nong') {
@@ -59,7 +59,7 @@ export function taoChucNang(X) {
 
     /* Xưởng nấu ăn */
     const soBep = () => 2 + bac('xuong')
-    function layMon() { let n = 0; for (const b of [...t.bep]) if (nay() >= b.xong) { t.bep.splice(t.bep.indexOf(b), 1); t.kho[b.k] = (t.kho[b.k] || 0) + 1; themXp(CB[b.k].xp); dem('bep'); n++ } if (n) { tin(`Lấy ${n} món vừa nấu, đã cất vào kho`); not(784, 0.12, 0, 'triangle', 0.13, 1047) } return n }
+    function layMon() { let n = 0; for (const b of [...t.bep]) if (nay() >= b.xong) { t.bep.splice(t.bep.indexOf(b), 1); t.kho[b.k] = (t.kho[b.k] || 0) + 1; themXp(CB[b.k].xp); dem('bep'); n++ } if (n) { not(784, 0.12, 0, 'triangle', 0.13, 1047) } return n }
     function nau(k) { const d = CB[k]; if (t.cap < d.cap) return tin(`${d.ten} mở ở cấp ${d.cap}`); if (t.bep.length >= soBep()) return tin('Hết bếp trống rồi, chờ món đang nấu xong nhé'); const thieu = Object.entries(d.can).find(([m, n]) => (t.kho[m] || 0) < n); if (thieu) return tin(`Kho thiếu ${tenMon(thieu[0]).toLowerCase()}. Nhớ bật "cất vào kho"`, 3); for (const [m, n] of Object.entries(d.can)) if (!(t.kho[m] -= n)) delete t.kho[m]; t.bep.push({ k, xong: nay() + d.phut * 6e4 }); not(300, 0.2, 0, 'triangle', 0.12, 500); lai(() => moXuong(k)) }
     /* Bấm biểu tượng để chọn món, bên dưới hiện nguyên liệu và nút nấu */
     let nhomBep = 'nuoc', monChon = null; const nhomCua = k => Object.keys(NHOM_BEP).find(n => NHOM_BEP[n].mon.includes(k))
@@ -78,10 +78,10 @@ export function taoChucNang(X) {
     function moCho() {
         const oCho = X.oCho(); phienMo = phien(); gioCho = h('b', 'gio-cho', conCho())
         const ds = [...dsCho()].sort((a, b) => CB[a].cap - CB[b].cap), thua = k => Math.max(0, (t.kho[k] || 0) - X.canDon(k)), tong = ds.reduce((a, k) => a + thua(k) * giaCho(k), 0)
-        moBang('Chợ nông sản', h('p', '', `Phiên này chợ mua ${ds.length} món. Đổi món sau `, gioCho), h('div', 'luoi ba', ...ds.map(k => { const n = t.kho[k] || 0, b = the(bieu(CB[k].bt), CB[k].ten, `${so(giaCho(k))} xu`, n ? oCho ? `Có ${n}, bấm để bán` : `Có ${n}` : t.cap < CB[k].cap ? `Nấu được ở cấp ${CB[k].cap}` : 'Chưa có, đi nấu'); b.className = n ? 'co' : t.cap < CB[k].cap ? 'khoa' : ''; b.onclick = () => { if (!n) return moXuong(k); if (!oCho) return tin('Ra chợ mới bán được nhé'); const g = banCho(k); tin(`Bán 1 ${CB[k].ten.toLowerCase()} được ${so(g)} xu`); lai(moCho) }; return b })), ...(!oCho ? [nut('Ra chợ bán', 'muc xanh', X.raCho)] : tong ? [nut(`Bán hết được ${so(tong)} xu, chừa đồ của đơn hàng`, 'muc xanh', () => { let g = 0; for (const k of ds) g += banCho(k, thua(k)); reo(); tin(`Bán ở chợ được ${so(g)} xu`); lai(moCho) })] : []))
+        moBang('Chợ nông sản', h('p', '', `Phiên này chợ mua ${ds.length} món. Đổi món sau `, gioCho), h('div', 'luoi ba', ...ds.map(k => { const n = t.kho[k] || 0, b = the(bieu(CB[k].bt), CB[k].ten, `${so(giaCho(k))} xu`, n ? oCho ? `Có ${n}, bấm để bán` : `Có ${n}` : t.cap < CB[k].cap ? `Nấu được ở cấp ${CB[k].cap}` : 'Chưa có, đi nấu'); b.className = n ? 'co' : t.cap < CB[k].cap ? 'khoa' : ''; b.onclick = () => { if (!n) return moXuong(k); if (!oCho) return tin('Ra chợ mới bán được nhé'); const g = banCho(k); lai(moCho) }; return b })), ...(!oCho ? [nut('Ra chợ bán', 'muc xanh', X.raCho)] : tong ? [nut(`Bán hết được ${so(tong)} xu, chừa đồ của đơn hàng`, 'muc xanh', () => { let g = 0; for (const k of ds) g += banCho(k, thua(k)); reo(); lai(moCho) })] : []))
     }
     /* Chuồng và mua vật nuôi */
-    function muaCon(k) { const d = NUOI[k], ten = d.ten.toLowerCase(); if (!daDat('ch_' + k)) return vaoXay('ch_' + k); if (t.dan[k] >= d.max) return tin(`Chuồng chỉ nuôi được ${d.max} con ${ten}`); if (t.xu < d.giaCon) return tin(`Cần ${so(d.giaCon)} xu, bạn chưa đủ`); t.xu -= d.giaCon; t.dan[k] = (t.dan[k] || 0) + 1; W.datDan(t.dan); tin(`Có thêm 1 con ${ten} ${d.bt}`); reo(); lai(moNuoi) }
+    function muaCon(k) { const d = NUOI[k], ten = d.ten.toLowerCase(); if (!daDat('ch_' + k)) return vaoXay('ch_' + k); if (t.dan[k] >= d.max) return tin(`Chuồng chỉ nuôi được ${d.max} con ${ten}`); if (t.xu < d.giaCon) return tin(`Cần ${so(d.giaCon)} xu, bạn chưa đủ`); t.xu -= d.giaCon; t.dan[k] = (t.dan[k] || 0) + 1; W.datDan(t.dan); reo(); lai(moNuoi) }
     function moNuoi() { moBang('Vật nuôi', doan(`Mỗi loài ở một chuồng riêng, đặt đâu cũng được. Có chuồng rồi mua con về, cho ăn ở máng và chờ đủ ngày trong game (1 ngày là ${DON.phut} phút).`), h('div', 'luoi', ...Object.entries(NUOI).sort((a, b) => a[1].cap - b[1].cap).map(([k, d]) => { const khoa = t.cap < d.cap, co = daDat('ch_' + k), b = the(bieu(d.bt), co ? `${d.ten} ${t.dan[k] || 0}/${d.max}` : d.ten, khoa ? `Mở ở cấp ${d.cap}` : !co ? coDo('ch_' + k) ? 'Lấy chuồng từ kho' : `Mua chuồng ${so(d.giaChuong)} xu` : t.dan[k] >= d.max ? 'Đã đủ đàn' : `Mua 1 con ${so(d.giaCon)} xu`, `Nuôi ${d.ngay} ngày, cho ${QUA[d.sp].ten.toLowerCase()}${d.sp2 ? ' và ' + QUA[d.sp2].ten.toLowerCase() : ''}`); if (khoa) b.className = 'khoa'; b.onclick = () => muaCon(k); return b }))) }
     /* Nâng cấp, phân bón, thú cưng */
     function moTiem() {
@@ -97,10 +97,10 @@ export function taoChucNang(X) {
     /* Ao cá */
     const oAo = (x, z) => Math.hypot(x - AO[0], z - AO[1]) < AO[2] + 0.75, choAo = () => CHO_AO + 4 * bac('ao'), caLon = q => nay() >= q.xong, dongCa = {}
     const viecAo = () => t.ao.some(caLon) ? 'votca' : t.ao.some(q => !q.an) ? 'choca' : 'nuoica'
-    const nhacAo = () => { const v = viecAo(); if (v === 'votca') return `${t.ao.filter(caLon).length} con cá lớn rồi, bấm Vớt`; if (v === 'choca') return `Cho cá ăn ${t.ao.filter(q => !q.an).length * AN_CA} xu, cá mau lớn hơn`; return t.ao.length ? `Ao có ${t.ao.length}/${choAo()} con, con sớm nhất lớn sau ${phutChu((Math.min(...t.ao.map(q => q.xong)) - nay()) / 6e4)}` : 'Ao đang trống, thả cá giống vào nuôi nhé' }
+    const nhacAo = () => { const v = viecAo(); return v === 'votca' || !t.ao.length ? '' : v === 'choca' ? `Cho cá ăn ${t.ao.filter(q => !q.an).length * AN_CA} xu` : `Cá ${phutChu(Math.max(0, Math.min(...t.ao.map(q => q.xong)) - nay()) / 6e4).replace(' giây', 's')}` }
     function lamAo(v) {
         const toe = n => bat(AO[0], 0.2, AO[1], n, ['#c9efff', '#fff', '#6cc8f5'], { r: 0.06, cao: 4, xa: 2 })
-        if (v === 'votca') { const ds = t.ao.filter(caLon); if (!ds.length) return; t.ao = t.ao.filter(q => !caLon(q)); toe(24); ds.forEach((q, i) => nhan(q.k, toi.x + (i % 3 - 1) * 0.6, 1.4 + Math.floor(i / 3) * 0.35, toi.z)); dem('cau', ds.length); not(660, 0.1, 0, 'triangle', 0.14, 990); tin(`Vớt được ${ds.length} con cá`); hienSo(); luu() }
+        if (v === 'votca') { const ds = t.ao.filter(caLon); if (!ds.length) return; t.ao = t.ao.filter(q => !caLon(q)); toe(24); ds.forEach((q, i) => nhan(q.k, toi.x + (i % 3 - 1) * 0.6, 1.4 + Math.floor(i / 3) * 0.35, toi.z)); dem('cau', ds.length); not(660, 0.1, 0, 'triangle', 0.14, 990); hienSo(); luu() }
         else if (v === 'choca') { const ds = t.ao.filter(q => !q.an && !caLon(q)), g = ds.length * AN_CA; if (t.xu < g) return tin(`Thức ăn cho cá giá ${g} xu, bạn chưa đủ`); t.xu -= g; for (const q of ds) { q.an = 1; q.xong -= (q.xong - nay()) * TUOI_BOT } toe(12); not(420, 0.09, 0, 'triangle', 0.14, 560); hienSo(); luu() }
         else moAo()
     }
@@ -109,13 +109,13 @@ export function taoChucNang(X) {
     function veCa(g) { const so1 = {}; t.ao.forEach((q, i) => { if (!CA[q.k] || AO[0] > 900) return; const b = dongCa[q.k] ??= batch(s, dongGoi(ca(CA[q.k].mau)), CHO_AO + 4 * NANG.ao.max, { bong: false, dong: true }), lon = Math.min(1, Math.max(0, (nay() - q.t0) / (q.xong - q.t0))), r = 0.55 + (i * 0.37 % 1) * 1.25, a = i * 2.4 + g * (0.22 + (i % 3) * 0.07); datCho(b, so1[q.k] ??= 0, AO[0] + Math.sin(a) * r, 0.1 + (lon >= 1 ? Math.max(0, Math.sin(g * 1.7 + i)) * 0.12 : 0), AO[1] + Math.cos(a) * r, a + Math.PI / 2 + Math.sin(g * 6 + i) * 0.12, 0.7 + lon * 0.75); so1[q.k]++ }); for (const k in dongCa) xongCho(dongCa[k], so1[k] || 0) }
     /* Cầu vồng sau mưa */
     let cauVong = 0; const cv = nhom(); ['#ff5a4a', '#ff9a3a', '#ffe14d', '#6ed44a', '#4aa8ff', '#9a6af0'].forEach((m, i) => { const o = new T.Mesh(new T.TorusGeometry(46 - i * 1.5, 0.78, 5, 40, Math.PI), new T.MeshBasicMaterial({ color: m, transparent: true, opacity: 0, depthWrite: false, fog: false })); cv.add(o) }); cv.position.set(4, -4, -85); cv.visible = false; s.add(cv)
-    const hienCauVong = () => { if (W.toi > 0.4) return; cauVong = 60; tin('Cầu vồng kìa! Một phút này được gấp đôi điểm', 3); reo() }
+    const hienCauVong = () => { if (W.toi > 0.4) return; cauVong = 60; reo() }
     /* Mỗi khung hình */
     let cho1 = 0, choNgay = 0
     function chay(dt, g) {
         veCa(g)
         if (cauVong > 0) cauVong -= dt; const sang = Math.min(1, cauVong / 5) * 0.42; cv.visible = sang > 0; if (cv.visible) for (const o of cv.children) o.material.opacity = sang
-        if (pet) { theoChu(pet, pp, toi, dt, g, X.oCho() ? 0.05 : 0); if (X.choi() && (choXu -= dt) < 0) { choXu = 90 + Math.random() * 60; const n = 5 + NGAU(6 + t.cap * 2); t.xu += n; pp.mung = 2; chuBay(pp.x, 0.9, pp.z, `+${n} xu`); hienSo(); luu() } }
+        if (pet) { theoChu(pet, pp, toi, dt, g, X.oCho() ? 0.05 : 0); if (X.choi() && (choXu -= dt) < 0) { choXu = 90 + Math.random() * 60; const n = 5 + NGAU(6 + t.cap * 2); t.xu += n; pp.mung = 2; hienSo(); luu() } }
         if ((choNgay -= dt) < 0) { choNgay = 30; kiemNgay() }
         if ((cho1 -= dt) < 0) { cho1 = 1; nhipCho(); if (t.voi.mo) for (let j = 0; j < t.dat.length; j++) { const o = t.o[j]; if (o?.k && !o.tuoi && !chin(o)) { o.tuoi = 1; o.t0 -= (o.t0 + o.dai - nay()) * TUOI_BOT; const [x, z] = tamO(j); if (Math.hypot(x - toi.x, z - toi.z) < 12) bat(x, 0.8, z, 3, ['#9fe0ff', '#fff'], { r: 0.05, cao: 1.8, song: 0.6 }); veLai(); luu() } } }
     }

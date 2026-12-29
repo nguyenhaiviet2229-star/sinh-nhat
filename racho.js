@@ -30,7 +30,7 @@ export function taoCho(X) {
     /* Đi và về */
     async function vao() {
         if (oCho || dangDi || !X.duocDi()) return; dangDi = true; const man = $('man-cho'); man.textContent = 'Đang ra chợ…'; man.hidden = false; await nghi(40)
-        try { await chuan(); traiCu = { x: toi.x, z: toi.z, g: toi.g }; oCho = true; Object.assign(toi, VAO, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.add('o-cho'); bienBay.hidden = false; not(523, 0.12, 0, 'triangle', 0.12, 784); if (!t.daCho) { t.daCho = 1; luu(); tin('Chạm vào một tiệm để vào xem hàng nhé', 4) } } catch (e) { console.error(e); tin('Chưa ra chợ được, thử lại nhé') } finally { man.hidden = true; dangDi = false }
+        try { await chuan(); traiCu = { x: toi.x, z: toi.z, g: toi.g }; oCho = true; Object.assign(toi, VAO, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.add('o-cho'); bienBay.hidden = false; not(523, 0.12, 0, 'triangle', 0.12, 784); if (!t.daCho) { t.daCho = 1; luu(); } } catch (e) { console.error(e); tin('Chưa ra chợ được, thử lại nhé') } finally { man.hidden = true; dangDi = false }
     }
     function ve() { if (!oCho || dangDi) return; oCho = false; Object.assign(toi, traiCu, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.remove('o-cho'); bienBay.hidden = true; X.dongBang(); not(784, 0.12, 0, 'triangle', 0.12, 523) }
     /* Mở tiệm */
@@ -42,14 +42,14 @@ export function taoCho(X) {
     const khungXem = (hinh, ten, dong, ...nutBam) => h('div', 'xem-hang', hinh, h('div', '', h('b', '', ten), h('small', '', dong), ...nutBam))
     function moThuCung() {
         const nv = t.nv, k = xemThu, d = PET[k], co = coDoMac(nv, 'pet', k), theo = nv.pet === k, dat = v => { nv.pet = v; X.doiNv(); X.dungPet(); luu(); moThuCung() }
-        moBang('Tiệm thú cưng', khungXem(anh(hinhThu(k)), d.ten, theo ? 'Đang đi cùng bạn' : co ? 'Đã là của bạn' : `Giá ${so(d.gia)} xu`, theo ? nut('Cho ở nhà', 'muc', () => dat('')) : co ? nut('Dắt theo', 'muc xanh', () => { dat(k); X.mungPet() }) : nut(`Mua ${so(d.gia)} xu`, 'muc xanh', () => { if (!tra(d.gia)) return; nv.co = [...(nv.co || []), 'pet:' + k]; tin(`${d.ten} về với bạn rồi!`, 3); dat(k); X.mungPet() })),
+        moBang('Tiệm thú cưng', khungXem(anh(hinhThu(k)), d.ten, theo ? 'Đang đi cùng bạn' : co ? 'Đã là của bạn' : `Giá ${so(d.gia)} xu`, theo ? nut('Cho ở nhà', 'muc', () => dat('')) : co ? nut('Dắt theo', 'muc xanh', () => { dat(k); X.mungPet() }) : nut(`Mua ${so(d.gia)} xu`, 'muc xanh', () => { if (!tra(d.gia)) return; nv.co = [...(nv.co || []), 'pet:' + k]; dat(k); X.mungPet() })),
             h('p', '', 'Thú cưng là của riêng bạn, đi theo và thỉnh thoảng nhặt được xu.'), h('div', 'luoi ba', ...Object.entries(PET).map(([q, p]) => the(anh(hinhThu(q)), p.ten, nv.pet === q ? 'Đi cùng bạn' : coDoMac(nv, 'pet', q) ? 'Đã có' : so(p.gia) + ' xu', q === k ? 'chon' : '', () => { xemThu = q; not(620, 0.07); moThuCung() }))))
     }
     const khoac = (nv, k, v) => ({ [k]: v, ...(k === 'kieuMu' ? { mauMu: MAU_MU[v] } : {}), ...MAU_HOP[v] }), GOC = { doMac: 'ca', kieuToc: 'dau', kieuMu: 'mu', kieuGiay: 'chan' }
     function moQuanAo(n = nhomDo) {
         nhomDo = n; const nv = t.nv, ds = Object.keys(DO_MUA[n]), v = xemDo[n] ??= ds[0], [, , ten] = NHOM[n], co = coDoMac(nv, n, v), mac = nv[n] === v, g = giaDo(n, v), soi = q => ({ ...nv, ...(n === 'kieuToc' ? { kieuMu: 'khong' } : {}), ...khoac(nv, n, q) }), dat = () => { Object.assign(nv, khoac(nv, n, v)); X.doiNv(); luu(); moQuanAo() }
         moBang('Tiệm quần áo', h('div', 'nhomcon bon', ...Object.entries(NHOM).map(([k, [bt, chu]]) => X.nutTab(bt, chu, k === n, () => { not(620, 0.07); moQuanAo(k) }))),
-            khungXem(anh(hinhNv(soi(v), GOC[n])), ten[v], mac ? 'Bạn đang mặc' : co ? 'Đã là của bạn' : `Giá ${so(g)} xu`, mac ? nut('Đổi màu', 'muc', X.moTao) : co ? nut('Mặc vào', 'muc xanh', dat) : nut(`Mua ${so(g)} xu`, 'muc xanh', () => { if (!tra(g)) return; nv.co = [...(nv.co || []), n + ':' + v]; tin(`${ten[v]} là của bạn rồi!`, 3); dat() })),
+            khungXem(anh(hinhNv(soi(v), GOC[n])), ten[v], mac ? 'Bạn đang mặc' : co ? 'Đã là của bạn' : `Giá ${so(g)} xu`, mac ? nut('Đổi màu', 'muc', X.moTao) : co ? nut('Mặc vào', 'muc xanh', dat) : nut(`Mua ${so(g)} xu`, 'muc xanh', () => { if (!tra(g)) return; nv.co = [...(nv.co || []), n + ':' + v]; dat() })),
             h('div', 'luoi ba', ...ds.map(q => the(anh(hinhNv(soi(q), GOC[n])), ten[q], nv[n] === q ? 'Đang mặc' : coDoMac(nv, n, q) ? 'Đã có' : so(giaDo(n, q)) + ' xu', q === v ? 'chon' : '', () => { xemDo[n] = q; not(620, 0.07); moQuanAo() }))), h('p', '', 'Mua rồi là của riêng bạn. Đồ có sẵn vẫn miễn phí.'), nut('Mở tủ đồ của bạn', 'muc', X.moTao))
     }
     /* Đi lại trong chợ */
