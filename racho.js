@@ -69,7 +69,7 @@ export function taoCho(X) {
     /* Máy quay thấp hơn ở trại để thấy cả mặt tiền; chui vào trong tiệm thì nâng lên khỏi mái */
     let caoNay = 3; function mayQuay(goc, zoom, dt, tam = toi) {
         const doc = cam.aspect < 1, xa = (doc ? 5.4 : 4.6) + zoom * 3.4, bx = tam.x + Math.sin(goc) * xa, bz = tam.z + Math.cos(goc) * xa; let cao = 2.7 + zoom * 2.3; for (const k in HOP) { const [a, tr, sa] = HOP[k], [u, v] = trongTiem(k, bx, bz); if (Math.abs(u) < a + 0.8 && v < tr + 0.8 && v > -sa - 0.8) cao = Math.max(cao, 6.2) }
-        caoNay = dt < 0 ? cao : caoNay + (cao - caoNay) * (1 - Math.exp(-5 * dt)); cam.position.set(bx, caoNay, bz); const tr = doc ? 2.6 : 3; cam.lookAt(cam.position.x - Math.sin(goc) * (xa + tr), doc ? 1.75 : 1.45, cam.position.z - Math.cos(goc) * (xa + tr))
+        caoNay = dt < 0 ? cao : caoNay + (cao - caoNay) * (1 - Math.exp(-3 * dt)); cam.position.set(bx, caoNay, bz); const tr = doc ? 2.6 : 3; cam.lookAt(cam.position.x - Math.sin(goc) * (xa + tr), doc ? 1.75 : 1.45, cam.position.z - Math.cos(goc) * (xa + tr))
     }
     function chay(dt, g) {
         if (!oCho) return; nang.target.position.set(toi.x, 0, toi.z - 2); nang.position.set(toi.x - 9, 19, toi.z + 9); nang.castShadow = X.coBong()
