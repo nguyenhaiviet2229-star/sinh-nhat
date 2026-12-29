@@ -23,27 +23,29 @@ export function taoTroChoi(X) {
     const rieng = {}, tam = {}, daThay = {}, daBao = new Set(), bong = new Map(), TOC = X.toc || 1, ngu = ms => new Promise(f => setTimeout(f, ms * TOC))
     let xem = null, dau = '', dangGhi = false, chieu = 0, chonO = null, dangLuat = false, tatDung = false, choMay = {}, moiLuc = 0
     const p = () => M?.nha && M.phong?.daVao ? M.phong : null, toi = () => X.khoa(), nay = () => Date.now() + (M?.lech || 0), khoaTen = s => M?.khoaTen ? M.khoaTen(String(s || '')) : String(s)
-    const online = k => k === toi() || !!p()?.nguoi().some(([, v]) => khoaTen(v.ten) === k), kho2 = () => p()?.S?.d?.don?.d2 || {}
+    const phien = M?.phien || 'may', boQua = new Set(), online = g => !g.m && (g.k === toi() && g.s === phien || !!p()?.nguoi().some(([, v]) => khoaTen(v.ten) === g.k)), kho2 = () => p()?.S?.d?.don?.d2 || {}
     /* Bàn mới nhất của một trò. Bàn mà mọi người đã thoát hết thì coi như trống */
     function docGoc(tc) {
         if (!p()) return rieng[tc] || { v: 0, tt: 'trong' }; const ds = kho2().ban?.[tc] || {}, k = Object.keys(ds).sort().at(-1); let b = null; try { b = k ? JSON.parse(ds[k]) : null } catch { } if (!b || !Number.isInteger(b.v)) b = { v: k ? +k.slice(1) || 0 : 0, tt: 'trong' }
         if (tam[tc]) { if (tam[tc].v > b.v) return tam[tc]; delete tam[tc] } return b
     }
     const hopLe = b => b.tt === 'trong' || Array.isArray(b.ghe) && TRO[b.tc] && (b.tt === 'cho' || !!b.van)
-    function doc(tc) { const b = docGoc(tc); return !hopLe(b) || b.tt !== 'trong' && !b.ghe.some(g => !g.m && online(g.k)) && nay() - b.l > 25000 ? { v: b.v, tt: 'trong' } : b }
+    function doc(tc) { const b = docGoc(tc); return !hopLe(b) || b.tt !== 'trong' && !b.ghe.some(g => !g.m && online(g)) && nay() - b.l > 25000 ? { v: b.v, tt: 'trong' } : b }
     async function ghi(tc, cu, moi) {
         if (dangGhi) return false; moi = { ...moi, v: cu.v + 1, tc, l: Math.round(nay()) }; const q = p(); if (!q) { rieng[tc] = moi; capNhat(); return true }
         dangGhi = true; tam[tc] = moi; capNhat(); const so = n => 'v' + String(n).padStart(7, '0'); try { const ok = await q.taoMoi(`d/don/d2/ban/${tc}/${so(moi.v)}`, JSON.stringify(moi)); if (!ok) { delete tam[tc]; return false } if (moi.v > 4) q.ghiGop(`d/don/d2/ban/${tc}`, { [so(moi.v - 4)]: null }).catch(() => { }); return true } catch { delete tam[tc]; tin('Mạng chập chờn, bấm lại nhé'); return false } finally { dangGhi = false; capNhat() }
     }
-    const gheToi = b => b.ghe?.findIndex(g => !g.m && g.k === toi()) ?? -1, maMoi = () => Math.random().toString(36).slice(2, 9)
+    const gheToi = b => b.ghe?.findIndex(g => !g.m && g.k === toi() && g.s === phien) ?? -1, maMoi = () => Math.random().toString(36).slice(2, 9)
     /* Vào bàn, rời bàn, bắt đầu */
-    async function ngoi(tc) {
-        for (const k in TRO) if (k !== tc && gheToi(doc(k)) >= 0) await roi(k); const b = doc(tc), g = { k: toi(), ten: X.ten() }; if (gheToi(b) >= 0) return
-        if (b.tt === 'trong' || b.tt === 'xong') return ghi(tc, b, { id: maMoi(), tt: 'cho', ghe: [g], chu: g.ten, chon: TRO[tc].chon?.[0][1] }); if (b.tt === 'cho' && b.ghe.length < TRO[tc].max) return ghi(tc, b, { ...b, ghe: [...b.ghe, g] })
-        const i = b.tt === 'choi' ? b.ghe.findIndex(q => q.m) : -1; if (i >= 0) return ghi(tc, b, { ...b, ghe: b.ghe.map((q, j) => j === i ? g : q) }); tin('Bàn đang đủ người rồi')
+    // Trùng lúc với nước đi của người khác thì đợi chút rồi làm lại
+    const lamLai = async (f, xong) => { for (let lan = 0; lan < 5; lan++) { if (await f() === null || xong()) return; await new Promise(q => setTimeout(q, 250)) } }, ngoi = tc => lamLai(() => ngoi1(tc), () => gheToi(doc(tc)) >= 0), roi = tc => lamLai(() => roi1(tc), () => gheToi(doc(tc)) < 0)
+    async function ngoi1(tc) {
+        for (const k in TRO) if (k !== tc && gheToi(doc(k)) >= 0) await roi(k); const b = doc(tc), g = { k: toi(), ten: X.ten(), s: phien }, cu = b.ghe?.findIndex(q => !q.m && q.k === toi() && !online(q)) ?? -1; if (gheToi(b) >= 0) return
+        if (cu >= 0 && b.tt !== 'xong') return ghi(tc, b, { ...b, ghe: b.ghe.map((q, j) => j === cu ? g : q) }); if (b.tt === 'trong' || b.tt === 'xong') return ghi(tc, b, { id: maMoi(), tt: 'cho', ghe: [g], chu: g.ten, chon: TRO[tc].chon?.[0][1] }); if (b.tt === 'cho' && b.ghe.length < TRO[tc].max) return ghi(tc, b, { ...b, ghe: [...b.ghe, g] })
+        const i = b.tt === 'choi' ? b.ghe.findIndex(q => q.m) : -1; if (i >= 0) return ghi(tc, b, { ...b, ghe: b.ghe.map((q, j) => j === i ? g : q) }); tin('Bàn đang đủ người rồi'); return null
     }
-    async function roi(tc) {
-        const b = doc(tc), i = gheToi(b); if (i < 0) return; const con = b.ghe.some((g, j) => j !== i && !g.m && online(g.k)); if (!con) return ghi(tc, b, { tt: 'trong' })
+    async function roi1(tc) {
+        const b = doc(tc), i = gheToi(b); if (i < 0) return; const con = b.ghe.some((g, j) => j !== i && !g.m && online(g)); if (!con) return ghi(tc, b, { tt: 'trong' })
         return ghi(tc, b, { ...b, ghe: b.tt === 'cho' ? b.ghe.filter((_, j) => j !== i) : b.ghe.map((g, j) => j === i ? { m: 1, ten: TEN_MAY.find(t => !b.ghe.some(q => q.ten === t)) } : g) })
     }
     const themMay = (tc, b) => ghi(tc, b, { ...b, ghe: [...b.ghe, { m: 1, ten: TEN_MAY.find(t => !b.ghe.some(g => g.ten === t)) }] })
@@ -58,9 +60,9 @@ export function taoTroChoi(X) {
     function nhip() {
         if (tatDung) return; let moi = null
         for (const tc in TRO) {
-            const b = doc(tc), i = gheToi(b); if (b.tt === 'cho' && i < 0 && b.ghe.length < TRO[tc].max && b.ghe.some(g => !g.m && online(g.k))) { if (!daBao.has(b.id)) { daBao.add(b.id); moiLuc = Date.now(); if (man.hidden) X.reo?.() } if (Date.now() - moiLuc < 60000) moi = [tc, `${b.chu} rủ chơi ${TRO[tc].ten}`] }
-            if (i < 0 || b.tt !== 'choi') continue; const g = b.ghe[b.van.luot]; if (man.hidden) moi = [tc, b.van.luot === i ? `${TRO[tc].ten}: tới lượt bạn` : `Đang chơi ${TRO[tc].ten}`]
-            if (!g.m && online(g.k)) { delete choMay[tc]; continue } const lai = b.ghe.find(q => !q.m && online(q.k)); if (lai?.k !== toi() || dangGhi) continue
+            const b = doc(tc), i = gheToi(b); if (b.tt === 'cho' && i < 0 && !boQua.has(b.id) && b.ghe.length < TRO[tc].max && b.ghe.some(g => !g.m && online(g))) { if (!daBao.has(b.id)) { daBao.add(b.id); moiLuc = Date.now(); if (man.hidden) X.reo?.() } if (Date.now() - moiLuc < 60000) moi = [tc, `${b.ghe.find(online).ten} rủ chơi ${TRO[tc].ten}`] }
+            if (i < 0 || b.tt !== 'choi') continue; const g = b.ghe[b.van.luot];
+            if (!g.m && online(g)) { delete choMay[tc]; continue } const lai = b.ghe.find(q => !q.m && online(q)); if (!lai || lai.k !== toi() || lai.s !== phien || dangGhi) continue
             const c = choMay[tc]?.v === b.v ? choMay[tc] : (choMay[tc] = { v: b.v, luc: Math.max(Date.now(), xem === tc ? chieu : 0) + (tc === 'lat' ? 1300 : tc === 'ngua' ? 700 : 1000) * TOC }); if (Date.now() >= c.luc) { delete choMay[tc]; di(tc, b, b.van.luot, TRO[tc].may(b.van, 0.2)) }
         }
         chip.hidden = !moi || !man.hidden || !X.san(); if (moi) { chip.textContent = moi[1]; chip.dataset.tc = moi[0] } if (!man.hidden) capNhat()
@@ -72,7 +74,7 @@ export function taoTroChoi(X) {
     /* ===== Màn hình ===== */
     const the = (lop, html) => { const e = h('div', lop); e.innerHTML = html; return e }, anhGhe = g => { const u = !g.m && X.anhNguoi?.(g.k), o = h('span', 'tc-mat'); if (u) { const i = new Image(); i.src = u; i.alt = ''; o.append(i) } else o.textContent = g.m ? '🤖' : g.ten[0].toUpperCase(); return o }
     function veGhe(tc, b) {
-        const ds = b.ghe.map((g, i) => { const dang = b.tt === 'choi' && b.van.luot === i, e = h('div', 'tc-ghe' + (dang ? ' dang' : '') + (b.van?.xong?.includes(i) ? ' thang' : ''), anhGhe(g), h('b', '', g.ten)), d = b.van ? diemGhe(tc, b.van, i) : ''; if (tc === 'ngua' && b.van) e.style.setProperty('--m', MAU_NGUA[b.van.mau[i]]); if (tc === 'caro' && b.van) e.append(h('i', 'tc-quan q' + i)); else if (d !== '') e.append(h('i', '', String(d))); if (!g.m && !online(g.k)) e.append(h('small', '', 'đang vắng')); const n = !g.m && bong.get(g.k); if (n && !n.het) e.append(h('em', n.c.length > 2 ? 'chu' : '', n.c)); return e })
+        const ds = b.ghe.map((g, i) => { const dang = b.tt === 'choi' && b.van.luot === i, e = h('div', 'tc-ghe' + (dang ? ' dang' : '') + (b.van?.xong?.includes(i) ? ' thang' : ''), anhGhe(g), h('b', '', g.ten)), d = b.van ? diemGhe(tc, b.van, i) : ''; if (tc === 'ngua' && b.van) e.style.setProperty('--m', MAU_NGUA[b.van.mau[i]]); if (tc === 'caro' && b.van) e.append(h('i', 'tc-quan q' + i)); else if (d !== '') e.append(h('i', '', String(d))); if (!g.m && !online(g)) e.append(h('small', '', 'đang vắng')); const n = !g.m && bong.get(g.k); if (n && !n.het) e.append(h('em', n.c.length > 2 ? 'chu' : '', n.c)); return e })
         return h('div', 'tc-hang n' + b.ghe.length, ...ds)
     }
     function veSanh() {
@@ -117,19 +119,21 @@ export function taoTroChoi(X) {
     }
     function veBan(tc, b, anh) {
         const i = gheToi(b), luot = b.tt === 'choi' && !anh && b.van.luot === i, con = [veGhe(tc, b), h('div', 'tc-ban ' + tc, ...VE[tc](b, b.van, i, luot, anh))]; if (b.tt === 'xong') con.push(veKetQua(tc, b)); else { const g = b.ghe[b.van.luot]; con.push(h('p', 'tc-luot' + (luot ? ' toi' : ''), anh ? '\u00a0' : luot ? 'Tới lượt bạn' : `Đợi ${g.ten}${tc === 'ngua' ? ` (${TEN_MAU[b.van.mau[b.van.luot]]})` : ''}`)) }
-        if (i >= 0) con.push(h('div', 'tc-noi', ...CAM.map(c => { const q = nut(c, '', () => noi(c)); q.setAttribute('aria-label', 'Gửi ' + c); return q }), ...CAU.map(c => nut(c, 'chu', () => noi(c)))), nut('Rời bàn', 'tc-nut nhe', () => roi(tc))); else if (b.tt === 'choi' && b.ghe.some(g => g.m)) con.push(nut('Vào chơi thay máy', 'tc-nut chinh', () => ngoi(tc))); datRuot('ban ' + tc, con)
+        if (i >= 0) con.push(h('div', 'tc-noi', ...CAM.map(c => { const q = nut(c, '', () => noi(c)); q.setAttribute('aria-label', 'Gửi ' + c); return q }), ...CAU.map(c => nut(c, 'chu', () => noi(c)))), nut('Rời bàn', 'tc-nut nhe', () => roi(tc))); else if (b.tt === 'choi' && b.ghe.some(g => g.m || g.k === toi() && !online(g))) con.push(nut('Vào chơi', 'tc-nut chinh', () => ngoi(tc))); datRuot('ban ' + tc, con)
     }
     const dauMan = h('div', 'tc-dau'), ruot = h('div', 'tc-ruot'); man.append(dauMan, ruot)
     function datRuot(lop, con) { const cu = ruot.scrollTop, giu = ruot.dataset.lop === lop; ruot.className = 'tc-ruot ' + lop; ruot.dataset.lop = lop; ruot.replaceChildren(...con); ruot.scrollTop = giu ? cu : 0 }
     function veDau() { const ten = h('h2', '', xem ? TRO[xem].ten : 'Casino Thị Cà'), ds = xem ? [nut('‹ Sảnh', 'tc-lui', () => mo(null)), ten, nut('Luật', 'tc-lui', () => { dangLuat = !dangLuat; dau = ''; capNhat() })] : [ten]; dauMan.replaceChildren(...ds, nut('Đóng', 'tc-lui', dong)) }
     function capNhat() {
-        docNoi(); if (man.hidden) return; const b = xem ? doc(xem) : null, noiNay = [...bong].filter(([, v]) => !v.het).map(([k, v]) => k + v.c + v.luc).join(), chuKy = xem ? JSON.stringify([xem, b, dangLuat, chonO, noiNay, b.ghe?.map(g => g.m || online(g.k)), toi(), !!p()]) : JSON.stringify([Object.keys(TRO).map(k => { const q = doc(k); return [q.v, q.tt, gheToi(q)] }), kho2().thang, toi()])
+        docNoi(); if (man.hidden) return; const b = xem ? doc(xem) : null, noiNay = [...bong].filter(([, v]) => !v.het).map(([k, v]) => k + v.c + v.luc).join(), chuKy = xem ? JSON.stringify([xem, b, dangLuat, chonO, noiNay, b.ghe?.map(g => g.m || online(g)), toi(), !!p()]) : JSON.stringify([Object.keys(TRO).map(k => { const q = doc(k); return [q.v, q.tt, gheToi(q)] }), kho2().thang, toi()])
         if (chuKy === dau) return; const cu = xem && daThay[xem]; if (xem) { const moi = cu?.id === b.id && b.v === cu.v + 1 && b.van && cu.van && JSON.stringify(b.van) !== JSON.stringify(cu.van); if (!cu || cu.v !== b.v || cu.id !== b.id) daThay[xem] = b; if (moi) chonO = null; if (moi && !dangLuat && chieuLai(xem, cu, b)) { dau = chuKy; return } if (Date.now() < chieu && !dangLuat) return } dau = chuKy
         if (!xem) return datRuot('sanh', veSanh()); if (dangLuat) return datRuot('luat', [...LUAT[xem].map(c => h('p', '', c)), nut('Hiểu rồi', 'tc-nut chinh', () => { dangLuat = false; dau = ''; capNhat() })])
         if (b.tt === 'choi' || b.tt === 'xong') veBan(xem, b); else datRuot('cho', veCho(xem, b))
     }
     function mo(tc = null) { if (!X.san()) return; if (man.hidden) X.khiMo?.(); xem = TRO[tc] ? tc : null; dangLuat = false; chonO = null; chieu = 0; dau = ''; if (xem) daThay[xem] = doc(xem); man.hidden = false; chip.hidden = true; veDau(); capNhat() }
-    function dong() { man.hidden = true; xem = null; X.khiDong?.() }
+    /* Đóng là rời bàn luôn, máy chơi nốt cho người còn lại. Đang gửi dở nước đi thì đợi gửi xong rồi rời */
+    async function roiHet() { for (let lan = 0; lan < 30 && man.hidden; lan++) { const ds = Object.keys(TRO).filter(tc => gheToi(doc(tc)) >= 0); if (!ds.length) return; for (const tc of ds) { const b = doc(tc); boQua.add(b.id); await roi(tc) } await new Promise(f => setTimeout(f, 200)) } }
+    function dong() { man.hidden = true; xem = null; X.khiDong?.(); return roiHet() }
     addEventListener('keydown', e => { if (!man.hidden && e.code === 'Escape') dong() }); const hen = setInterval(nhip, Math.max(50, 400 * TOC))
     return { mo, dong, noi, doc, ngoi, roi, di: toiDi, batDau: tc => batDau(tc, doc(tc)), nhip, get dangMo() { return !man.hidden }, get chieu() { return Date.now() < chieu }, bo() { tatDung = true; clearInterval(hen); man.remove(); chip.remove() } }
 }
