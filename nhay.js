@@ -34,8 +34,9 @@ export function tinhNhay({ x, z, g, chan, cao, nhin = 3, caoMax = 5, daiMax = 6.
             if (H > caoMax) continue; const gia = H + L * B * 0.3 + phat; if (!tot || gia < tot.gia) tot = { gia, a, dai: L * B, cao: H }
         }
     }
-    if (!tot) return { tac: true, cham }; if (tot.a > 1) return { cho: true, cham, con: tot.a * B }
-    return { lui: tot.a < -1 ? -tot.a * B : 0, dai: tot.dai + (tot.a < -1 ? 0 : tot.a * B), cao: tot.cao, cham }
+    if (!tot) return { tac: true, cham }; const { a } = tot; if (a > 1) return { cho: true, cham, con: a * B }; if (a < -1 || !a) return { lui: -a * B, dai: tot.dai, cao: tot.cao, cham }
+    const b = a + Math.round(tot.dai / B); let H = 0.75; for (let i = 0; i <= b; i++) { const v = h[i + LUI]; if (v) H = Math.max(H, v / Math.max(1e-6, 4 * (i / b) * (1 - i / b))) } // nhún lệch chỗ tính 10 cm thì tính lại độ cao cho đúng chỗ đang đứng
+    if (H <= Math.min(caoMax, tot.cao + 0.7)) return { lui: 0, dai: b * B, cao: H, cham }; return a > 0 ? { cho: true, cham, con: a * B } : { lui: B, dai: tot.dai, cao: tot.cao, cham }
 }
 /* Độ cao lúc bay tới phần u của quãng nhảy, và thời gian bay */
 export const doCao = (u, H) => 4 * H * u * (1 - u), giayBay = (H, L) => Math.max(L / 7.5, 2 * Math.sqrt(2 * H / 24), 0.5)
