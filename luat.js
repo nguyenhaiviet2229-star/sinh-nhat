@@ -36,11 +36,13 @@ export const TEN_GAME = 'Nông Trại Thị Cà'
 // Đất: thứ tự trong danh sách quyết định số ô, chỉ được thêm vào cuối
 export const KHU = [
     { k: 'nha', ten: 'Ruộng nhà', cot: 6, hang: 7, gx: 1.75, gz: -0.6, gia: 0, cap: 1 },
-    { k: 'nam', ten: 'Ruộng trước ngõ', cot: 6, hang: 4, gx: 1.75, gz: 21.6, gia: 1500, cap: 4, bien: [3.4, 7.4] },
-    { k: 'dong', ten: 'Đồng phía đông', cot: 4, hang: 6, gx: 26.5, gz: -0.6, gia: 8000, cap: 10, bien: [22, 1.4] },
-    { k: 'tay', ten: 'Nương phía tây', cot: 4, hang: 5, gx: -30.5, gz: -0.6, gia: 25000, cap: 18, bien: [-16, -4.5] },
-    { k: 'bac', ten: 'Đồi phía bắc', cot: 6, hang: 3, gx: 1.75, gz: -30.5, gia: 60000, cap: 26, bien: [3.4, -27] },
+    { k: 'nam', ten: 'Ruộng trước ngõ', cot: 6, hang: 4, gx: 1.75, gz: 21.6, gia: 1500, cap: 4 },
+    { k: 'dong', ten: 'Đồng phía đông', cot: 4, hang: 6, gx: 26.5, gz: -0.6, gia: 8000, cap: 10 },
+    { k: 'tay', ten: 'Nương phía tây', cot: 4, hang: 5, gx: -30.5, gz: -0.6, gia: 25000, cap: 18 },
+    { k: 'bac', ten: 'Đồi phía bắc', cot: 6, hang: 3, gx: 1.75, gz: -30.5, gia: 60000, cap: 26 },
 ]
+// Bản đồ và đất mở thêm: mở từng ô ở bất cứ chỗ trống nào, ô sau đắt hơn ô trước một chút
+export const BAN_DO = { x0: -52, x1: 58, z0: -58, z1: 46 }, DAT = { max: 160, moiCap: 4, gia: n => Math.round(60 * 1.045 ** n / 5) * 5 }
 export const GIA_VOI = o => o * 120
 export const AO = [-9.6, 4.6, 2.6]
 // Cá nuôi trong ao: mua cá giống, cho ăn, lớn thì vớt
@@ -84,5 +86,5 @@ export const VIEC = { thu: ['Thu hoạch', 20, 12], gieo: ['Gieo hạt', 20, 12]
 export const QUA_NGAY = [50, 80, 120, 160, 220, 300, 500]
 export const DANH = [
     ['thu', 50, 'Tay hái mới', 100], ['thu', 500, 'Thợ gặt', 800], ['thu', 5000, 'Vua mùa màng', 6000], ['tuoi', 100, 'Bạn của cây', 200], ['tuoi', 1000, 'Thần mưa', 2000], ['nhat', 40, 'Người chăn nuôi', 300], ['nhat', 400, 'Chủ trại lớn', 2500],
-    ['cau', 10, 'Người nuôi cá', 150], ['cau', 100, 'Vua ao cá', 1500], ['don', 5, 'Giao hàng chăm chỉ', 250], ['don', 50, 'Cả làng yêu quý', 3000], ['bep', 5, 'Đầu bếp tập sự', 250], ['bep', 60, 'Siêu đầu bếp', 3500], ['dat', 1, 'Mở mang bờ cõi', 500], ['dat', 4, 'Địa chủ Thị Cà', 10000], ['xu', 10000, 'Hũ tiền đầy', 500], ['xu', 1000000, 'Triệu phú nông trại', 20000],
+    ['cau', 10, 'Người nuôi cá', 150], ['cau', 100, 'Vua ao cá', 1500], ['don', 5, 'Giao hàng chăm chỉ', 250], ['don', 50, 'Cả làng yêu quý', 3000], ['bep', 5, 'Đầu bếp tập sự', 250], ['bep', 60, 'Siêu đầu bếp', 3500], ['dat', 1, 'Mở mang bờ cõi', 500], ['dat', 100, 'Địa chủ Thị Cà', 10000], ['xu', 10000, 'Hũ tiền đầy', 500], ['xu', 1000000, 'Triệu phú nông trại', 20000],
 ]

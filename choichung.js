@@ -66,7 +66,7 @@ export function taoChoiChung(X) {
         if (p?.noi && X.san()) { if (!p.daVao) { p.daVao = true; t.rieng ??= { tong: X.tong(), gop: 0 }; if (p.xp === undefined) p.datXp(X.tong()); else X.datTong(p.xp); hienSo() } else if (p.xp > X.tong()) { X.themXp(p.xp - X.tong(), true); hienSo() } }
         if (p && X.san()) p.gui({ x: +toi.x.toFixed(2), z: +toi.z.toFixed(2), g: +Math.atan2(Math.sin(toi.g), Math.cos(toi.g)).toFixed(2), a: X.viec(), xe: X.xeBat() ? 1 : 0 }, JSON.stringify(t.nv))
         for (const [k, v] of ds) {
-            const x = so(v.x, -45, 45), z = so(v.z, -45, 45); let b = ban.get(k)
+            const x = so(v.x, -70, 70), z = so(v.z, -70, 70); let b = ban.get(k)
             if (!b || b.nv !== v.nv) { const cu = b; if (cu) xoa(k); b = { nv: v.nv, ten: String(v.ten || 'Bạn').slice(0, 30), goc: N.nguoi(sachNv(v.nv)), x: cu?.x ?? x, z: cu?.z ?? z, g: cu?.g ?? so(v.g, -7, 7), pha: 0, v: 0, xe: null, nhan: h('span', 'ten-ban') }; b.nhan.textContent = b.ten; document.getElementById('bay').append(b.nhan); s.add(b.goc); ban.set(k, b); if (!cu) { tin(`${b.ten} vừa vào trại`); reo() } }
             const dx = x - b.x, dz = z - b.z, d = Math.hypot(dx, dz), m = Math.min(1, dt * 6), toc = d > 0.04 ? d * m / Math.max(dt, 0.001) : 0; if (d > 9) { b.x = x; b.z = z } else { b.x += dx * m; b.z += dz * m } b.v += (toc - b.v) * Math.min(1, dt * 8); let e = so(v.g, -7, 7) - b.g; b.g += Math.atan2(Math.sin(e), Math.cos(e)) * Math.min(1, dt * 9)
             if (v.xe && !b.xe) { b.xe = mayCay(MAU_XE[ban.size % 3]); s.add(b.xe); b.xe.add(b.goc) } else if (!v.xe && b.xe) { s.add(b.goc); bo(b.xe); b.xe = null }
