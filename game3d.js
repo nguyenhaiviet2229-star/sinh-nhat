@@ -259,8 +259,8 @@ addEventListener('wheel', e => { if (e.target !== r.domElement || dangTao || !ch
 const chum = new Map(); let chumXa = 0; const doChum = () => { const [a, b] = [...chum.values()]; return Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])) }
 const phim = {}, can = { x: 0, y: 0, id: null, ox: 0, oy: 0 }, keo = { id: null, x: 0, y: 0, x0: 0, y0: 0, luc: 0 }, cv = r.domElement, nK = $('can2'); addEventListener('keydown', e => { if (e.repeat) return; phim[e.code] = 1; moTieng(); if (dangTao || !bang.hidden || $('hud').hidden) return; if (e.code === 'Space' || e.code === 'KeyE') { bam('lam'); e.preventDefault() } if (e.code === 'KeyQ') $('mon').onclick(); if (e.code === 'KeyR' && xay) xoayTT(); if (e.code === 'KeyB') xay ? thoiXay() : moTT(); if (e.code === 'Escape' && xay) thoiXay(); if (e.code === 'Equal' || e.code === 'NumpadAdd') datZoom(zoom - 0.1); if (e.code === 'Minus' || e.code === 'NumpadSubtract') datZoom(zoom + 0.1); if (e.code === 'KeyV') nXe.onclick() }); addEventListener('keyup', e => { delete phim[e.code]; if (e.code === 'Space' || e.code === 'KeyE') giuNut = null }); addEventListener('blur', () => { for (const k in phim) delete phim[k] })
 const datCan = (dx, dy) => { nK.firstElementChild.style.transform = `translate(${dx}px,${dy}px)` }
-/* Giữ 2 giây vào một món thì hiện hai nút Di chuyển và Thu về kho. Món cũ vẫn nằm trong bản lưu tới khi đặt xong nên không bao giờ mất */
-const GIU_LAU = 2000, vongGiu = h('div'), tiaDo = new T.Ray(), diemDo = new T.Vector3(), hopNha = new T.Box3(new T.Vector3(-3.2, 0, -2.8), new T.Vector3(3.2, 5.5, 2.8)); vongGiu.id = 'vong-giu'; vongGiu.hidden = true; const chonDo = h('div'); chonDo.id = 'chon-do'; chonDo.hidden = true; document.body.append(vongGiu, chonDo); let giuVat = null
+/* Giữ 1 giây vào một món thì hiện hai nút Di chuyển và Thu về kho. Món cũ vẫn nằm trong bản lưu tới khi đặt xong nên không bao giờ mất */
+const GIU_LAU = 1000, vongGiu = h('div'), tiaDo = new T.Ray(), diemDo = new T.Vector3(), hopNha = new T.Box3(new T.Vector3(-3.2, 0, -2.8), new T.Vector3(3.2, 5.5, 2.8)); vongGiu.id = 'vong-giu'; vongGiu.hidden = true; const chonDo = h('div'); chonDo.id = 'chon-do'; chonDo.hidden = true; document.body.append(vongGiu, chonDo); let giuVat = null
 const nhinTu = (px, py) => { v2.set(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2); tia.setFromCamera(v2, cam); return tia.ray }, vungCan = e => e.pointerType !== 'mouse' && e.clientX < innerWidth * 0.5 && e.clientY > innerHeight * 0.45
 function trungHop(hop, d, o, u) { const c = Math.cos(d.g), e = Math.sin(d.g), x = o.x - d.x, z = o.z - d.z; tiaDo.origin.set(x * c - z * e, o.y, x * e + z * c); tiaDo.direction.set(u.x * c - u.z * e, u.y, u.x * e + u.z * c); return hop.containsPoint(tiaDo.origin) || !tiaDo.intersectBox(hop, diemDo) ? 1e9 : diemDo.distanceTo(tiaDo.origin) }
 function namBong(e) { // ngón tay đặt trúng món đang cầm hoặc sát bên thì bắt đầu kéo
@@ -281,8 +281,8 @@ function hienChon(d, x, y) { // hai nút hiện ngay phía trên ngón tay, luô
 }
 function xemGiu() {
     if (xay || dangTao || !bang.hidden) { giuVat = null; chonDo.hidden = true } const p = giuVat ? (performance.now() - giuVat.luc) / GIU_LAU : 0
-    if (p > 0.2 && giuVat.vat === undefined && !(giuVat.vat = vatDuoi(giuVat.x, giuVat.y))) giuVat = null
-    vongGiu.hidden = !giuVat || p <= 0.2; if (vongGiu.hidden) return; vongGiu.style.left = giuVat.x + 'px'; vongGiu.style.top = giuVat.y + 'px'; vongGiu.style.setProperty('--p', Math.min(1, (p - 0.2) / 0.8) * 360 + 'deg')
+    if (p > 0.3 && giuVat.vat === undefined && !(giuVat.vat = vatDuoi(giuVat.x, giuVat.y))) giuVat = null
+    vongGiu.hidden = !giuVat || p <= 0.3; if (vongGiu.hidden) return; vongGiu.style.left = giuVat.x + 'px'; vongGiu.style.top = giuVat.y + 'px'; vongGiu.style.setProperty('--p', Math.min(1, (p - 0.3) / 0.7) * 360 + 'deg')
     if (p >= 1) { const g = giuVat; giuVat = null; vongGiu.hidden = true; can.id = keo.id = null; can.x = can.y = 0; datCan(0, 0); toi.dich = null; g.vat.k === 'nha' ? tin('Ngôi nhà chính đứng yên một chỗ, các món khác đều dời được') : hienChon(g.vat, g.x, g.y) }
 }
 cv.addEventListener('contextmenu', e => e.preventDefault())
