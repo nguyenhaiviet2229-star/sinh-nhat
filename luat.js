@@ -17,7 +17,7 @@ export const NUOI = { ga: { ten: 'Gà', bt: '🐔', sp: 'trung', giaCon: 40, max
     vit: { ten: 'Vịt', bt: '🦆', sp: 'trungvit', giaCon: 90, max: 6, gia: 3, ngay: 1, giaChuong: 120, cap: 4 }, tho: { ten: 'Thỏ', bt: '🐰', sp: 'longtho', giaCon: 400, max: 6, gia: 10, ngay: 2, giaChuong: 600, cap: 5 }, cuu: { ten: 'Cừu', bt: '🐑', sp: 'len', giaCon: 1800, max: 5, gia: 25, ngay: 4, giaChuong: 2500, cap: 9 },
     de: { ten: 'Dê', bt: '🐐', sp: 'suade', giaCon: 3000, max: 5, gia: 35, ngay: 5, giaChuong: 4500, cap: 12 }, ong: { ten: 'Ong', bt: '🐝', sp: 'mat', giaCon: 5000, max: 6, gia: 40, ngay: 3, giaChuong: 7000, cap: 15 }, dadieu: { ten: 'Đà điểu', bt: '🪶', sp: 'trungda', giaCon: 9000, max: 4, gia: 80, ngay: 6, giaChuong: 13000, cap: 20 }, cong: { ten: 'Công', bt: '🦚', sp: 'longcong', giaCon: 16000, max: 4, gia: 120, ngay: 7, giaChuong: 24000, cap: 27 } }
 // Nuôi tính theo ngày trong game, mỗi ngày 10 phút thật
-export const NGAY_PHUT = 10; for (const d of Object.values(NUOI)) d.phut = d.ngay * NGAY_PHUT
+export const NGAY_PHUT = 7; for (const d of Object.values(NUOI)) d.phut = d.ngay * NGAY_PHUT
 export const CAP_CUOI = 50, canXp = n => Math.round(30 * n ** 1.4), TUOI_BOT = 0.35, KHOA = 'nt3d'
 export const NV0 = { kieuToc: 'ngan', mauToc: '#6b3518', mat: '#4a7a3a', da: 0, doMac: 'yem', mauDo: '#3565b8', mauAo: '#e8553a', kieuMu: 'rom', mauMu: '#d23a22', gang: true }
 export const moi = () => ({ pb: 3, xu: 60, xp: 0, cap: 1, o: { 0: {}, 1: {}, 2: {}, 3: {} }, dat: [[0, 2], [1, 2], [0, 3], [1, 3]], khoDo: {}, khoO: [], qua: {}, don: null, soDon: 0, hat: 'carot', gio: 0.06, ngay: 1, chao: 0, coNv: false, nv: { ...NV0 }, tieng: true, nhe: false, nuoi: {}, tt: [{ k: 'c_tao', x: 7.15, z: -7.35, g: 0, q: 0 }], x: -1.2, z: -3 })
@@ -66,7 +66,7 @@ export const giaNang = (k, bac) => Math.round(NANG[k].gia * 2.4 ** bac / 10) * 1
 export const PET = { cho: { ten: 'Chó con', bt: '🐶', gia: 600, cap: 4 }, meo: { ten: 'Mèo con', bt: '🐱', gia: 600, cap: 4 } }
 export const PHAN = { gia: 30, goi: 5 }
 export const VIEC = { thu: 'Thu hoạch', gieo: 'Gieo hạt', tuoi: 'Tưới cây', nhat: 'Nhặt đồ của vật nuôi', cau: 'Vớt cá nuôi', don: 'Giao đơn hàng', bep: 'Nấu xong món ăn' }
-// Một ngày 10 phút chia đều ba buổi
+// Một ngày chia đều ba buổi
 export const BUOI = ['Sáng', 'Trưa', 'Tối'], buoi = gio => Math.min(2, Math.floor(gio * 3))
 export const QUA_NGAY = [50, 80, 120, 160, 220, 300, 500]
 export const DANH = [
