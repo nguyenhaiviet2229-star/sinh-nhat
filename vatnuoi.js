@@ -24,3 +24,10 @@ export function thuCung(k) {
     for (const s of [-1, 1]) { g.add(cau(0.026, '#1c1216', s * 0.075, 0.55, 0.39, 0.8, 1.2, 0.6, 10)); if (meo) { const t = luoi(new T.ConeGeometry(0.065, 0.14, 5), m, s * 0.11, 0.69, 0.22); g.add(t) } else g.add(cau(0.075, '#8a5426', s * 0.18, 0.5, 0.22, 0.5, 1.35, 0.8, 12)); for (const z of [-0.2, 0.12]) g.add(tru(0.05, 0.045, 0.2, z > 0 ? tr : m, s * 0.1, 0.1, z, 10)) }
     g.add(ong(meo ? [[0, 0.36, -0.28], [0.05, 0.5, -0.42], [0, 0.7, -0.4]] : [[0, 0.38, -0.28], [0, 0.5, -0.38], [0.02, 0.6, -0.36]], meo ? 0.03 : 0.04, m, 10)); return g
 }
+// Quầy bán đồ ăn, mặt trước hướng +z
+export function quayHang() {
+    const g = nhom(hop(2.6, 0.85, 0.75, VL.go, 0, 0.43, 0), hop(2.8, 0.09, 0.95, VL.goDam, 0, 0.9, 0), hop(1.7, 0.42, 0.06, '#fff0c4', 0, 0.48, 0.4)), do_ = vl('#e2452a', { roughness: 0.7 }), tr = vl('#fff6e6', { roughness: 0.7 })
+    for (const x of [-1.3, 1.3]) for (const z of [-0.36, 0.36]) g.add(tru(0.05, 0.055, 2.3, VL.goDam, x, 1.15, z, 10))
+    for (let i = 0; i < 8; i++) { const m = hop(0.38, 0.07, 1.5, i % 2 ? tr : do_, -1.33 + i * 0.38, 2.36, 0.08, 0.03), r = hop(0.38, 0.26, 0.05, i % 2 ? tr : do_, -1.33 + i * 0.38, 2.12, 0.8, 0.03); m.rotation.x = 0.16; g.add(m, r) }
+    for (const [x, m, sy] of [[-0.95, '#d98f3e', 0.65], [-0.62, '#e0a04e', 0.65], [0.1, '#ff9a2e', 1], [0.38, '#e2452a', 1]]) g.add(cau(0.15, m, x, 1.03, 0.1, 1.15, sy, 0.95)); const s = qSua(0.85, 0.94, 0.1, 1.3), b = nhom(tru(0.26, 0.26, 0.04, tr, -0.3, 0.97, 0.05), tru(0.2, 0.2, 0.17, '#ffd9e2', -0.3, 1.06, 0.05), cau(0.05, '#e2452a', -0.3, 1.18, 0.05)); g.add(s, b); return g
+}

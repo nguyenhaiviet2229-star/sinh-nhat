@@ -41,7 +41,10 @@ export const CB = {
     banhkem: { ten: 'Bánh kem dứa', bt: '🎂', can: { trung: 6, sua: 4, dua: 1 }, phut: 30, ban: 1800, xp: 100, cap: 19 }, trahoa: { ten: 'Trà hoa hồng', bt: '🍵', can: { hoahong: 2, oaihuong: 1 }, phut: 25, ban: 3700, xp: 150, cap: 27 },
     nuocnho: { ten: 'Nước nho', bt: '🍇', can: { nho: 3 }, phut: 30, ban: 6200, xp: 210, cap: 30 }, nuocmia: { ten: 'Nước mía', bt: '🥤', can: { mia: 2 }, phut: 20, ban: 4700, xp: 180, cap: 36 },
 }
+// Quầy bán món nấu: khách mua dần, giá cao hơn 20%
+export const QUAY = [8, 6.2], BAN_QUAY = { cho: 4, gia: 1.2, tu: 45, den: 120 }
 export const NANG = {
+    quay: { ten: 'Quầy rộng hơn', bt: '🏪', ta: 'Bày thêm 2 món mỗi bậc', gia: 400, max: 3 },
     dungcu: { ten: 'Dụng cụ xịn', bt: '⛏️', ta: 'Làm việc nhanh hơn 10% mỗi bậc', gia: 150, max: 5 }, giay: { ten: 'Giày chạy', bt: '👟', ta: 'Đi nhanh hơn 6% mỗi bậc', gia: 120, max: 5 }, gio: { ten: 'Khéo bán hàng', bt: '🧺', ta: 'Bán được giá hơn 4% mỗi bậc', gia: 300, max: 5 },
     giong: { ten: 'Giống tốt', bt: '🌱', ta: 'Cây mới gieo lớn nhanh hơn 5% mỗi bậc', gia: 400, max: 5 }, kho: { ten: 'Nới kho', bt: '📦', ta: 'Kho chứa thêm 40 món mỗi bậc', gia: 200, max: 5 }, xuong: { ten: 'Thêm bếp', bt: '🔥', ta: 'Xưởng làm thêm 1 món cùng lúc', gia: 500, max: 4 },
     chuong: { ten: 'Chăm vật nuôi', bt: '🐮', ta: 'Mỗi lần nhặt thêm 1 món', gia: 600, max: 3 },

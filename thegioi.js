@@ -3,7 +3,7 @@ import { T, ng, datHat, vl, HT, VL, luoi, hop, nhom, thanh, hoaTiet, gopKhoi } f
 import * as C from './cay.js'
 import { GIO } from './canh.js'
 import { boSua } from './vatnuoi.js'
-import { KHU, AO } from './luat.js'
+import { KHU, AO, QUAY } from './luat.js'
 export const MANG = [[-6, -10.25, 'ga'], [-8.8, -10.25, 'heo'], [-11.6, -10.25, 'bo']]
 export const KC = 2.7, COT = 6, HANG = 7, GX = 1.75, GZ = -0.6, SO_O = KHU.reduce((a, k) => a + k.cot * k.hang, 0)
 // Các khu ruộng nối đuôi nhau: 42 ô đầu là ruộng nhà nên bản lưu cũ vẫn đúng chỗ
@@ -12,7 +12,7 @@ export const tamO = n => { const [j, i] = khuCua(n), k = KHU[j]; return [k.gx + 
 export const vungKhu = k => ({ x0: k.gx - KC / 2, x1: k.gx + (k.cot - 0.5) * KC, z0: k.gz - (k.hang - 0.5) * KC, z1: k.gz + KC / 2 })
 export const oTai = (x, z) => { let d = 0; for (const k of KHU) { const a = Math.round((x - k.gx) / KC), b = Math.round((k.gz - z) / KC); if (a >= 0 && a < k.cot && b >= 0 && b < k.hang) return d + b * k.cot + a; d += k.cot * k.hang } return -1 }
 export const CAY_QUA = [[2, -20.6, 'tao'], [6.2, -20.9, 'tao'], [10.4, -20.5, 'tao'], [14.6, -20.9, 'tao'], [19.6, -2.2, 'cam'], [19.9, -6.6, 'cam'], [19.5, -11, 'cam'], [19.8, -15.4, 'cam']]
-export const VAT_CAN = [[AO[0], AO[1], AO[2]], [-9.2, -16.8, 3.9], [-0.35, -2.9, 0.35], [-3.2, -9.6, 0.35], [-0.35, -12.6, 0.35], [-0.32, -5.7, 0.75], ...CAY_QUA.map(q => [q[0], q[1], 0.55]), ...MANG.flatMap(m => [-0.45, 0.45].map(k => [m[0] + k, m[1], 0.4]))]
+export const VAT_CAN = [[AO[0], AO[1], AO[2]], ...[-0.8, 0, 0.8].map(k => [QUAY[0] + k, QUAY[1], 0.6]), [-9.2, -16.8, 3.9], [-0.35, -2.9, 0.35], [-3.2, -9.6, 0.35], [-0.35, -12.6, 0.35], [-0.32, -5.7, 0.75], ...CAY_QUA.map(q => [q[0], q[1], 0.55]), ...MANG.flatMap(m => [-0.45, 0.45].map(k => [m[0] + k, m[1], 0.4]))]
 export const RAO = [[-3.75, -3, -3.75, 7], [-3.75, -11, -3.75, -5.4], [-13.75, -11, -3.75, -11], [-13.75, -11, -13.75, 1]]
 const O = new T.Object3D(), M = new T.Color(), M2 = new T.Color()
 export function batch(canh, goi, n, { bong = true, dong = false } = {}) { return goi.map(({ mat, geo }) => { const m = new T.InstancedMesh(geo, mat, n); m.count = 0; m.castShadow = bong; m.receiveShadow = true; m.frustumCulled = false; if (dong) m.instanceMatrix.setUsage(T.DynamicDrawUsage); canh.add(m); return m }) }
