@@ -32,7 +32,7 @@ let ma = 1; try {
         await dung(nhan + ': mo link ra cap 1, 500 xu, 16 o', DU); if (ban) await dung(nhan + ': ban 4 o da cat, nhan vat cu da xoa', "JSON.parse(localStorage.getItem('nt3d_vu2')).ban.dat.length===4&&!NT.t.coNv&&!localStorage.getItem('nt3d-nv')"); if (i) await dung(nhan + ': tai khoan con nguyen', "!!NT.CHUNG.M.tk?.uid&&!!NT.CHUNG.M.tk.so")
         let r = await vao(ten[i]); bao(r === true, nhan + ': phai tao nhan vat', r); await dung(nhan + ': vao trai chung that du 16 o, khop may chu', CHUNG); await chay("document.getElementById('bang').hidden=true;NT.t.chao=1e9;for(let i=0;i<40;i++)NT.buoc(.05);1"); await dung(nhan + ': nhin thay tron 16 o tren man hinh', THAY); console.log('XU, CAP', await chay('JSON.stringify([NT.t.xu,NT.t.cap])')); await chup('link-' + i)
         await moLai(); r = await vao(ten[i]); bao(r === false, nhan + ': tai lai khong phai tao nhan vat nua', r); await dung(nhan + ': tai lai van nhu cu, khong cat them', CHUNG); if (ban) await dung(nhan + ': chi reset mot lan', "Object.keys(localStorage).filter(k=>k.startsWith('nt3d_vu')).length===1")
-        await chay("(async()=>{const p=NT.CHUNG.M.phong;p.dong(true);await p.ghiGop('d/don/d1/nv',{" + khoa[i] + ":null});await p.ghiGop('ng',{[p.uid]:null})})().then(()=>1)")
+        await chay("(async()=>{const p=NT.CHUNG.M.phong;p.dong(true);for(let q=0;q<3;q++){await p.ghiGop('d/don/d1/nv',{" + khoa[i] + ":null});await new Promise(f=>setTimeout(f,1500))}await p.ghiGop('ng',{[p.uid]:null})})().then(()=>1)")
     }
     if (loi.length) { ma = 2; console.log('LOI', loi.join('\n')) } else console.log('DAT  khong co loi JS'); ws.close()
 } catch (e) { console.log('HONG', e.stack); ma = 1 } finally { c.kill('SIGKILL'); sv.close() } process.exit(ma)
