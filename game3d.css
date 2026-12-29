@@ -33,3 +33,7 @@ html.bi-phong,html.bi-phong *{touch-action:pan-x pan-y pinch-zoom}
 
 #z-cn{font-size:24px!important}.bt{display:grid;place-items:center;height:62px;font-size:40px;line-height:1}.luoi.ba{grid-template-columns:repeat(3,1fr)}.muc.xanh{background:#a9d977}
 .nho{border:0;border-radius:11px;min-height:42px;padding:6px 12px;background:#7cc23f;color:#fff;font-size:14px;flex:none}.nho.mo{background:#b9a58a}.dong-khu{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;padding:9px 11px;border-radius:12px;background:#fff4d9;font-size:15px}.trong .cach{margin-top:12px}
+
+.giay2 .ten-game{display:grid;justify-items:center;gap:2px;margin:2px 0 4px;line-height:1.22}.ten-game span{display:block;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:7px #fffaf0;filter:drop-shadow(0 3px 0 #7a4119)}
+.ten-game span:first-child{font-size:clamp(30px,9vw,44px);color:#4f9a24;transform:rotate(-2deg)}.ten-game span:last-child{font-size:clamp(42px,13.5vw,64px);color:#e2452a;transform:rotate(1deg)}
+@media (orientation:landscape) and (max-height:520px){.ten-game span:first-child{font-size:28px}.ten-game span:last-child{font-size:40px}}
