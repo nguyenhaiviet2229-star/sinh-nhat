@@ -38,7 +38,7 @@ export function taoMenuHat(X) {
         hang.replaceChildren(...ks.map(k => { const d = CAY[k], khoa = d.cap > t.cap, thieu = !khoa && t.xu < d.gia, hinh = h('span', 'mh-anh'), b = h('button', (khoa ? 'khoa' : thieu ? 'thieu' : '') + (k === t.hat ? ' chon' : ''), hinh, h('b', '', X.tenMon(k)), h('small', '', khoa ? `🔒 Cấp ${d.cap}` : d.gia ? so(d.gia) + ' xu' : 'Miễn phí'), h('small', '', phutChu(d.phut))); b.type = 'button'; b.dataset.k = k; b.onclick = () => chon(k); const ve = () => hinh.append(X.anh(X.hinh(k))); khoa ? choAnh.push(ve) : ve(); return b })); hang.scrollLeft = doi ? 0 : cu
     }
     function veChu() {
-        const { n, du, tien } = tinhHet(), a = tay ? ds.length > 1 ? `Chọn hạt cho ${ds.length} ô` : 'Chọn hạt giống' : 'Gieo tiếp ô trống', b = du < n ? `Đủ xu gieo ${du}/${n} ô: ${so(tien)} xu` : `Gieo hết ${n} ô trống: ${tien ? so(tien) + ' xu' : 'miễn phí'}`; if (a + b === veDau) return; veDau = a + b; ten.textContent = a; nHet.textContent = b; nHet.setAttribute('aria-label', `${b}, hạt ${X.tenMon(t.hat).toLowerCase()}`)
+        const { n, du, tien } = tinhHet(), a = tay ? ds.length > 1 ? `Đã chọn ${ds.length} ô` : 'Chọn hạt' : 'Gieo tiếp', b = du < n ? `Đủ xu gieo ${du}/${n} ô: ${so(tien)} xu` : `Gieo hết ${n} ô trống: ${tien ? so(tien) + ' xu' : 'miễn phí'}`; if (a + b === veDau) return; veDau = a + b; ten.textContent = a; nHet.replaceChildren(...b.split(/(?<=:) /).map((c, i) => h('span', '', i ? c : c + ' '))); nHet.setAttribute('aria-label', `${b}, hạt ${X.tenMon(t.hat).toLowerCase()}`)
     }
     /* Dấu trên các ô đã chọn: viền sáng và số thứ tự */
     const dau = []; let hinhV = null, mauV = null, matS = null
@@ -48,7 +48,7 @@ export function taoMenuHat(X) {
     }
     /* Ô vừa chọn nằm dưới menu thì đẩy khung nhìn lên vừa đủ thấy, đóng menu thì về chỗ cũ */
     const vv = new T.Vector3(); function dayKhung(dt, co) {
-        if (X.lech()) { day = dayToi = 0; dayKhung.co = false; return } const W = innerWidth, H = innerHeight; if (co && ds.length) { const [x, z] = X.tamO(ds.at(-1)), m = X.KC / 2; X.cam.updateMatrixWorld(); let y = -1e9, tr = 1e9; for (const [a, b] of [[-m, -m], [m, -m], [-m, m], [m, m]]) { vv.set(x + a, 0, z + b).project(X.cam); if (vv.z < 1) { const q = (1 - vv.y) * H / 2 + day; y = Math.max(y, q); tr = Math.min(tr, q) } } const can = y - (o.getBoundingClientRect().top - 12); if (can > dayToi) dayToi = Math.min(can, H * 0.45); else if (tr - dayToi < 90) dayToi = Math.max(0, can, Math.min(dayToi, tr - 90)) } else if (!co) dayToi = 0
+        if (X.lech()) { day = dayToi = 0; dayKhung.co = false; return } const W = innerWidth, H = innerHeight; if (co && ds.length) { const m = X.KC / 2, mep = o.getBoundingClientRect().top - 12; X.cam.updateMatrixWorld(); let y, tr, het = -1e9; for (const i of ds) { const [x, z] = X.tamO(i); y = -1e9; tr = 1e9; for (const [a, b] of [[-m, -m], [m, -m], [-m, m], [m, m]]) { vv.set(x + a, 0, z + b).project(X.cam); if (vv.z < 1) { const q = (1 - vv.y) * H / 2 + day; y = Math.max(y, q); tr = Math.min(tr, q) } } het = Math.max(het, y) } const can = Math.max(y - mep, Math.min(het - mep, tr - 90)); if (can > dayToi) dayToi = Math.min(can, H * 0.45); else if (tr - dayToi < 90) dayToi = Math.max(0, can, Math.min(dayToi, tr - 90)) } else if (!co) dayToi = 0
         day += (dayToi - day) * Math.min(1, dt * 9); if (Math.abs(dayToi - day) < 0.5) day = dayToi; if (day) X.cam.setViewOffset(W, H, 0, day, W, H); else if (dayKhung.co) X.cam.clearViewOffset(); dayKhung.co = !!day
     }
     function nhip(dt) {
