@@ -19,6 +19,7 @@ let ma = 1; try {
     const canh = async (ten, x, z, may) => { await chay(`D(${x},${z},Math.PI);NT.t.gio=.4;B(30);MAY(${may});1`); await chup(ten) }
     await chay("for(const [k,x,z] of [['c_dao',-3.6,-7],['c_luu',-7.5,-4.2],['c_cam',-4.6,-2.4]])if(NT.DO[k])NT.t.tt.push({k,x,z,g:x,q:1});console.log(Object.keys(NT.DO).filter(k=>NT.DO[k].qua).join());NT.veTT();1")
     await canh('d-dongco', -2, 3.5, '-1,2.6,10,-3,1.1,-4'); await canh('d-coGan', 6, 9, '6,1.3,12.5,6,.25,8'); await canh('d-cay', -4, 1, '-4.5,2.4,4.5,-4.8,2,-5'); await canh('d-tren', 0, 2, '4,15,14,0,0,-4')
+    await canh('d-xa', -25, 20, '-25,2.8,27,-22,.9,8'); console.log('DO CO', await chay("(()=>{const b=[];for(const [x,z] of [[0,2],[-25,20],[30,-30]]){D(x,z,Math.PI);B(20);NT.r.shadowMap.needsUpdate=true;NT.veHinh();b.push([NT.r.info.render.calls,NT.r.info.render.triangles])}return JSON.stringify(b)})()"))
     const V = (await chay("NT.CAYDS||''")) || ''
     const KS = 'xalach,carot,cucai,dau,khoaitay,luami,hanhtay,ngo,duachuot,cachua,bingo,duahau,huongduong,catim,otchuong,bapcai,suplo,toi,nhadam,otcay,dauhalan,khoailang,dua,oaihuong,vietquat,hoahong,nho,thanhlong,mia,nam,bapcaitim,sen,bivang,carotvang'.split(',')
     await chay(`TRONG(${JSON.stringify(KS)});1`); await chay("NT.t.tt=NT.t.tt.filter(d=>!NT.DO[d.k].qua);NT.veTT();1"); await canh('d-ruong', 7, 2.5, '8.5,8.5,8,8.5,0,-6.2'); await canh('d-ruongGan', 3, 6, '5,2.7,3.4,5.4,.4,-2.6'); await canh('d-ruongGan2', 9, 6, '11.5,2.7,3.4,11.5,.4,-2.6')
