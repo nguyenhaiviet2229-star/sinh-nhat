@@ -1,6 +1,7 @@
 // Cây mới từ cấp 13 và đồ trang trí người chơi tự đặt. Hình tự dựng
 import { T, vl, luoi, cau, hop, tru, ong, tien, nhom, thanh, VL, HT } from './chung.js'
 import * as C from './cay.js'
+import { RAU_DEP } from './cay-dep.js'
 import { chuongCon } from './vatnuoi.js'
 import { DO_LE } from './trangtri-le.js'
 const { bui, xoay, vong, cuong, laCong } = C
@@ -26,6 +27,7 @@ Object.assign(C.RAU, {
     bivang: ['Bí ngô vàng', () => { const g = new T.Group(), m = vl('#ffc52e', { roughness: 0.2, metalness: 0.5 }); vong(9, (i, a) => g.add(cau(0.2, m, Math.sin(a) * 0.14, 0.23, Math.cos(a) * 0.14, 0.72, 1.1, 0.72, 14))); g.add(ong([[0, 0.42, 0], [0.01, 0.51, 0], [0.07, 0.57, 0.02]], 0.03, '#5d7a2a', 8)); for (const a of [0.5, 2.6, 4.4]) g.add(xoay(laCong(0.42, 0.18, 0.8, '#4c9a2c', { gon: 0.08 }), a, 0.8, Math.sin(a) * 0.12, 0.02, Math.cos(a) * 0.12)); return g }],
     carotvang: ['Cà rốt vàng', () => nhom(tien([[0, -0.08], [0.08, 0.02], [0.13, 0.18], [0.11, 0.25], [0, 0.27]], vl('#ffd034', { roughness: 0.2, metalness: 0.5 })), ...vong(10, (i, a) => xoay(laCong(0.46 + (i % 3) * 0.08, 0.055, 0.6, i % 2 ? '#4fa62c' : '#8be04a', { gon: 0.7 }), a, 0.05, 0, 0.24, 0)))],
 })
+for (const k in RAU_DEP) if (C.RAU[k]) C.RAU[k][1] = RAU_DEP[k]
 /* Đồ trang trí. Rào dài 1.35 dọc trục x, giữa ở gốc */
 const L = 1.35, TR = () => vl('#fffaf0', { roughness: 0.6 }), SAT = () => vl('#2d3438', { roughness: 0.4 }), DA = i => ['#b3aaa0', '#9c938a', '#c4bbb0', '#8d857d'][i % 4]
 const da = (w, h, d, i, x, y, z) => hop(w, h, d, DA(i), x, y, z, 0.05), mai = (w, h, d, m) => { const g = new T.Group(); for (const s of [-1, 1]) { const l = Math.hypot(d / 2, h), t = hop(w, 0.07, l + 0.1, m, 0, h / 2, s * d / 4, 0.02); t.rotation.x = s * Math.atan2(h, d / 2); g.add(t) } return g }
