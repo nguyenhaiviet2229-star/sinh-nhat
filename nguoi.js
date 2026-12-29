@@ -70,7 +70,7 @@ function mu(kieu, mau = '#d23a22') {
     return g
 }
 // Người chỉ có một nên dựng nét hơn cây cối
-export function nguoi(o) { const c = { ...NET }; NET.cau = Math.max(NET.cau, 0.8); NET.hop = Math.max(NET.hop, 2); try { return dungNguoi(o) } finally { NET.cau = c.cau; NET.hop = c.hop } }
+export function nguoi(o) { if (NET.gon) return dungNguoi(o); const c = { ...NET }; NET.cau = Math.max(NET.cau, 0.8); NET.hop = Math.max(NET.hop, 2); try { return dungNguoi(o) } finally { NET.cau = c.cau; NET.hop = c.hop } }
 function dungNguoi(o = {}) {
     const { da = 0, kieuToc = 'ngan', mauToc = MAU_TOC[1], mat = '#3f8f52', doMac = 'yem', mauDo = '#3565b8', mauAo = '#e8553a', kieuMu = 'khong', mauMu, kinh, rau, tan, gang, balo } = o
     const D = vl(DA[da], { roughness: 0.62, emissive: DA[da], emissiveIntensity: 0.2 }), D2 = vl('#' + new T.Color(DA[da]).multiply(new T.Color('#f0a08a')).getHexString(), { roughness: 0.6, emissive: DA[da], emissiveIntensity: 0.12 }), goc = new T.Group(), than = new T.Group(); goc.add(than)

@@ -7,6 +7,8 @@ export { T, mergeGeometries }
 export const NET = { cau: 1, la: [4, 8], hop: 3, game: false }
 let hat = 7
 export const ng = (a = 1, b) => { hat = (hat * 16807) % 2147483647; const r = hat / 2147483647; return b === undefined ? r * a : a + r * (b - a) }
+// Dựng gọn cho người và xe của bạn chơi chung: ít mặt, ít lần vẽ
+export const dungGon = f => { const c = { ...NET }; Object.assign(NET, { cau: 0.5, hop: 1, gon: true }); try { return f() } finally { NET.gon = false; NET.cau = c.cau; NET.hop = c.hop } }
 export const datHat = n => { hat = n }
 const nho = new Map()
 export function vl(mau, them = {}) { const k = mau + JSON.stringify(them); if (!nho.has(k)) nho.set(k, new T.MeshStandardMaterial({ color: mau, roughness: 0.72, ...them })); return nho.get(k) }
@@ -59,6 +61,7 @@ export const vaiCaro = xanh => { const k = 'caro' + !!xanh; if (!nho.has(k)) nho
 /* Gộp nhiều khối thành ít lần vẽ: màu nướng vào đỉnh, dùng chung vật liệu. Nhóm có userData.khop là khớp cử động, để riêng */
 const vatChung = new Map()
 function chungVat(m) {
+    if (NET.gon) { const k = 'gon' + (m.map?.uuid || ''); if (!vatChung.has(k)) vatChung.set(k, new T.MeshStandardMaterial({ map: m.map, side: T.DoubleSide, vertexColors: true, roughness: 0.6 })); return vatChung.get(k) }
     const k = [m.map ? m.map.uuid : '-', m.side, m.roughness < 0.42 ? 1 : 0, m.metalness > 0.4 ? 1 : 0].join(); if (!vatChung.has(k)) vatChung.set(k, new T.MeshStandardMaterial({ map: m.map, side: m.side, vertexColors: true, roughness: m.roughness < 0.42 ? 0.35 : 0.8, metalness: m.metalness > 0.4 ? 0.5 : 0 })); return vatChung.get(k)
 }
 export function gopKhoi(goc, sau = true) {
