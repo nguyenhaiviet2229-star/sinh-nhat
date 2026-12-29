@@ -2,7 +2,7 @@
 import { T, NET, vl, hoaTiet, gopKhoi } from './chung.js'
 import { dungCho, CUA, DAT_SAP, COT, CHAU, KHACH, DI_DAO, DAO } from './cho-lang.js'
 import { thuCung, dangThu } from './thucung.js'
-import { PET, DO_MUA, NV0, giaDo, coDoMac, so } from './luat.js'
+import { PET, CAP_PET, DO_MUA, NV0, giaDo, coDoMac, so } from './luat.js'
 import { TOC, DO, MU, GIAY, MAU_MU } from './nguoi.js'
 import { banCao } from './nhay.js'
 const NEN = 0.05, BK = 11.7, VAO = { x: 0, z: 7.4, g: Math.PI }
@@ -39,10 +39,15 @@ export function taoCho(X) {
     const the = (hinh, ten, dong, lop, f) => { const b = h('button', lop, hinh, ten, h('small', '', dong)); b.onclick = f; return b }
     let xemThu = 'cho', nhomDo = 'doMac'; const xemDo = {}
     const khungXem = (hinh, ten, dong, ...nutBam) => h('div', 'xem-hang', hinh, h('div', '', h('b', '', ten), h('small', '', dong), ...nutBam))
+    const khoaThu = k => t.cap < PET[k].cap && !coDoMac(t.nv, 'pet', k), nhacThu = k => tin(`${PET[k].ten}: cần lên cấp ${PET[k].cap} mới mua được`)
+    // Đường mua thú cưng duy nhất: chưa đủ cấp thì không mua được, không trừ xu
+    function muaThu(k) { const d = PET[k]; if (!d || coDoMac(t.nv, 'pet', k)) return false; if (t.cap < d.cap) return nhacThu(k), false; if (!tra(d.gia)) return false; t.nv.co = [...(t.nv.co || []), 'pet:' + k]; return true }
+    // Lên cấp lúc đang xem tiệm thì vẽ lại cho ổ khoá mở ngay
+    const lenCap = () => { if (X.bangMo() && $('bang').querySelector('h2').textContent === 'Tiệm thú cưng') moThuCung() }
     function moThuCung() {
         const nv = t.nv, k = xemThu, d = PET[k], co = coDoMac(nv, 'pet', k), theo = nv.pet === k, dat = v => { nv.pet = v; X.doiNv(); X.dungPet(); luu(); moThuCung() }
-        moBang('Tiệm thú cưng', khungXem(anh(hinhThu(k)), d.ten, theo ? 'Đang đi cùng bạn' : co ? 'Đã là của bạn' : `Giá ${so(d.gia)} xu`, theo ? nut('Cho ở nhà', 'muc', () => dat('')) : co ? nut('Dắt theo', 'muc xanh', () => { dat(k); X.mungPet() }) : nut(`Mua ${so(d.gia)} xu`, 'muc xanh', () => { if (!tra(d.gia)) return; nv.co = [...(nv.co || []), 'pet:' + k]; dat(k); X.mungPet() })),
-            h('p', '', 'Thú cưng là của riêng bạn, đi theo và thỉnh thoảng nhặt được xu.'), h('div', 'luoi ba', ...Object.entries(PET).map(([q, p]) => the(anh(hinhThu(q)), p.ten, nv.pet === q ? 'Đi cùng bạn' : coDoMac(nv, 'pet', q) ? 'Đã có' : so(p.gia) + ' xu', q === k ? 'chon' : '', () => { xemThu = q; not(620, 0.07); moThuCung() }))))
+        moBang('Tiệm thú cưng', khungXem(anh(hinhThu(k)), d.ten, theo ? 'Đang đi cùng bạn' : co ? 'Đã là của bạn' : `Giá ${so(d.gia)} xu`, theo ? nut('Cho ở nhà', 'muc', () => dat('')) : co ? nut('Dắt theo', 'muc xanh', () => { dat(k); X.mungPet() }) : khoaThu(k) ? nut(`🔒 Mở ở cấp ${d.cap}`, 'muc', () => muaThu(k)) : nut(`Mua ${so(d.gia)} xu`, 'muc xanh', () => { if (!muaThu(k)) return; dat(k); X.mungPet() })),
+            h('p', '', (t.cap < CAP_PET ? `Lên cấp ${CAP_PET} mới mua được thú cưng. ` : '') + 'Thú cưng là của riêng bạn, đi theo và thỉnh thoảng nhặt được xu.'), h('div', 'luoi ba', ...Object.entries(PET).map(([q, p]) => the(anh(hinhThu(q)), p.ten, nv.pet === q ? 'Đi cùng bạn' : coDoMac(nv, 'pet', q) ? 'Đã có' : khoaThu(q) ? `Mở ở cấp ${p.cap}` : so(p.gia) + ' xu', (khoaThu(q) ? 'khoa o-khoa ' : '') + (q === k ? 'chon' : ''), () => { xemThu = q; not(620, 0.07); moThuCung(); if (khoaThu(q)) nhacThu(q) }))))
     }
     const khoac = (nv, k, v) => ({ [k]: v, ...(k === 'kieuMu' ? { mauMu: MAU_MU[v] } : {}), ...MAU_HOP[v] }), GOC = { doMac: 'ca', kieuToc: 'dau', kieuMu: 'mu', kieuGiay: 'chan' }
     function moQuanAo(n = nhomDo) {
@@ -73,5 +78,5 @@ export function taoCho(X) {
         
     }
     function veHinh() { const sang = r.toneMappingExposure; r.toneMappingExposure = 0.92; r.render(canh, cam); r.toneMappingExposure = sang }
-    return { vao, ve, mo, chan, cao, CAO_MAX: TRAN - 1.85, get vatCan() { return [['Đài phun nước', 0, -2.2, 1.72], ...DAT_SAP.map(([k, x, z]) => ['Sạp ' + k, x, z, 1.25]), ...COT.map(([x, z]) => ['Cột đèn', x, z, 0.16]), ...CHAU.map(([x, z]) => ['Chậu cây', x, z, 0.42]), ...KHACH.slice(1).map(([x, z]) => ['Khách', x, z, 0.32]), ...Object.keys(HOP).map(k => ['Tiệm ' + k, CUA[k].x, CUA[k].z, 2.8])] }, cham, chay, mayQuay, veHinh, CUA, NEN, get o() { return oCho }, get canh() { return canh }, get dangDi() { return dangDi }, get traiCu() { return traiCu } }
+    return { vao, ve, mo, muaThu, lenCap, chan, cao, CAO_MAX: TRAN - 1.85, get vatCan() { return [['Đài phun nước', 0, -2.2, 1.72], ...DAT_SAP.map(([k, x, z]) => ['Sạp ' + k, x, z, 1.25]), ...COT.map(([x, z]) => ['Cột đèn', x, z, 0.16]), ...CHAU.map(([x, z]) => ['Chậu cây', x, z, 0.42]), ...KHACH.slice(1).map(([x, z]) => ['Khách', x, z, 0.32]), ...Object.keys(HOP).map(k => ['Tiệm ' + k, CUA[k].x, CUA[k].z, 2.8])] }, cham, chay, mayQuay, veHinh, CUA, NEN, get o() { return oCho }, get canh() { return canh }, get dangDi() { return dangDi }, get traiCu() { return traiCu } }
 }

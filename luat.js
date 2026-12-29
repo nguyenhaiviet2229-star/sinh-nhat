@@ -73,7 +73,9 @@ export const NANG = {
     ao: { ten: 'Ao rộng hơn', bt: '🐟', ta: 'Nuôi thêm 4 con cá mỗi bậc', gia: 350, max: 3 },
 }
 export const giaNang = (k, bac) => Math.round(NANG[k].gia * 2.4 ** bac / 10) * 10
-export const PET = { cho: { ten: 'Chó Shiba', bt: '🐶', gia: 600 }, meo: { ten: 'Mèo mướp', bt: '🐱', gia: 600 }, vit: { ten: 'Vịt con', bt: '🐥', gia: 1200 }, tho: { ten: 'Thỏ trắng', bt: '🐰', gia: 1500 }, canhcut: { ten: 'Cánh cụt', bt: '🐧', gia: 3000 }, cao: { ten: 'Cáo nhỏ', bt: '🦊', gia: 4500 }, gautruc: { ten: 'Gấu trúc', bt: '🐼', gia: 9000 }, rong: { ten: 'Rồng con', bt: '🐲', gia: 20000 } }
+// Thú cưng đi theo người: từ cấp CAP_PET mới mua được, ai có sẵn thì vẫn dùng. Con nào muốn mở muộn hơn thì đặt cap riêng cao hơn
+export const CAP_PET = 10
+export const PET = { cho: { ten: 'Chó Shiba', bt: '🐶', gia: 600, cap: CAP_PET }, meo: { ten: 'Mèo mướp', bt: '🐱', gia: 600, cap: CAP_PET }, vit: { ten: 'Vịt con', bt: '🐥', gia: 1200, cap: CAP_PET }, tho: { ten: 'Thỏ trắng', bt: '🐰', gia: 1500, cap: CAP_PET }, canhcut: { ten: 'Cánh cụt', bt: '🐧', gia: 3000, cap: CAP_PET }, cao: { ten: 'Cáo nhỏ', bt: '🦊', gia: 4500, cap: CAP_PET }, gautruc: { ten: 'Gấu trúc', bt: '🐼', gia: 9000, cap: CAP_PET }, rong: { ten: 'Rồng con', bt: '🐲', gia: 20000, cap: CAP_PET } }
 // Đồ mới bán bằng xu ở tiệm quần áo. Kiểu nào không có trong bảng này thì miễn phí
 export const DO_MUA = { kieuToc: { nam: 800, song: 1200, haiduoi: 1500 }, doMac: { aodai: 2500, gaubong: 3000, sieunhan: 4000, congchua: 6000 }, kieuMu: { taimeo: 800, ech: 1200, noel: 1500, phuthuy: 2200 }, kieuGiay: { depbong: 600, canh: 1800 } }
 // Đồ đã mua ghi trong nv.co dạng 'kieuMu:ech' hay 'pet:cho', nên lưu theo từng người
