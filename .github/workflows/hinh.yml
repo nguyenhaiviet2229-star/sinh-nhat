@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - run: npm init -y >/dev/null && npm i --no-audit --no-fund three@0.188 esbuild && mkdir -p ra && npx esbuild canhthat.js --bundle --format=esm --outfile=ra/g.js && cp -r index.html font ra/
+      - run: npm init -y >/dev/null && npm i --no-audit --no-fund three@0.180.0 esbuild && mkdir -p ra && npx esbuild canhthat.js --bundle --format=esm --outfile=ra/g.js && cp -r index.html font ra/
       - run: CHROME="$(which google-chrome)" timeout 300 node chup.mjs ${{ matrix.c }}
       - uses: actions/upload-artifact@v4
         with: { name: "${{ matrix.c }}", path: ket-qua, retention-days: 3 }
