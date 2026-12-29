@@ -131,3 +131,11 @@ body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellips
 .nhomcon.bon{grid-template-columns:repeat(4,minmax(0,1fr))}.xem-hang{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;margin:0 0 9px;padding:8px;border-radius:16px;background:#fff}.xem-hang img{display:block;width:112px;height:112px;border-radius:13px;background:#ffe3e4;object-fit:cover}.xem-hang div{min-width:0;display:grid;gap:3px}.xem-hang b{font-size:16px}.xem-hang small{font-size:13px;font-weight:500;color:#8a5a6a}.xem-hang .muc{margin-top:5px}
 /* Ổ khoá trên thẻ chưa đủ cấp */
 .luoi button.o-khoa{position:relative}.luoi button.o-khoa::after{content:'🔒';position:absolute;top:5px;right:7px;font-size:20px;line-height:1}
+
+/* Nút Gửi đơn: nằm ngay dưới tiêu đề đơn, thiếu đồ thì mờ, đủ đồ thì sáng */
+.game #don .gui-don,.trong .gui-don{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;margin:5px 0 0;padding:6px 12px;border:2px solid #d9c3c3;border-radius:16px;background:#eadcd7;color:#745561;font-size:16px;font-weight:700;white-space:nowrap;text-align:center;text-shadow:none;touch-action:manipulation}.trong .gui-don{min-height:52px;margin:0 0 11px;font-size:18px}
+.game #don .gui-don.sang,.trong .gui-don.sang{border-color:#dff0c8;background:#3f7d2b;color:#fff}.gui-don b{color:inherit;font-weight:700}.gui-don.sang b{color:#ffe27a}
+.gui-don.sang::after{content:"";position:absolute;inset:-5px;border:3px solid #ffd54a;border-radius:20px;pointer-events:none;animation:gui-sang 1.5s ease-in-out infinite}@keyframes gui-sang{0%,100%{opacity:.25;transform:scale(.98)}50%{opacity:1;transform:scale(1.02)}}
+.gui-don:active{transform:scale(.97)}.game #don .gui-don+.than-don{margin-top:7px}
+.xu-bay{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#ffc928;border:2px solid #9a6410;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){.gui-don.sang::after{animation:none}}

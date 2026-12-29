@@ -37,7 +37,7 @@ export const CA = {
     cahoi: { ten: 'Cá hồi', bt: '🍣', giong: 45, phut: 30, ban: 95, xp: 6, cap: 8, mau: '#f08a78' }, cavang: { ten: 'Cá vàng', bt: '✨', giong: 170, phut: 90, ban: 300, xp: 12, cap: 15, mau: '#ffc928' },
 }
 // Đơn hàng: tồn tại đúng một ngày trong game, càng lên cấp càng khó và trả càng hậu
-export const DON = { phut: NGAY_PHUT, bac: [{ ten: 'đồng', bt: '🥉', tu: 1, nhan: 1.1 }, { ten: 'bạc', bt: '🥈', tu: 8, nhan: 1.2 }, { ten: 'vàng', bt: '🥇', tu: 20, nhan: 1.3 }] }
+export const DON = { phut: NGAY_PHUT, themCap: 0.01, xuCap: 5, bac: [{ ten: 'đồng', bt: '🥉', tu: 1, nhan: 1.1 }, { ten: 'bạc', bt: '🥈', tu: 8, nhan: 1.2 }, { ten: 'vàng', bt: '🥇', tu: 20, nhan: 1.3 }] }
 export const CB = {
     nuoctao: { ten: 'Nước táo', bt: '🧃', can: { tao: 3 }, phut: 2, ban: 30, xp: 3, cap: 2 }, banhmi: { ten: 'Bánh mì', bt: '🍞', can: { luami: 3 }, phut: 3, ban: 115, xp: 4, cap: 3 },
     nuoccam: { ten: 'Nước cam', bt: '🍊', can: { cam: 3 }, phut: 3, ban: 49, xp: 4, cap: 3 }, trungchien: { ten: 'Trứng chiên hành', bt: '🍳', can: { trung: 3, hanhtay: 1 }, phut: 3, ban: 105, xp: 4, cap: 3 },
@@ -65,8 +65,8 @@ export const NHOM_BEP = {
 export const CHO = { phut: 15, mon: 6, tu: 1.2, buoc: 0.05, bac: 8 }
 const bam = (k, p) => { let n = p * 7919 + 17; for (const c of k) n = Math.imul(n ^ c.charCodeAt(0), 16777619) >>> 0; n ^= n >>> 15; n = Math.imul(n, 2246822519) >>> 0; return (n ^ n >>> 13) >>> 0 }
 export const phienCho = luc => Math.floor(luc / (CHO.phut * 6e4)), monCho = (p, cap) => { const ds = Object.keys(CB).sort((a, b) => CB[a].cap - CB[b].cap), toi = Math.max(cap, CB[ds[CHO.mon - 1]].cap); return ds.filter(k => CB[k].cap <= toi).sort((a, b) => bam(a, p) - bam(b, p)).slice(0, CHO.mon) }, nhanCho = (k, p) => CHO.tu + bam(k + 'g', p) % (CHO.bac + 1) * CHO.buoc
-// Tiền đơn hàng: tính theo giá bán lẻ cao nhất (món đang có ⭐ gấp rưỡi, món nấu lúc phố trả cao nhất) rồi mới nhân theo bậc đơn, nên giao đơn luôn lời hơn bán lẻ
-export const giaDon = (mon, bac, nang = {}) => Math.round(mon.reduce((a, { k, n }) => a + n * (CB[k] ? CB[k].ban * (CHO.tu + CHO.bac * CHO.buoc) * (1 + (nang.quay || 0) * 0.05) : (CAY[k] || QUA[k] || CA[k]).ban * 1.5), 0) * (1 + (nang.gio || 0) * 0.04) * DON.bac[bac].nhan) + 25
+// Tiền đơn hàng: tính theo giá bán lẻ cao nhất (món đang có ⭐ gấp rưỡi, món nấu lúc phố trả cao nhất) rồi mới nhân theo bậc đơn, nên giao đơn luôn lời hơn bán lẻ. Mỗi cấp trả thêm 1% và 5 xu
+export const giaDon = (mon, bac, nang = {}, cap = 1) => Math.round(mon.reduce((a, { k, n }) => a + n * (CB[k] ? CB[k].ban * (CHO.tu + CHO.bac * CHO.buoc) * (1 + (nang.quay || 0) * 0.05) : (CAY[k] || QUA[k] || CA[k]).ban * 1.5), 0) * (1 + (nang.gio || 0) * 0.04) * DON.bac[bac].nhan * (1 + DON.themCap * (cap - 1))) + 25 + DON.xuCap * (cap - 1)
 export const NANG = {
     dungcu: { ten: 'Dụng cụ xịn', bt: '⛏️', ta: 'Làm việc nhanh hơn 10% mỗi bậc', gia: 150, max: 5 }, giay: { ten: 'Giày chạy', bt: '👟', ta: 'Đi nhanh hơn 6% mỗi bậc', gia: 120, max: 5 }, gio: { ten: 'Khéo bán hàng', bt: '🧺', ta: 'Bán được giá hơn 4% mỗi bậc', gia: 300, max: 5 },
     giong: { ten: 'Giống tốt', bt: '🌱', ta: 'Cây mới gieo lớn nhanh hơn 5% mỗi bậc', gia: 400, max: 5 }, xuong: { ten: 'Thêm bếp', bt: '🔥', ta: 'Xưởng làm thêm 1 món cùng lúc', gia: 500, max: 4 },
