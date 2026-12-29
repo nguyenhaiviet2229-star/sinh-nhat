@@ -17,9 +17,9 @@ export function phang(t) {
 }
 const tach = S => { const m = new Map(); for (const k in S) if (!RIENG.includes(k)) { const v = S[k]; if (v && typeof v === 'object') for (const j in v) { if (v[j] !== null && v[j] !== undefined && v[j] !== 0) m.set(k + '/' + j, v[j]) } else if (v) m.set(k, v) } return m }
 const thayRuot = (o, moi) => { for (const k in o) delete o[k]; return Object.assign(o, moi) }
-export function taoTraiChung({ t, may, ap, tong, datTong, nay, giayNgay }) {
+export function taoTraiChung({ t, may, cat, ap, tong, datTong, nay, giayNgay }) {
     let ma = null, goc = null, bay = null, seq = 0, luu0 = null, p = null, lan = -1, cho = 0, choKhop = 0, choGio = 0, gioCu = '', muaCu = '', muaGui = null
-    const ph = () => { const k = may(); return p.S?.d?.don?.d0?.ph?.[k] || 0 }, may0 = () => p.S?.d?.don?.d0 || {}
+    const ph = () => { const k = bay?.may || may(); return p.S?.d?.don?.d0?.ph?.[k] || 0 }, may0 = () => p.S?.d?.don?.d0 || {}
     /* Ghi một dòng vào bản lưu đang chơi */
     function dat(q, v, co) {
         const [a, b] = q.split('/'); co[a] = 1
@@ -36,18 +36,18 @@ export function taoTraiChung({ t, may, ap, tong, datTong, nay, giayNgay }) {
         for (const q of new Set([...goc.keys(), ...nen.keys()])) { const g = goc.get(q), n = nen.get(q); if (g === n) continue; const c = nayCo.get(q); if (laDem(q)) dat(q, (c || 0) + (n || 0) - (g || 0), co); else if (c === g) dat(q, n, co) }
         goc = nen; if (Object.keys(co).length) ap(co)
     }
-    const guiBay = () => { const b = bay, than = { ['ph/' + may()]: b.seq }; for (const [q, v] of b.ops) than[q] = laDem(q) ? { '.sv': { increment: v } } : v; b.hong = false; b.luc = Date.now(); p.guiTrai(than).catch(() => { b.hong = true; b.lan = p.dau; p.noiLai() }) }
+    const guiBay = () => { const b = bay, than = { ['ph/' + (b.may ||= may())]: b.seq }; for (const [q, v] of b.ops) than[q] = laDem(q) ? { '.sv': { increment: v } } : v; b.hong = false; b.luc = Date.now(); p.guiTrai(than).catch(() => { b.hong = true; b.lan = p.dau; p.noiLai() }) }
     function day() {
         if (bay) { if (bay.hong ? p.dau !== bay.lan : Date.now() - bay.luc > 9000) { if (bay.hong) guiBay(); else { bay.hong = true; bay.lan = p.dau; p.noiLai() } } return }
         const c = phang(t), ops = []; for (const q of new Set([...c.keys(), ...goc.keys()])) { const a = c.get(q), g = goc.get(q); if (a !== g) ops.push([q, laDem(q) ? (a || 0) - (g || 0) : a ?? null]) }
-        if (ops.length) { seq = Math.max(seq + 1, Date.now()); bay = { seq, ops }; goc = c; guiBay() }
+        if (ops.length) { seq = Math.max(seq + 1, Date.now()); bay = { seq, ops, may: may() }; goc = c; guiBay() }
     }
-    const nhat = () => structuredClone(Object.fromEntries(KHOA_CHUNG.map(k => [k, t[k]]))), CO_HET = { dat: 1, tt: 1, dan: 1, ngay: 1 }
+    const CO_HET = { dat: 1, tt: 1, dan: 1, ngay: 1 }
     function phuc() { const r = t.rieng; if (!r) return; delete t.rieng; if (r.ban) Object.assign(t, r.ban); t.trai = r.trai; t.chao = Math.min(t.chao, t.ngay); goc = bay = luu0 = p = null; ma = null; datTong(r.tong + r.gop); ap(CO_HET) }
-    /* Vào một trại. Trại của mình thì mang theo nông trại đang chơi, trại người khác thì cất nông trại của mình đi */
+    /* Vào trại của cả nhà. Trại còn trống thì một người duy nhất mang nông trại đang chơi lên, đợi một lát để biết ai cũng đang vào. Trại có sẵn thì cất nông trại riêng trên máy đi rồi theo trại chung */
     function vao(q) {
-        p = q; const S0 = may0(), co = S0.ngay !== undefined; if (!co && !p.laChu) { p = null; return false }
-        if (p.laChu) { if (t.rieng) phuc(); p = q } else if (t.trai !== p.ma || !t.rieng) { t.rieng ??= { tong: tong(), gop: 0 }; t.rieng.ban ??= nhat(); t.rieng.trai ??= t.trai }
+        p = q; const co = may0().ngay !== undefined; if (!co && !(q.lau > 2500 && q.nguoi().every(([k]) => k > q.uid))) { p = null; return false }
+        if (t.rieng) { phuc(); p = q } if (co && t.trai !== p.ma) cat()
         const cu = !co ? null : ma === p.ma && goc ? { goc, bay } : luu0?.ma === p.ma && t.trai === p.ma ? { goc: new Map(luu0.goc), bay: luu0.bay } : null, khac = t.trai !== p.ma; ma = p.ma; t.trai = ma; luu0 = null; lan = p.lan
         if (cu) { goc = cu.goc; bay = cu.bay; if (bay) { bay.hong = true; bay.lan = -1 } khop() } else if (co) { goc = phang(t); bay = null; khop() } else { goc = new Map(); bay = null }
         if (co) { nhanGio(true); if (khac) t.chao = t.ngay - 1; ap(CO_HET) } return true
@@ -60,5 +60,5 @@ export function taoTraiChung({ t, may, ap, tong, datTong, nay, giayNgay }) {
         if ((cho -= dt) < 0) { cho = 0.35; day() }
         if (muaGui || laTruong() && (choGio -= dt) < 0) { choGio = 5; const b = {}; if (laTruong()) b.gio = gioCu = JSON.stringify({ g: +t.gio.toFixed(5), l: Math.round(nay()) }); if (muaGui) b.mua = muaCu = muaGui; muaGui = null; p.guiTrai(b).catch(() => { }) }
     }
-    return { vao, phuc, nhip, laTruong, bo() { p = null }, baoMua(n) { if (p?.daVao) muaGui = JSON.stringify({ l: Math.round(nay()), n: Math.round(n), u: may() }) }, nap(v) { luu0 = v }, trangThai: () => goc && ma === t.trai ? { ma, goc: [...goc], bay: bay && { seq: bay.seq, ops: bay.ops } } : luu0, get yen() { return !!goc && !bay } }
+    return { vao, phuc, nhip, laTruong, bo() { p = null }, baoMua(n) { if (p?.daVao) muaGui = JSON.stringify({ l: Math.round(nay()), n: Math.round(n), u: may() }) }, nap(v) { luu0 = v }, trangThai: () => goc && ma === t.trai ? { ma, goc: [...goc], bay: bay && { seq: bay.seq, ops: bay.ops, may: bay.may } } : luu0, thay(b) { for (const k of KHOA_CHUNG) if (b[k] !== undefined) t[k] = structuredClone(b[k]); t.chao = Math.min(t.chao, t.ngay); ap(CO_HET) }, get yen() { return !!goc && !bay } }
 }
