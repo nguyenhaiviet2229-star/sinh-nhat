@@ -4,7 +4,7 @@ import * as C from './cay.js'
 import { GIO } from './canh.js'
 import { CON } from './vatnuoi.js'
 import { nhaNgoi, CUA_SO, NHA_TO } from './nha.js'
-import { BAN_DO, DAT, soCon, conCua, coCon } from './luat.js'
+import { BAN_DO, DAT, soCon as demCon, conCua, coCon } from './luat.js'
 export const KC = 2.7, GX = 1.75, GZ = -0.6, SO_O = DAT.max
 // Ruộng: t.dat là danh sách [cột, hàng] theo lưới, số thứ tự ô khớp với t.o. Ô đã thu về kho để null
 let datMo = [], soDat = new Map(); export const napDat = ds => { datMo = ds; soDat = new Map(); ds.forEach((d, i) => d && soDat.set(d.join(','), i)) }
@@ -102,7 +102,7 @@ ${hoa ? '' : `float con=uThua*mix(1.,.3,smoothstep(12.,48.,d)),hang=float(gl_Ins
         troi.position.set(tam.x, 0, tam.z); may.position.copy(troi.position); may.rotation.y = g * 0.004; sao.position.copy(troi.position)
     }
     // Chỉ hiện số con đã mua; heo hồng và heo nâu xen kẽ
-    const soCon = new Map([[bh, 0], [bd, 0], [bg, 0], [bb, 0], ...coMoi.map(([b]) => [b, 0])]), datDan = (d, c = con) => { dan = d; con = c; const n = k => cho[k] ? soCon({ dan, con }, k) : 0; for (const k in cho) rieng[k] = conCua({ con }, k); soCon.set(bh, Math.ceil(n('heo') / 2)); soCon.set(bd, Math.floor(n('heo') / 2)); soCon.set(bg, n('ga')); soCon.set(bb, n('bo')); for (const [b, k] of coMoi) soCon.set(b, n(k)); for (const [b, n] of soCon) xongCho(b, n) }
+    const soCon = new Map([[bh, 0], [bd, 0], [bg, 0], [bb, 0], ...coMoi.map(([b]) => [b, 0])]), datDan = (d, c = con) => { dan = d; con = c; const n = k => cho[k] ? demCon({ dan, con }, k) : 0; for (const k in cho) rieng[k] = conCua({ con }, k); soCon.set(bh, Math.ceil(n('heo') / 2)); soCon.set(bd, Math.floor(n('heo') / 2)); soCon.set(bg, n('ga')); soCon.set(bb, n('bo')); for (const [b, k] of coMoi) soCon.set(b, n(k)); for (const [b, n] of soCon) xongCho(b, n) }
     // Con vật đi lại theo toạ độ trong chuồng, chuồng dời đi đâu thì cả đàn theo tới đó
     let dan = {}, con = [], cho = {}; const rieng = {}, vang = new T.Color('#ffd84a'), trangTinh = new T.Color('#ffffff'), mauCon = new T.Color()
     // Con thứ i của loài k đã lớn tới đâu, 0 tới 1. Con lớn sẵn đứng trước, con mới mua đứng sau

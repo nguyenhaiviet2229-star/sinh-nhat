@@ -1,6 +1,6 @@
 // Tự nhận bản mới. Mã bản nằm ngay trong game.js (dong.mjs thay vào), nên luôn biết đúng code nào đang chạy dù địa chỉ ghi gì
 // Link game cho trình duyệt giữ trang tới 10 phút, máy chủ trung gian cũng vậy và không để ý phần sau dấu ?. Vì thế tải thử trang mới và game mới trước, đúng bản rồi mới chuyển
-export const BAN = '__BAN_GAME__', BAN_LUC = +'__BAN_LUC__' || 0
+export const BAN = '__BAN_GAME__', BAN_LUC = +'__BAN_LUC__' || 0, BAN_SO = +'__BAN_SO__' || 0 // tên 1.N: thu-github.mjs lấy số đang trên link cộng một
 const DANG = /^[0-9a-f]{8}$/, KHOA_LAN = 'nt3d-ban', KHOA_VAO = 'nt3d-tu-vao', GIAN = [5, 30, 90, 240, 300], TOI_DA = GIAN.length + 1, NHIP = 180000, ngu = ms => new Promise(f => setTimeout(f, ms))
 const doc = k => { try { return JSON.parse(sessionStorage.getItem(k)) } catch { return null } }, ghi = (k, v) => { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); return true } catch { return false } }
 /* Địa chỉ trang kèm mã bản, giữ nguyên các tham số khác */
@@ -44,7 +44,7 @@ export function taoBanMoi(X) {
         try { if (!moi) await kiem(); const b = moi || BAN, u = diaChi(location.href, `${b}-${Date.now().toString(36)}`); if (moi && await sanSang(b, u)) { for (let i = 0; i < 60 && !X.yen(); i++) await ngu(100); return chuyen(u) } X.tin('Bản mới chưa về tới, đợi vài phút rồi bấm lại nhé') } catch { X.tin('Chưa có mạng, có mạng rồi bấm lại nhé') } finally { dangDoi = false; if (n) { n.disabled = false; n.textContent = 'Cập nhật game' } }
     }
     if (chay) { setInterval(nhip, 1000); setInterval(kiem, NHIP); document.addEventListener('visibilitychange', kiem); addEventListener('pageshow', e => e.persisted && kiem()); addEventListener('online', kiem); kiem() }
-    return { BAN, chu: chay ? `Phiên bản ${BAN}` + (BAN_LUC ? `, đăng ${new Date(BAN_LUC).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'numeric' })}` : '') : 'Bản chạy thử', kiem, bam, get moi() { return moi }, get kieu() { return kieu }, get biKhoa() { return biKhoa },
+    return { BAN, chu: chay ? `Phiên bản 1.${BAN_SO}` : 'Bản chạy thử', kiem, bam, get moi() { return moi }, get kieu() { return kieu }, get biKhoa() { return biKhoa },
         /* Dữ liệu trên máy hoặc trên mạng đã thuộc bản mới hơn: ngừng ghi, nhắc cập nhật */
         khoa() { if (biKhoa) return; biKhoa = true; hoiLuc = 0; nhip() },
         /* Vừa tự cập nhật giữa lúc chơi thì vào lại luôn, khỏi gõ tên */
