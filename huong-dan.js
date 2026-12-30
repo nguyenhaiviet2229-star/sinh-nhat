@@ -68,10 +68,12 @@ export function taoHuongDan(X) {
         const B = BAI[dang].buoc[b], n = BAI[dang].buoc.length, W = innerWidth, H = innerHeight, d = B.den(), r = khungDich(d)
         if (!r && !B.doc && !B.luon || !bang.hidden && !(d instanceof Element && bang.contains(d))) { goc.hidden = true; return } // chưa thấy nút, hoặc đang mở bảng khác: đợi. Bước có luon thì chưa thấy chỗ vẫn hiện chữ
         const m = n > 1 && !tuCham ? `${b + 1}/${n}` : ''; if (chu.textContent !== B.chu) chu.textContent = B.chu; if (dem.textContent !== m) dem.textContent = m; nTiep.hidden = !B.doc; nHet.hidden = conLai().length < 3; goc.hidden = false; vong.hidden = mui.hidden = !r
+        // Nút trong cột bên trái thì ô chữ nằm bên phải, không đè lên các nút còn lại. Máy hẹp quá thì để như các nút khác
+        const cot = r && d instanceof Element && !!d.closest('#zoom'), con = cot ? W - r[2] - 55 : 0; o.style.maxWidth = con >= 216 ? con + 'px' : ''
         const w = o.offsetWidth, c = o.offsetHeight; if (!r) return dat(o, (W - w) / 2, H * 0.28)
         vong.style.width = r[2] - r[0] + 'px'; vong.style.height = r[3] - r[1] + 'px'; vong.style.borderRadius = r[4] ? '50%' : '18px'; dat(vong, r[0], r[1])
         const gx = (r[0] + r[2]) / 2, gy = (r[1] + r[3]) / 2, K = 46, ngang = kep(gx - w / 2, 8, W - w - 8), docY = kep(gy - c / 2, 8, H - c - 8), duoi = [r[3] + K + c < H - 8, ngang, r[3] + K, gx - 19, r[3] + 4, 180], tren = [r[1] - K - c > 8, ngang, r[1] - K - c, gx - 19, r[1] - 42, 0], trai = [r[0] - K - w > 8, r[0] - K - w, docY, r[0] - 42, gy - 19, -90], phai = [r[2] + K + w < W - 8, r[2] + K, docY, r[2] + 4, gy - 19, 90]
-        const q = [...(gy < H / 2 ? [duoi, tren] : [tren, duoi]), trai, phai].find(q => q[0]) || (gy < H / 2 ? [0, ngang, H - c - 8, gx - 19, r[3] + 4, 180] : [0, ngang, 8, gx - 19, r[1] - 42, 0]); dat(o, q[1], q[2]); dat(mui, q[3], q[4], q[5])
+        const q = [...(cot ? [phai] : []), ...(gy < H / 2 ? [duoi, tren] : [tren, duoi]), trai, phai].find(q => q[0]) || (gy < H / 2 ? [0, ngang, H - c - 8, gx - 19, r[3] + 4, 180] : [0, ngang, 8, gx - 19, r[1] - 42, 0]); dat(o, q[1], q[2]); dat(mui, q[3], q[4], q[5])
     }
     function nhip(dt) {
         lucDau += dt; if ((cho -= dt) > 0) return; cho = 0.08; if (!X.choi() || window.KHONG_HD) { goc.hidden = true; return }
