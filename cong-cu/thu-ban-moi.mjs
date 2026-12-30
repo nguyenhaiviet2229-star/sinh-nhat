@@ -33,7 +33,7 @@ let ma = 1; try {
     const giu = (ten, xu) => dung(ten + ': con nguyen xu, ten, tai khoan', `NT.t.xu===${xu}&&NT.CHUNG.M.tk.ten==='Bé Thử'&&NT.t.nv.kieuMu==='vuong'&&!!JSON.parse(localStorage.getItem('nt-tai-khoan')).rt||[NT.t.xu,NT.CHUNG.M.tk,NT.t.nv.kieuMu]`)
 
     // Ba phần chạy song song trên ba máy, mỗi phần một trại riêng: PHAN=1 | 2 | 3
-    const PHAN = process.env.PHAN || '1'; let b; if (PHAN !== '1') { dat({ d: A }); await mo(); await vao('Bé Thử'); await chay("NT.t.nv.kieuMu='vuong';NT.t.xu=622;1"); await doi('vao trai, luu het', TRONG + "&&NT.CHUNG.M.phong.S.d.don.d0.xu===622&&NT.CHUNG.M.phong.S.d.don.d1.nv.bethu.nv.includes('vuong')") }
+    const PHAN = process.env.PHAN || '1'; let b; if (PHAN !== '1') { dat({ d: PHAN === '4' ? CU : A }); await mo(); await vao('Bé Thử'); await chay("NT.t.nv.kieuMu='vuong';NT.t.xu=622;1"); await doi('vao trai, luu het', TRONG + "&&NT.CHUNG.M.phong.S.d.don.d0.xu===622&&NT.CHUNG.M.phong.S.d.don.d1.nv.bethu.nv.includes('vuong')") }
     if (PHAN === '1') {
     /* 1. Tái hiện trên bản cũ: hỏi thấy bản mới, nhưng lần tải lại vẫn nhận trang cũ */
     await mo(); await vao('Bé Thử'); await dung('ban cu: dang chay dung ban tren mang truoc do', `${SRC}.includes('v=0cfb6309')||${SRC}`); await chay("NT.t.nv.kieuMu='vuong';NT.t.xu=611;1"); await doi('ban cu: luu het len mang', TRONG + "&&NT.CHUNG.M.phong.S.d.don.d0.xu===611&&NT.CHUNG.M.phong.S.d.don.d1.nv.bethu.nv.includes('vuong')")
