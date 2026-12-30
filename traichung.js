@@ -10,7 +10,7 @@ export function phang(t) {
     const m = new Map(), dem = (p, v) => { if (v) m.set(p, v) }
     for (const k of DEM1) dem(k, t[k]); t.hc.forEach((v, i) => dem('hc/h' + i, v)); for (const k of DEM2) for (const j in t[k]) dem(k + '/' + j, t[k][j])
     for (const k of ['nuoi', 'anDan']) for (const j in t[k]) if (t[k][j]) m.set(k + '/' + j, JSON.stringify(t[k][j]))
-    t.dat.forEach((d, i) => { if (d) m.set('o/' + d[0] + '_' + d[1], t.o[i] ? JSON.stringify(t.o[i]) : '0') })
+    t.dat.forEach((d, i) => { if (d) m.set('o/' + d.join('_').replaceAll('.', ','), t.o[i] ? JSON.stringify(t.o[i]) : '0') })
     for (const k of DS) for (const d of t[k] ??= []) { d.id ??= maMoi(); m.set(k + '/' + d.id, JSON.stringify(d)) }
     for (const k of NGUYEN) if (t[k] !== undefined && t[k] !== null) m.set(k, JSON.stringify(t[k]))
     if (t.don) m.set('don', JSON.stringify({ ...t.don, bao: undefined, mon: t.don.mon.map(q => ({ ...q, c: 0 })) })); m.set('ngay', String(t.ngay)); return m
@@ -25,7 +25,7 @@ export function taoTraiChung({ t, may, cat, ap, tong, datTong, nay, giayNgay }) 
         const [a, b] = q.split('/'); co[a] = 1
         if (DEM1.includes(a)) t[a] = v || 0; else if (a === 'hc') t.hc[+b.slice(1)] = v || 0; else if (DEM2.includes(a)) { if (v || a === 'dan') t[a][b] = v || 0; else delete t[a][b] }
         else if (a === 'nuoi' || a === 'anDan') { if (v === undefined) delete t[a][b]; else t[a][b] = docJ(v, 0) }
-        else if (a === 'o') { const d = b.split('_').map(Number); let i = t.dat.findIndex(e => e && e[0] === d[0] && e[1] === d[1]); if (v === undefined) { if (i >= 0) { t.dat[i] = null; delete t.o[i]; co.dat = 1 } } else { if (i < 0) { i = t.dat.indexOf(null); if (i < 0) i = t.dat.length; t.dat[i] = d; co.dat = 1 } const o = docJ(v, 0); if (o) t.o[i] = o; else delete t.o[i] } }
+        else if (a === 'o') { const d = b.replaceAll(',', '.').split('_').map(Number); let i = t.dat.findIndex(e => e && e[0] === d[0] && e[1] === d[1]); if (v === undefined) { if (i >= 0) { t.dat[i] = null; delete t.o[i]; co.dat = 1 } } else { if (i < 0) { i = t.dat.indexOf(null); if (i < 0) i = t.dat.length; t.dat[i] = d; co.dat = 1 } const o = docJ(v, 0); if (o) t.o[i] = o; else delete t.o[i] } }
         else if (DS.includes(a)) { const i = t[a].findIndex(d => d.id === b), o = v === undefined ? null : docJ(v, null); if (!o) { if (i >= 0) t[a].splice(i, 1) } else if (i >= 0) thayRuot(t[a][i], o); else t[a].push(o) }
         else if (a === 'don') t.don = docJ(v, t.don); else if (a === 'ngay') t.ngay = +v || t.ngay; else if (NGUYEN.includes(a)) t[a] = docJ(v, a === 'voi' ? {} : a === 'cho' ? null : [])
     }

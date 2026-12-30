@@ -8,9 +8,12 @@ import { BAN_DO, DAT, soCon as demCon, conCua, coCon } from './luat.js'
 export const KC = 2.7, GX = 1.75, GZ = -0.6, SO_O = DAT.max
 // Ruộng: t.dat là danh sách [cột, hàng] theo lưới, số thứ tự ô khớp với t.o. Ô đã thu về kho để null
 let datMo = [], soDat = new Map(); export const napDat = ds => { datMo = ds; soDat = new Map(); ds.forEach((d, i) => d && soDat.set(d.join(','), i)) }
-export const tamLuoi = (a, b) => [GX + a * KC, GZ - b * KC], oLuoi = (x, z) => [Math.round((x - GX) / KC) || 0, Math.round((GZ - z) / KC) || 0]
+export const tamLuoi = (a, b) => [GX + a * KC, GZ - b * KC], luoiNua = (x, z) => [Math.round((x - GX) / KC * 2) / 2 || 0, Math.round((GZ - z) / KC * 2) / 2 || 0], leO = d => d.map(v => v - Math.floor(v))
+/* Khổ ruộng được đặt lệch nửa ô để lối đi giữa hai khổ chỉ rộng một viên gạch. Chỗ trống thì tính theo lưới của ô ruộng gần nhất, nên mua thêm là nối liền khổ đó */
+export const oLuoi = (x, z) => { const u = (x - GX) / KC, v = (GZ - z) / KC; let gan = 1e9, l = [0, 0]; for (const d of datMo) if (d) { const k = Math.hypot(d[0] - u, d[1] - v); if (k < gan) { gan = k; l = leO(d) } } return [Math.round(u - l[0]) + l[0] || 0, Math.round(v - l[1]) + l[1] || 0] }
+export const oDung = (a, b) => soDat.get(a + ',' + b) ?? -1
 export const tamO = i => datMo[i] ? tamLuoi(...datMo[i]) : [999, 999]
-export const oTai = (x, z) => soDat.get(oLuoi(x, z).join(',')) ?? -1
+export const oTai = (x, z) => { const u = (x - GX) / KC, v = (GZ - z) / KC, i = oDung(Math.round(u) || 0, Math.round(v) || 0); if (i >= 0) return i; const [a, b] = luoiNua(x, z); for (const p of [a, a - 0.5, a + 0.5]) for (const q of [b, b - 0.5, b + 0.5]) { const j = oDung(p, q); if (j >= 0 && Math.abs(u - p) <= 0.5 && Math.abs(v - q) <= 0.5) return j } return -1 }
 // Mọi thứ người chơi tự đặt. Nhà chính lúc đầu ở NHA0, dời đi thì datNha sửa luôn VAT_CAN
 export const NHA0 = { x: -9.2, z: -16.8, g: 0 }, NHA_R = 2.9, VAT_CAN = [[NHA0.x, NHA0.z, NHA_R]], RAO = []
 export const nhaTrai = () => { const n = nhaNgoi(); n.scale.setScalar(NHA_TO); return nhom(n) }
