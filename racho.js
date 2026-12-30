@@ -35,9 +35,9 @@ export function taoCho(X) {
     /* Đi và về */
     async function vao() {
         if (oCho || dangDi || !X.duocDi() || X.khoaMo('pho')) return; dangDi = true; const man = $('man-cho'); man.textContent = 'Đang ra phố…'; man.hidden = false; await nghi(40)
-        try { await chuan(); X.dap(); traiCu = { x: toi.x, z: toi.z, g: toi.g }; oCho = true; Object.assign(toi, VAO, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.add('o-cho'); not(523, 0.12, 0, 'triangle', 0.12, 784); if (!t.daCho) { t.daCho = 1; luu(); } } catch (e) { console.error(e); tin('Chưa ra phố được, thử lại nhé') } finally { man.hidden = true; dangDi = false }
+        try { await chuan(); X.dap(); traiCu = { x: toi.x, z: toi.z, g: toi.g }; oCho = true; $('hud').classList.add('o-cho'); Object.assign(toi, VAO, { v: 0, lam: 0, dich: null }); X.doiCanh(); not(523, 0.12, 0, 'triangle', 0.12, 784); if (!t.daCho) { t.daCho = 1; luu(); } } catch (e) { console.error(e); tin('Chưa ra phố được, thử lại nhé') } finally { man.hidden = true; dangDi = false }
     }
-    function ve() { if (!oCho || dangDi) return; oCho = false; Object.assign(toi, traiCu, { v: 0, lam: 0, dich: null }); X.doiCanh(); $('hud').classList.remove('o-cho'); X.dongBang(); not(784, 0.12, 0, 'triangle', 0.12, 523) }
+    function ve() { if (!oCho || dangDi) return; oCho = false; $('hud').classList.remove('o-cho'); Object.assign(toi, traiCu, { v: 0, lam: 0, dich: null }); X.doiCanh(); X.dongBang(); not(784, 0.12, 0, 'triangle', 0.12, 523) }
     /* Mở tiệm */
     const mo = k => { if (k === 'nongsan') return X.moCho(); if (k === 'quanao') return X.khoaMo('quanao') || moQuanAo(); if (k === 'thucung') return moThuCung(); const g = window.NT?.TROCHOI; g?.mo ? g.mo() : tin('Casino sắp mở, quay lại sau nhé') }
     function tra(g) { if (t.xu < g) return tin(`Cần ${so(g)} xu, bạn chưa đủ`), false; t.xu -= g; hienSo(); luu(); reo(); return true }
