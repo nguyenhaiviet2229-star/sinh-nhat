@@ -54,6 +54,7 @@ export function taoChucNang(X) {
     /* Bán lẻ từng cái mà chạm tới phần đơn hàng đang cần thì nhắc trước. Dừng một chút rồi bấm lại mới bán, bấm liên tay thì không lỡ bán mất */
     let nhacK = '', nhacLuc = 0, nhacCho = false; function giuDon(k) { const can = X.canDon(k); if (!can || t.kho[k] > can) return false; const g = performance.now(), qua = g - nhacLuc; nhacLuc = g; if (nhacK === k && qua < 5000 && (nhacCho || qua > 700)) { nhacCho = true; return false } nhacK = k; nhacCho = false; tin(`Đơn hàng đang cần ${can} ${tenMon(k).toLowerCase()}. Vẫn muốn bán thì lát bấm lại`); return true }
     function moKho(muc = 'nong', giu) {
+        if (X.oCho()) return // ở phố không có Kho, bán món thì vào tiệm nông sản
         const ve = () => moKho(muc, true)
         if (muc === 'tt' || muc === 'dat') return moBang(muc === 'tt' ? 'Kho: Trang trí' : 'Kho: Cây, chuồng', ...X.phanKhoDo(muc))
         const mon = muc === 'mon', het = Object.keys(t.kho).filter(k => t.kho[k] > 0 && NGUON(k) && !!CB[k] === mon); if (!mon && !giu && !het.some(k => nhomNong(k) === nhomKho)) nhomKho = NHOM_NONG.find(([n]) => het.some(k => nhomNong(k) === n))?.[0] || 'cay'

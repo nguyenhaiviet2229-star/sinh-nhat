@@ -61,7 +61,7 @@ export function taoHuongDan(X) {
     /* Đặt vòng sáng, mũi tên và ô chữ: chữ nằm phía nào đủ chỗ, không bao giờ che nút đang chỉ */
     const dat = (e, x, y, g = 0) => { e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)` + (g ? ` rotate(${g}deg)` : '') }, kep = (v, a, c) => Math.max(a, Math.min(c, v))
     function khungDich(d) {
-        if (!d) return null; if (d instanceof Element) { if (!d.isConnected || d.hidden) return null; const r = d.getBoundingClientRect(); if (!r.width) return null; if (bang.contains(d) && (r.bottom > innerHeight - 8 || r.top < 8)) d.scrollIntoView({ block: 'center' }); return [r.left - 5, r.top - 5, r.right + 5, r.bottom + 5, 0] }
+        if (!d) return null; if (d instanceof Element) { if (!d.isConnected || d.hidden || getComputedStyle(d).visibility === 'hidden') return null; const r = d.getBoundingClientRect(); if (!r.width) return null; if (bang.contains(d) && (r.bottom > innerHeight - 8 || r.top < 8)) d.scrollIntoView({ block: 'center' }); return [r.left - 5, r.top - 5, r.right + 5, r.bottom + 5, 0] }
         const [x, y] = X.chieu(d), R = 34, a = kep(x, R + 6, innerWidth - R - 6), c = kep(y, R + 60, innerHeight - R - 6); return [a - R, c - R, a + R, c + R, 1]
     }
     function ve() {
