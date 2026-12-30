@@ -56,7 +56,7 @@ html.bi-phong,html.bi-phong *{touch-action:pan-x pan-y pinch-zoom}
 @media (orientation:landscape) and (max-height:520px){#zoom{flex-direction:row}#z-tt{margin:0}}
 @media (orientation:portrait) and (max-width:760px){#nhac{top:152px}}
 
-#z-cn{font-size:24px!important}.bt{display:grid;place-items:center;height:62px;font-size:40px;line-height:1}.luoi.ba{grid-template-columns:repeat(3,1fr)}.muc.xanh{background:#a9d977}
+.bt{display:grid;place-items:center;height:62px;font-size:40px;line-height:1}.luoi.ba{grid-template-columns:repeat(3,1fr)}.muc.xanh{background:#a9d977}
 .nho{border:0;border-radius:11px;min-height:42px;padding:6px 12px;background:#7cc23f;color:#fff;font-size:14px;flex:none}.nho.mo{background:#b9a58a}.dong-khu{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;padding:9px 11px;border-radius:12px;background:#fff4d9;font-size:15px}.trong .cach{margin-top:12px}
 
 .giay2 .ten-game{display:grid;justify-items:center;gap:2px;margin:2px 0 4px;line-height:1.22}.ten-game span{display:block;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:7px #fffaf0;filter:drop-shadow(0 3px 0 #7a4119)}
@@ -73,7 +73,7 @@ html.bi-phong,html.bi-phong *{touch-action:pan-x pan-y pinch-zoom}
 @media (orientation:landscape) and (max-height:520px){.game #don{top:48px;transform:none}}
 
 /* Một icon giỏ, bên trong chia trang */
-.game #zoom #z-cn{width:54px;height:54px;border-radius:16px;font-size:29px!important}
+
 .tabs{display:flex;gap:6px;margin:0 0 10px;padding-bottom:4px;overflow-x:auto;flex:none;scrollbar-width:none;touch-action:pan-x;position:relative}.tabs::-webkit-scrollbar{display:none}.tabs *{touch-action:pan-x}
 .tabs button{flex:none;display:grid;justify-items:center;gap:1px;min-width:66px;min-height:52px;padding:5px 9px;border:0;border-radius:12px;background:#e6c58f;font-size:12.5px;white-space:nowrap}.tabs button span{font-size:21px;line-height:1.1}.tabs button.chon{background:#3f7fc1;color:#fff}
 
@@ -94,7 +94,7 @@ body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellips
 .khung{border-radius:50%}.khung>.anh{border:0;border-radius:50%;background:#ffe3e4}#xp{background:#fff;border-color:var(--phan)}#xp i{background:var(--hong)}
 .game #don .dau-don{border-radius:16px;padding:5px 14px}.gio-don{color:#b9506d}#don .than-don div,#don div{background:var(--kem);clip-path:none;border-radius:0 0 16px 16px;box-shadow:0 4px 10px rgb(120 60 80/.16)}#don .du{color:#4c8038}
 .game #mon>b{border-radius:14px;transform:none;margin:0 -2px -9px}#mon .o{border-radius:26px}#mon .o i{border:0;border-radius:19px;background:#ffe3e4}
-.game #zoom #z-cn{border-radius:50%}
+
 #cu{align-items:flex-end;gap:8px;padding:0}#cu:before{display:none}
 .game #cu button,.game #cu button:not(.chon){flex:none;width:58px!important;height:58px;margin:0;padding:4px 0 0;border:2px solid var(--phan);border-radius:50%;clip-path:none;background:rgb(248 236 228/.95);color:var(--man);font-size:12px;line-height:14px;box-shadow:0 3px 8px rgb(120 60 80/.2)}.game #cu button:not(.chon) svg{width:29px;height:29px}
 .game #cu button.chon{width:98px!important;height:98px;margin:0;padding:8px 0 0;border:3px solid #ffd9e0;background:radial-gradient(circle at 35% 28%,#d9708a,var(--hong));color:#fff;font-size:14px;line-height:17px;text-shadow:0 1px 2px #a0405e80}.game #cu button.chon svg{width:50px;height:50px}
@@ -199,8 +199,8 @@ body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellips
 
 /* Giỏ đồ, Kho, Nấu ăn, Ra phố xếp dọc ở mép trái. Cỡ nút (--s), khoảng cách (--g), số hàng (--h) và chỗ đặt do xepCot() trong game3d.js tính theo chiều cao còn trống.
    Cả cột nhận chạm nên chạm hụt vào khe giữa hai nút cũng không thành kéo cần gạt */
-.game #zoom{--s:54px;--g:8px;--h:4;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--h),auto);grid-auto-columns:var(--s);align-items:start;gap:var(--g) var(--c,6px);left:20px;top:148px;pointer-events:auto}.game #zoom::before{content:'';position:absolute;inset:-5px}
-.game #zoom #z-cn{position:relative;width:var(--s);height:var(--s);font-size:calc(var(--s)*.54)!important}.game #hud #zoom .nut-tron{width:var(--s);height:calc(var(--s) + 8px)}#zoom .nut-tron span{width:var(--s);height:var(--s)}#zoom .nut-tron svg{width:calc(var(--s)*.61);height:calc(var(--s)*.61)}
+.game #zoom{--s:46px;--g:8px;--h:4;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--h),auto);grid-auto-columns:var(--s);align-items:start;gap:var(--g) var(--c,6px);left:20px;top:148px;pointer-events:auto}.game #zoom::before{content:'';position:absolute;inset:-5px}
+.game #zoom #z-cn span{font-size:calc(var(--s)*.54);line-height:1}.game #hud #zoom .nut-tron{width:var(--s);height:calc(var(--s) + 8px)}#zoom .nut-tron span{width:var(--s);height:var(--s)}#zoom .nut-tron svg{width:calc(var(--s)*.61);height:calc(var(--s)*.61)}
 .game .o-cho #zoom{pointer-events:none}.o-cho #zoom::before{display:none}.o-cho #z-cn,.o-cho #z-kho,.o-cho #z-bep{visibility:hidden}/* Ở phố chỉ còn Về trại, đứng chỗ nút Kho (--v là hàng, cột đôi thì lên hàng đầu) cho xa cần gạt */
 .game #zoom .nut-tron b{padding:4px 5px}#z-bep i{position:absolute;right:-3px;top:-3px;min-width:21px;height:21px;box-sizing:border-box;padding:0 5px;border:2px solid #fff;border-radius:11px;background:#3f7d2b;color:#fff;font:700 12px/17px 'Be Vietnam Pro',sans-serif;text-align:center}#z-bep i[hidden]{display:none}
 @media (max-width:345px){.game #don .than-don{width:190px;justify-self:end}}
@@ -211,6 +211,22 @@ body{color:var(--man);background:#f7dfe0}#vien{background:radial-gradient(ellips
 #z-bep.dang-nau svg path:first-child{stroke:#d9763a;animation:hoi-nut 1.5s ease-in-out infinite}#z-bep.dang-nau svg{animation:noi-lac .7s ease-in-out infinite alternate}#z-bep.dang-nau b{background:#b8561c;font-variant-numeric:tabular-nums}
 @keyframes hoi-bay{0%{opacity:0;transform:translateY(6px) scaleY(.5)}35%{opacity:.75}100%{opacity:0;transform:translateY(-12px) scaleY(1.25)}}@keyframes noi-lac{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg) translateY(-1px)}}@keyframes noi-xong{to{transform:translateY(-4px)}}@keyframes hoi-nut{0%{opacity:.25;transform:translateY(3px)}50%{opacity:1}100%{opacity:.1;transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.o-nau .hoi,.o-nau .noi .bt,#z-bep.dang-nau svg,#z-bep.dang-nau svg path{animation:none!important}.o-nau .hoi{opacity:.5}}
+/* Nút ngoài màn hình thu nhỏ lại một chút cho thoáng, sao cấp nằm trên và ngay dưới thanh tiền */
+.game #n-nv{width:56px;height:56px;padding:5px}.game #xp{top:118px;left:15px;width:54px}.game #sao-cap .sao{z-index:3;pointer-events:none;top:50px!important;left:52px!important;width:32px;height:32px;font-size:12.5px}
+.game #hud .nut-tron{width:46px;height:54px;font-size:11px}.nut-tron span{width:46px;height:46px}.nut-tron svg{width:27px;height:27px;transform:translateY(-5px)}.game #zoom #z-cn span{padding-bottom:9px;box-sizing:border-box}.game #hud #zoom .nut-tron b,.game #hud #don .nut-tron b{padding:3.5px 5px}
+.game #don{pointer-events:none}.game #don>*{pointer-events:auto}.game #don .nut-tron.dau-don{justify-self:end;display:grid;justify-items:center;width:68px;height:56px;min-height:0;margin-right:0;padding:0;border:0;border-radius:18px;background:none;box-shadow:none;color:#fff;text-align:center}.game #don .nut-tron .gio-don{display:inline-block;width:27px;margin:0;color:inherit;font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.game #don .nut-tron>i{position:absolute;right:0;top:-7px;width:auto;min-width:21px;height:21px;box-sizing:border-box;padding:0 4px;border:2px solid #fff;border-radius:11px;background:#a8446a;color:#fff;font:700 11px/17px 'Be Vietnam Pro',sans-serif;text-align:center}
+.game #don.xg .nut-tron.dau-don{background:none}.game #don.xg .nut-tron span{background:#e3efd6;border-color:#7fae5c;animation:don-du 1.5s ease-in-out infinite}.game #don.xg .nut-tron b,.game #don.xg .nut-tron>i{background:#3f7d2b}@keyframes don-du{0%,100%{box-shadow:0 0 0 0 rgb(255 213 74/.9)}50%{box-shadow:0 0 0 6px rgb(255 213 74/.75)}}
+.game #don .nut-tron.khoa-nut{padding:0;background:none}.game #don .nut-tron.khoa-nut::before{left:auto;right:0;top:0;transform:none}.game #don .khoa-nut b{background:#8d6a77}
+.game #mon{width:70px}.game #mon .o{height:66px;padding:6px;border-radius:21px}.game #mon .o i{border-radius:15px}.game #mon>b{font-size:12.5px;padding:3px 4px}
+.game #cu button:not(.chon){width:50px!important;height:50px;font-size:11px;line-height:12px}.game #cu button:not(.chon) svg{width:25px;height:25px}.game #cu button.chon{width:82px!important;height:82px;padding-top:6px;font-size:13px;line-height:15px}.game #cu button.chon svg{width:42px;height:42px}
+@media (max-width:360px){.game #cu button:not(.chon){width:46px!important;height:46px;font-size:10.5px}.game #cu button:not(.chon) svg{width:22px;height:22px}.game #cu button.chon{width:74px!important;height:74px}.game #cu button.chon svg{width:37px;height:37px}}
+@media (max-width:345px){.game #mon{width:64px}.game #mon .o{height:62px}.game #cu button:not(.chon){width:44px!important;height:44px}.game #cu button.chon{width:70px!important;height:70px}}
+@media (prefers-reduced-motion:reduce){.game #don.xg .nut-tron span{animation:none;box-shadow:0 0 0 4px #ffd54a}}
+/* Bảng báo có bản mới lúc đang chơi: chỗ đứng do datCho() trong ban-moi.js tìm, luôn né các nút */
+#ban-moi.moi,#ban-moi.nho,#ban-moi.gon{z-index:5;left:8px;top:54px;bottom:auto;right:auto;transform:none;box-sizing:border-box;padding:0;border-radius:18px;background:none;color:var(--man);white-space:normal;pointer-events:auto}
+#ban-moi.moi{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 11px;border:2px solid var(--phan);background:rgb(255 247 241/.97);box-shadow:0 4px 14px rgb(120 60 80/.28)}#ban-moi.moi p{grid-column:1/3;margin:0;font:600 14px/1.35 'Be Vietnam Pro',sans-serif;text-align:center}
+#ban-moi.moi .sau{padding:6px 11px;border-color:transparent;background:#f3dad6;color:#5c2f40;font-size:13.5px;box-shadow:none}#ban-moi.nho button,#ban-moi.gon button{min-height:40px;padding:4px 13px;border-width:2px;font-size:13px}#ban-moi button:disabled{opacity:.7}
 /* Casino Thị Cà */
 #tro-choi{--dem:#5a2a45;--dem2:#7a3b5c;--vang:#ffd479;position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;background:var(--dem);background-image:radial-gradient(circle at 50% -10%,#8d466b,transparent 62%);color:#fff;font-family:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none}#tro-choi[hidden],.tc-moi[hidden]{display:none}#tro-choi button{font-family:inherit;cursor:pointer;color:inherit}#tro-choi button:focus-visible,#tro-choi [data-i]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
 .tc-dau{display:flex;align-items:center;gap:8px;flex:none;padding:max(10px,env(safe-area-inset-top)) 12px 12px;border-bottom:3px dotted var(--vang)}.tc-dau h2{flex:1;min-width:0;margin:0;font-size:20px;line-height:1.2;color:var(--vang)}.tc-lui{flex:none;min-height:40px;padding:0 13px;border:0;border-radius:14px;background:var(--dem2);font-size:14px;font-weight:700}
