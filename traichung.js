@@ -1,7 +1,7 @@
 // Trang trại chung: ruộng, xu, kho, đồ vật, vật nuôi, đơn hàng đều là của cả phòng, ai làm gì mọi người cũng thấy.
 // Số đếm (xu, kho...) gửi phần cộng trừ nên nhiều người làm cùng lúc vẫn đúng tổng. Thứ khác gửi giá trị mới nhất, ai làm sau thì tính.
 // Trên máy chủ nằm ở trai/<mã>/d/don/d0 vì luật hiện có cho phép ghi tự do ở đó
-const DEM1 = ['xu', 'phan', 'soDon'], DEM2 = ['kho', 'khoDo', 'dan', 'sotay', 'tk', 'nang'], DS = ['tt', 'ao', 'bep', 'quay'], NGUYEN = ['khoO', 'danh', 'voi', 'cho'], RIENG = ['ph', 'gio', 'mua']
+const DEM1 = ['xu', 'phan', 'soDon'], DEM2 = ['kho', 'khoDo', 'dan', 'sotay', 'tk', 'nang'], DS = ['tt', 'ao', 'bep', 'quay', 'con'], NGUYEN = ['khoO', 'danh', 'voi', 'cho'], RIENG = ['ph', 'gio', 'mua']
 const laDem = p => { const a = p.split('/')[0]; return a === 'hc' || DEM1.includes(a) || DEM2.includes(a) }
 const KHOA_CHUNG = [...DEM1, ...DEM2, ...DS, ...NGUYEN, 'hc', 'nuoi', 'anDan', 'dat', 'o', 'don', 'ngay', 'gio', 'qua'], maMoi = () => 'm' + Math.random().toString(36).slice(2, 10)
 const docJ = (s, macDinh) => { try { return JSON.parse(s) ?? macDinh } catch { return macDinh } }
@@ -11,7 +11,7 @@ export function phang(t) {
     for (const k of DEM1) dem(k, t[k]); t.hc.forEach((v, i) => dem('hc/h' + i, v)); for (const k of DEM2) for (const j in t[k]) dem(k + '/' + j, t[k][j])
     for (const k of ['nuoi', 'anDan']) for (const j in t[k]) if (t[k][j]) m.set(k + '/' + j, JSON.stringify(t[k][j]))
     t.dat.forEach((d, i) => { if (d) m.set('o/' + d[0] + '_' + d[1], t.o[i] ? JSON.stringify(t.o[i]) : '0') })
-    for (const k of DS) for (const d of t[k]) { d.id ??= maMoi(); m.set(k + '/' + d.id, JSON.stringify(d)) }
+    for (const k of DS) for (const d of t[k] ??= []) { d.id ??= maMoi(); m.set(k + '/' + d.id, JSON.stringify(d)) }
     for (const k of NGUYEN) if (t[k] !== undefined && t[k] !== null) m.set(k, JSON.stringify(t[k]))
     if (t.don) m.set('don', JSON.stringify({ ...t.don, bao: undefined, mon: t.don.mon.map(q => ({ ...q, c: 0 })) })); m.set('ngay', String(t.ngay)); return m
 }
@@ -42,8 +42,8 @@ export function taoTraiChung({ t, may, cat, ap, tong, datTong, nay, giayNgay }) 
         const c = phang(t), ops = []; for (const q of new Set([...c.keys(), ...goc.keys()])) { const a = c.get(q), g = goc.get(q); if (a !== g) ops.push([q, laDem(q) ? (a || 0) - (g || 0) : a ?? null]) }
         if (ops.length) { seq = Math.max(seq + 1, Date.now()); bay = { seq, ops, may: may() }; goc = c; guiBay() }
     }
-    const CO_HET = { dat: 1, tt: 1, dan: 1, ngay: 1 }
-    function phuc() { const r = t.rieng; if (!r) return; delete t.rieng; if (r.ban) Object.assign(t, r.ban); t.trai = r.trai; t.chao = Math.min(t.chao, t.ngay); goc = bay = luu0 = p = null; ma = null; datTong(r.tong + r.gop); ap(CO_HET) }
+    const CO_HET = { dat: 1, tt: 1, dan: 1, con: 1, ngay: 1 }
+    function phuc() { const r = t.rieng; if (!r) return; delete t.rieng; if (r.ban) { t.con = []; Object.assign(t, r.ban) } t.trai = r.trai; t.chao = Math.min(t.chao, t.ngay); goc = bay = luu0 = p = null; ma = null; datTong(r.tong + r.gop); ap(CO_HET) }
     /* Vào trại của cả nhà. Trại còn trống thì một người duy nhất mang nông trại đang chơi lên, đợi một lát để biết ai cũng đang vào. Trại có sẵn thì cất nông trại riêng trên máy đi rồi theo trại chung */
     function vao(q) {
         p = q; const co = may0().ngay !== undefined; if (!co && !(q.lau > 2500 && q.nguoi().every(([k]) => k > q.uid))) { p = null; return false }
@@ -60,5 +60,5 @@ export function taoTraiChung({ t, may, cat, ap, tong, datTong, nay, giayNgay }) 
         if ((cho -= dt) < 0) { cho = 0.35; day() }
         if (muaGui || laTruong() && (choGio -= dt) < 0) { choGio = 5; const b = {}; if (laTruong()) b.gio = gioCu = JSON.stringify({ g: +t.gio.toFixed(5), l: Math.round(nay()) }); if (muaGui) b.mua = muaCu = muaGui; muaGui = null; p.guiTrai(b).catch(() => { }) }
     }
-    return { vao, phuc, nhip, laTruong, bo() { p = null }, baoMua(n) { if (p?.daVao) muaGui = JSON.stringify({ l: Math.round(nay()), n: Math.round(n), u: may() }) }, nap(v) { luu0 = v }, trangThai: () => goc && ma === t.trai ? { ma, goc: [...goc], bay: bay && { seq: bay.seq, ops: bay.ops, may: bay.may } } : luu0, thay(b) { for (const k of KHOA_CHUNG) if (b[k] !== undefined) t[k] = structuredClone(b[k]); t.chao = Math.min(t.chao, t.ngay); ap(CO_HET) }, get yen() { return !!goc && !bay } }
+    return { vao, phuc, nhip, laTruong, bo() { p = null }, baoMua(n) { if (p?.daVao) muaGui = JSON.stringify({ l: Math.round(nay()), n: Math.round(n), u: may() }) }, nap(v) { luu0 = v }, trangThai: () => goc && ma === t.trai ? { ma, goc: [...goc], bay: bay && { seq: bay.seq, ops: bay.ops, may: bay.may } } : luu0, thay(b) { t.con = []; for (const k of KHOA_CHUNG) if (b[k] !== undefined) t[k] = structuredClone(b[k]); t.chao = Math.min(t.chao, t.ngay); ap(CO_HET) }, get yen() { return !!goc && !bay } }
 }

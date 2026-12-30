@@ -4,7 +4,7 @@ export const MO = {
     ruong: { ten: 'Trồng cây và bán hàng', ta: 'Gieo hạt, tưới, hái rồi bán lấy xu', bt: '🥕', cap: 1 },
     don: { ten: 'Đơn hàng', ta: 'Gom đủ đồ khách cần, bấm Gửi đơn là có nhiều xu', bt: '📋', cap: 2 },
     dat: { ten: 'Mua thêm đất', ta: 'Chạm bãi cỏ trống để mở thêm ruộng', bt: '🟫', cap: 3 },
-    nuoi: { ten: 'Chuồng và vật nuôi', ta: 'Mua chuồng, nuôi con vật lấy trứng, thịt', bt: '🐔', cap: 3 },
+    nuoi: { ten: 'Chuồng và vật nuôi', ta: 'Nuôi con vật lớn lên, lấy trứng, sữa, thịt', bt: '🐔', cap: 3 },
     bep: { ten: 'Nấu ăn', ta: 'Nấu nông sản thành món, mang ra phố bán giá cao', bt: '🍳', cap: 4 },
     cayqua: { ten: 'Cây ăn quả', ta: 'Trồng một lần, hái quả nhiều lần', bt: '🌳', cap: 4 },
     pho: { ten: 'Ra phố, tiệm nông sản', ta: 'Đi dạo khu phố, xem các tiệm, gặp bạn bè', bt: '🏪', cap: 1 },
@@ -33,15 +33,20 @@ export const CAY = {
     nam: { gia: 75, ban: 170, phut: 60, xp: 10, cap: 40 }, bapcaitim: { gia: 335, ban: 755, phut: 360, xp: 24, cap: 44 }, sen: { gia: 290, ban: 655, phut: 300, xp: 23, cap: 48 }, bivang: { gia: 430, ban: 970, phut: 480, xp: 29, cap: 49 }, carotvang: { gia: 345, ban: 775, phut: 360, xp: 25, cap: 50 },
 }
 export const QUA = { tao: { ten: 'Táo', ban: 6, phut: 4, xp: 1, gia: 150, cap: 4, mau: '#ee2f22', la: '#58a832' }, cam: { ten: 'Cam', ban: 10, phut: 7, xp: 2, gia: 300, cap: 4, mau: '#ff9a1f', la: '#7cbf3a' },
-    dao: { ten: 'Đào', ban: 19, phut: 14, xp: 3, gia: 600, cap: 7, mau: '#ff9a86', la: '#5fae4a' }, luu: { ten: 'Lựu', ban: 36, phut: 28, xp: 5, gia: 1400, cap: 13, mau: '#c8203c', la: '#4f9f3a' }, trung: { ten: 'Trứng gà', ban: 12, xp: 1 }, namcuc: { ten: 'Nấm rừng', ban: 12, xp: 1 }, sua: { ten: 'Sữa bò', ban: 100, xp: 8 }, thitheo: { ten: 'Thịt heo', ban: 22, xp: 2 },
+    dao: { ten: 'Đào', ban: 19, phut: 14, xp: 3, gia: 600, cap: 7, mau: '#ff9a86', la: '#5fae4a' }, luu: { ten: 'Lựu', ban: 36, phut: 28, xp: 5, gia: 1400, cap: 13, mau: '#c8203c', la: '#4f9f3a' }, trung: { ten: 'Trứng gà', ban: 12, xp: 1 }, namcuc: { ten: 'Nấm rừng', ban: 12, xp: 1 }, sua: { ten: 'Sữa bò', ban: 100, xp: 8 }, thitheo: { ten: 'Thịt heo', ban: 22, xp: 1 },
     trungvit: { ten: 'Trứng vịt', ban: 22, xp: 2 }, longtho: { ten: 'Lông thỏ', ban: 50, xp: 4 }, len: { ten: 'Cuộn len', ban: 135, xp: 10 }, suade: { ten: 'Sữa dê', ban: 250, xp: 14 }, mat: { ten: 'Mật ong', ban: 360, xp: 15 }, trungda: { ten: 'Trứng đà điểu', ban: 1100, xp: 30 }, longcong: { ten: 'Lông công', ban: 2200, xp: 45 } }
 export const CAY_TOI_DA = 20, laCay = k => !!QUA[k]?.gia
-export const NUOI = { ga: { ten: 'Gà', bt: '🐔', sp: 'trung', giaCon: 40, max: 8, gia: 2, ngay: 1, giaChuong: 50, cap: 3 }, heo: { ten: 'Heo', bt: '🐷', sp: 'namcuc', sp2: 'thitheo', giaCon: 90, max: 6, gia: 6, ngay: 3, giaChuong: 200, cap: 4 }, bo: { ten: 'Bò', bt: '🐮', sp: 'sua', giaCon: 320, max: 5, gia: 15, ngay: 5, giaChuong: 900, cap: 7 },
+export const NUOI = { ga: { ten: 'Gà', bt: '🐔', sp: 'trung', giaCon: 40, max: 8, gia: 2, ngay: 1, giaChuong: 50, cap: 3 }, heo: { ten: 'Heo', bt: '🐷', sp: 'thitheo', thit: 4, giaCon: 50, max: 6, gia: 8, ngay: 3, giaChuong: 200, cap: 4 }, bo: { ten: 'Bò', bt: '🐮', sp: 'sua', giaCon: 320, max: 5, gia: 15, ngay: 5, giaChuong: 900, cap: 7 },
     vit: { ten: 'Vịt', bt: '🦆', sp: 'trungvit', giaCon: 110, max: 6, gia: 3, ngay: 1, giaChuong: 300, cap: 5 }, tho: { ten: 'Thỏ', bt: '🐰', sp: 'longtho', giaCon: 180, max: 6, gia: 8, ngay: 2, giaChuong: 500, cap: 6 }, cuu: { ten: 'Cừu', bt: '🐑', sp: 'len', giaCon: 600, max: 5, gia: 20, ngay: 4, giaChuong: 2000, cap: 9 },
     de: { ten: 'Dê', bt: '🐐', sp: 'suade', giaCon: 1200, max: 5, gia: 35, ngay: 5, giaChuong: 4000, cap: 12 }, ong: { ten: 'Ong', bt: '🐝', sp: 'mat', giaCon: 1900, max: 6, gia: 45, ngay: 3, giaChuong: 7000, cap: 15 }, dadieu: { ten: 'Đà điểu', bt: '🪶', sp: 'trungda', giaCon: 5500, max: 4, gia: 130, ngay: 6, giaChuong: 14000, cap: 20 }, cong: { ten: 'Công', bt: '🦚', sp: 'longcong', giaCon: 10500, max: 4, gia: 250, ngay: 7, giaChuong: 32000, cap: 27 } }
 nangCap(Object.values(NUOI), 'nuoi'); nangCap(Object.values(QUA).filter(d => d.gia), 'cayqua')
 // Nuôi tính theo ngày trong game, mỗi ngày 10 phút thật
 export const NGAY_PHUT = 7; for (const d of Object.values(NUOI)) d.phut = d.ngay * NGAY_PHUT
+// Con mới mua còn nhỏ, cho ăn thì lớn sau LON ngày. Loài có thit: nuôi lấy thịt, lớn thì bắt, mỗi con được bấy nhiêu thịt và không còn trong chuồng nữa. Loài khác: lớn rồi mỗi lần cho ăn được 1 món sau ngay ngày
+const LON = { ga: 1, vit: 1, tho: 1, ong: 1, heo: 3, bo: 3, cuu: 2, de: 2, dadieu: 3, cong: 3 }; for (const k in NUOI) { NUOI[k].lon = LON[k]; NUOI[k].phutLon = LON[k] * NGAY_PHUT }
+// t.con: từng con mua về {k, tu: lúc cho ăn, luc: lúc lớn}, luc 0 là còn đói. t.dan: số con đã lớn sẵn từ bản trước
+export const conCua = (t, k) => (t.con || []).filter(c => c.k === k), soCon = (t, k) => Math.max(0, t.dan[k] || 0) + conCua(t, k).length, conLonRoi = (c, luc) => c.luc > 0 && c.luc <= luc, soLon = (t, k, luc) => Math.max(0, t.dan[k] || 0) + conCua(t, k).filter(c => conLonRoi(c, luc)).length, conDoi = (t, k) => conCua(t, k).filter(c => !c.luc)
+export const coCon = (c, luc) => c.luc ? Math.min(1, Math.max(0, (luc - c.tu) / Math.max(1, c.luc - c.tu))) : 0
 export const CAP_CUOI = 50, canXp = n => Math.round(30 * n ** 1.4), TUOI_BOT = 0.35, KHOA = 'nt3d'
 export const NV0 = { kieuToc: 'ngan', mauToc: '#6b3518', mat: '#4a7a3a', da: 0, doMac: 'yem', mauDo: '#3565b8', mauAo: '#e8553a', kieuMu: 'rom', mauMu: '#d23a22', kieuGiay: 'thethao', mauGiay: '#a5522a', gang: true }
 export const NV_NHA = [{ kieuToc: 'bob', mauToc: '#7a4028', mat: '#3a8ad0', doMac: 'hoodie', mauAo: '#ff8fb8', mauQuan: '#fff3dc', kieuMu: 'khong', mauGiay: '#57b7b0' }, { kieuToc: 'haibui', mauToc: '#ff6fa3', mat: '#8a5ad0', doMac: 'hocsinh', mauDo: '#7fb2e8', mauAo: '#d8433a', kieuMu: 'khong', kieuGiay: 'bupbe', mauGiay: '#d8433a' }, { kieuToc: 're', mauToc: '#4a2a1c', mat: '#4f9a4a', doMac: 'hoodie', mauAo: '#ffcf4a', mauQuan: '#3a62a8', kieuMu: 'khong', mauGiay: '#d8433a' }, { kieuToc: 'bim', mauToc: '#e3b98a', mat: '#2f9a8a', doMac: 'vay', mauDo: '#ff8fb8', mauAo: '#fff3dc', kieuMu: 'hoa', mauMu: '#ff7fae', mauGiay: '#ff8fb8' }].map(v => ({ ...NV0, gang: false, ...v })) // dáng ban đầu của 4 nhân vật
@@ -49,7 +54,7 @@ export const NV_NHA = [{ kieuToc: 'bob', mauToc: '#7a4028', mat: '#3a8ad0', doMa
 // Mùa chơi: tăng số này VÀ đổi mã trại ở maychu.js thì mọi người chơi lại từ đầu đúng một lần, bản cũ được cất. Đừng đổi nếu Việt chưa bảo
 export const VU = 3
 // Số phiên bản dữ liệu: tăng 1 khi cách ghi bản lưu hoặc trại chung đổi khiến code cũ ghi vào sẽ hỏng. Máy còn chạy code cũ sẽ ngừng ghi và được nhắc cập nhật
-export const BAN_DL = 1
+export const BAN_DL = 2
 export const moi = () => ({ pb: 3, vu: VU, xu: 500, xp: 0, cap: 1, o: Object.fromEntries(Array.from({ length: DAT.dau }, (_, i) => [i, {}])), dat: Array.from({ length: DAT.dau }, (_, i) => [i % 4 - 2, 2 + (i >> 2)]), khoDo: {}, khoO: [], qua: {}, don: null, soDon: 0, hat: 'carot', gio: 0.06, ngay: 1, chao: 0, coNv: false, nv: { ...NV0 }, tieng: true, nhe: false, nuoi: {}, tt: [{ k: 'c_tao', x: 8.6, z: -7.35, g: 0, q: 0 }], x: 0.4, z: -3 })
 export const so = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : Math.floor(n).toLocaleString('vi-VN')
 export const demNguoc = ms => { const g = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(g / 3600), p = Math.floor(g / 60) % 60, hai = n => String(n).padStart(2, '0'); return h ? `${h}:${hai(p)}:${hai(g % 60)}` : `${p}:${hai(g % 60)}` }
@@ -73,7 +78,7 @@ export const CB = {
     nuoctao: { ten: 'Nước táo', bt: '🧃', can: { tao: 3 }, phut: 2, ban: 30, xp: 3, cap: 2 }, banhmi: { ten: 'Bánh mì', bt: '🍞', can: { luami: 3 }, phut: 3, ban: 115, xp: 4, cap: 3 },
     nuoccam: { ten: 'Nước cam', bt: '🍊', can: { cam: 3 }, phut: 3, ban: 49, xp: 4, cap: 3 }, trungchien: { ten: 'Trứng chiên hành', bt: '🍳', can: { trung: 3, hanhtay: 1 }, phut: 3, ban: 105, xp: 4, cap: 3 },
     bapno: { ten: 'Bắp rang bơ', bt: '🍿', can: { ngo: 3 }, phut: 4, ban: 185, xp: 5, cap: 4 }, salad: { ten: 'Rau trộn', bt: '🥗', can: { xalach: 3, carot: 2, duachuot: 1 }, phut: 3, ban: 115, xp: 4, cap: 4 },
-    canhnam: { ten: 'Canh nấm', bt: '🍲', can: { namcuc: 2, khoaitay: 2, carot: 1 }, phut: 5, ban: 110, xp: 6, cap: 5 }, cakho: { ten: 'Cá kho', bt: '🍛', can: { cachep: 2, hanhtay: 2 }, phut: 8, ban: 220, xp: 9, cap: 5 },
+    canhnam: { ten: 'Canh thịt khoai', bt: '🍲', can: { thitheo: 2, khoaitay: 2, carot: 1 }, phut: 5, ban: 140, xp: 6, cap: 5 }, cakho: { ten: 'Cá kho', bt: '🍛', can: { cachep: 2, hanhtay: 2 }, phut: 8, ban: 220, xp: 9, cap: 5 },
     suachua: { ten: 'Sữa chua', bt: '🥛', can: { sua: 2 }, phut: 6, ban: 285, xp: 7, cap: 6 }, banhbi: { ten: 'Bánh bí ngô', bt: '🥧', can: { bingo: 2, trung: 2, sua: 1 }, phut: 15, ban: 660, xp: 17, cap: 7 },
     phomai: { ten: 'Phô mai', bt: '🧀', can: { sua: 4 }, phut: 12, ban: 570, xp: 14, cap: 8 }, sinhto: { ten: 'Sinh tố dưa hấu', bt: '🍉', can: { duahau: 2, sua: 1 }, phut: 20, ban: 1640, xp: 24, cap: 11 },
     banhkem: { ten: 'Bánh kem dứa', bt: '🎂', can: { trung: 6, sua: 4, dua: 1 }, phut: 30, ban: 1440, xp: 41, cap: 19 }, trahoa: { ten: 'Trà hoa hồng', bt: '🍵', can: { hoahong: 2, oaihuong: 1 }, phut: 25, ban: 1200, xp: 39, cap: 27 },
@@ -83,11 +88,11 @@ export const CB = {
     cachien: { ten: 'Cá rô chiên', bt: '🐟', can: { caro: 2, xalach: 2 }, phut: 2, ban: 44, xp: 3, cap: 2 }, canhca: { ten: 'Canh cá trê', bt: '🍲', can: { catre: 2, khoaitay: 2 }, phut: 4, ban: 125, xp: 5, cap: 3 }, thitxao: { ten: 'Thịt heo xào rau', bt: '🥘', can: { thitheo: 2, xalach: 3, carot: 1 }, phut: 4, ban: 90, xp: 5, cap: 3 },
     thitkho: { ten: 'Thịt kho trứng', bt: '🍖', can: { thitheo: 2, trung: 2, hanhtay: 1 }, phut: 6, ban: 150, xp: 7, cap: 4 }, thitnuong: { ten: 'Thịt nướng ngô', bt: '🍢', can: { thitheo: 3, ngo: 2 }, phut: 7, ban: 220, xp: 8, cap: 6 }, capcuon: { ten: 'Bắp cải cuộn thịt', bt: '🥬', can: { thitheo: 3, bapcai: 2 }, phut: 9, ban: 345, xp: 11, cap: 8 },
     casot: { ten: 'Cá chép sốt cà', bt: '🍅', can: { cachep: 2, cachua: 2, toi: 1 }, phut: 10, ban: 470, xp: 12, cap: 9 }, canuong: { ten: 'Cá hồi nướng', bt: '🍣', can: { cahoi: 2, cachua: 2 }, phut: 10, ban: 470, xp: 12, cap: 10 }, thitsuplo: { ten: 'Súp lơ xào thịt', bt: '🥦', can: { thitheo: 3, suplo: 2, toi: 1 }, phut: 14, ban: 960, xp: 17, cap: 12 },
-    lau: { ten: 'Lẩu thịt cá', bt: '🫕', can: { thitheo: 3, cahoi: 2, bapcai: 2, namcuc: 2 }, phut: 15, ban: 650, xp: 20, cap: 16 }, cahap: { ten: 'Cá hồi hấp đậu', bt: '🍱', can: { cahoi: 3, dauhalan: 3 }, phut: 18, ban: 690, xp: 26, cap: 22 }, mamco: { ten: 'Mâm cỗ Thị Cà', bt: '🍽️', can: { thitheo: 5, cahoi: 3, bapcaitim: 1 }, phut: 30, ban: 1610, xp: 58, cap: 44 },
+    lau: { ten: 'Lẩu thịt cá', bt: '🫕', can: { thitheo: 3, cahoi: 2, bapcai: 2, hanhtay: 2 }, phut: 15, ban: 710, xp: 20, cap: 16 }, cahap: { ten: 'Cá hồi hấp đậu', bt: '🍱', can: { cahoi: 3, dauhalan: 3 }, phut: 18, ban: 690, xp: 26, cap: 22 }, mamco: { ten: 'Mâm cỗ Thị Cà', bt: '🍽️', can: { thitheo: 5, cahoi: 3, bapcaitim: 1 }, phut: 30, ban: 1610, xp: 58, cap: 44 },
     nuocnho: { ten: 'Nước nho', bt: '🍇', can: { nho: 3 }, phut: 30, ban: 2690, xp: 48, cap: 30 }, nuocmia: { ten: 'Nước mía', bt: '🥤', can: { mia: 2 }, phut: 20, ban: 1530, xp: 35, cap: 36 },
 }
 // Món nào cũng mở sau khi mở bếp và sau mọi nguyên liệu của nó
-nangCap(Object.values(CB), 'bep'); for (const d of Object.values(CB)) for (const m in d.can) d.cap = Math.max(d.cap, (CAY[m] || CA[m] || (QUA[m].gia ? QUA[m] : Object.values(NUOI).find(n => n.sp === m || n.sp2 === m))).cap)
+nangCap(Object.values(CB), 'bep'); for (const d of Object.values(CB)) for (const m in d.can) d.cap = Math.max(d.cap, (CAY[m] || CA[m] || (QUA[m].gia ? QUA[m] : Object.values(NUOI).find(n => n.sp === m))).cap)
 // Nấu ăn chia theo nhóm, mỗi món nằm trong đúng một nhóm
 export const NHOM_BEP = {
     nuoc: { ten: 'Nước ép', bt: '🧃', mon: ['nuoctao', 'nuoccam', 'sinhto', 'nuocluu', 'nuocnho', 'nuocmia'] }, banh: { ten: 'Bánh', bt: '🥐', mon: ['banhmi', 'bapno', 'banhbao', 'banhbi', 'banhmat', 'banhkem'] },
