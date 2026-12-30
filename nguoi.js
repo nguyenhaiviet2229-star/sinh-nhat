@@ -245,6 +245,8 @@ export function tuThe(n, k, p = 0) {
     if (k === 'vuive') { t0.goc.rotation.set(-0.35, 0, -2.4); t1.goc.rotation.set(-0.35, 0, 2.4); t0.kh.rotation.set(-0.5, 0, 0.3); t1.kh.rotation.set(-0.5, 0, -0.3); than.position.y = 0.13; c0.goc.rotation.x = -0.5; c0.gk.rotation.x = 0.9; c1.gk.rotation.x = 0.6; dau.rotation.x = -0.12 }
     if (k === 'cuoc') { than.rotation.x = 0.42; dau.rotation.x = -0.1; t0.goc.rotation.set(-1.15, 0, 0.28); t1.goc.rotation.set(-0.95, 0, -0.32); t0.kh.rotation.x = -0.35; t1.kh.rotation.x = -0.65; c0.goc.rotation.x = -0.85; c0.gk.rotation.x = 0.55; c1.goc.rotation.x = 0.05; c1.gk.rotation.x = 0.35 }
     if (k === 'lai') { c0.goc.rotation.x = c1.goc.rotation.x = -1.45; c0.gk.rotation.x = c1.gk.rotation.x = 1.1; t0.goc.rotation.set(-1.05, 0, 0.12); t1.goc.rotation.set(-1.05, 0, -0.12); t0.kh.rotation.x = t1.kh.rotation.x = -0.45 }
+    if (k === 'nhun') { than.position.y -= 0.1 * p; than.rotation.x = 0.28 * p; for (const c of [c0, c1]) { c.goc.rotation.x = -0.95 * p; c.gk.rotation.x = 1.45 * p } t0.goc.rotation.set(0.7 * p, 0, -0.25 * p); t1.goc.rotation.set(0.7 * p, 0, 0.25 * p) }
+    if (k === 'nhay') { const s = Math.sin(p * Math.PI); than.rotation.x = 0.22 * (1 - 2 * p); t0.goc.rotation.set(-0.35, 0, -0.5 - 1.6 * s); t1.goc.rotation.set(-0.35, 0, 0.5 + 1.6 * s); t0.kh.rotation.set(-0.5, 0, 0.3); t1.kh.rotation.set(-0.5, 0, -0.3); c0.goc.rotation.x = 0.1 - 1.15 * s; c0.gk.rotation.x = 0.15 + 1.35 * s; c1.goc.rotation.x = 0.35 - 0.85 * s; c1.gk.rotation.x = 0.3 + 0.95 * s; dau.rotation.x = -0.1 * s }
     if (k === 'om') { t0.goc.rotation.set(-0.55, 0, 0.1); t1.goc.rotation.set(-0.55, 0, -0.1); t0.kh.rotation.set(-1.05, 0, 0.35); t1.kh.rotation.set(-1.05, 0, -0.35) }
     return n
 }

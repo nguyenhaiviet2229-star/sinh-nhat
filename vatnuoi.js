@@ -23,7 +23,7 @@ export function mang(k, sp) {
     for (const o of [v, an, ra]) gopKhoi(o); an.visible = ra.visible = false; return { goc: nhom(v, an, ra), an, ra }
 }
 // Chợ nông sản, mặt trước hướng +z: sạp dài nhiều sọt rau quả, mái vải sọc, kệ nước ép phía sau
-let bienCho; const veBien = () => bienCho ??= new T.MeshStandardMaterial({ roughness: 0.75, map: hoaTiet(512, 128, (c, w, h) => { c.fillStyle = '#fbf1e2'; c.fillRect(0, 0, w, h); c.strokeStyle = '#c24c6c'; c.lineWidth = 8; c.strokeRect(10, 10, w - 20, h - 20); c.fillStyle = '#6b3a4c'; c.font = "700 62px 'Be Vietnam Pro',sans-serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Chợ nông sản', w / 2, h / 2 + 4, w - 50) }) })
+let bienCho; const veBien = () => bienCho ??= new T.MeshStandardMaterial({ roughness: 0.75, map: hoaTiet(512, 128, (c, w, h) => { c.fillStyle = '#fbf1e2'; c.fillRect(0, 0, w, h); c.strokeStyle = '#c24c6c'; c.lineWidth = 8; c.strokeRect(10, 10, w - 20, h - 20); c.fillStyle = '#6b3a4c'; c.font = "700 62px 'Be Vietnam Pro',sans-serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Tiệm nông sản', w / 2, h / 2 + 4, w - 50) }) })
 export function choNongSan() {
     const g = nhom(hop(4.6, 0.1, 2.3, VL.go, 0, 0.05, 0), hop(4.2, 0.62, 0.5, VL.go, 0, 0.41, 0.62), hop(4.36, 0.07, 0.66, VL.goDam, 0, 0.75, 0.62)), kem = vl('#fbf1e4', { roughness: 0.8 }), hong = vl('#d08a94', { roughness: 0.8 })
     for (const x of [-2.15, 2.15]) g.add(tru(0.06, 0.07, 2.5, VL.goDam, x, 1.3, 0.95, 10), tru(0.06, 0.07, 2.8, VL.goDam, x, 1.45, -0.95, 10))
