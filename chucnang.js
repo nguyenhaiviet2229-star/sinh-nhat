@@ -1,6 +1,6 @@
 // Chức năng thêm của Nông Trại Thị Cà: đất, kho, xưởng, ao cá, việc ngày, nâng cấp, thú cưng, cầu vồng
 import { T, vl, VL, luoi, hop, tru, cau as khoiCau, nhom, ong, hoaTiet, gopKhoi } from './chung.js'
-import { CAY, QUA, NUOI, GIA_VOI, BAN_DO, DAT, CA, TRAI_CA, CHO_AO, AN_CA, DON, CB, NANG, giaNang, NHOM_BEP, CHO, MO, phienCho, monCho, nhanCho, laCay, PET, PHAN, VIEC, DANH, TUOI_BOT, so, phutChu } from './luat.js'
+import { CAY, QUA, NUOI, GIA_VOI, BAN_DO, DAT, CA, TRAI_CA, CHO_AO, AN_CA, DON, CB, NANG, giaNang, NHOM_BEP, CHO, MO, phienCho, monCho, nhanCho, laCay, PET, PHAN, VIEC, DANH, TUOI_BOT, so, phutChu, demNguoc } from './luat.js'
 import { ca } from './vatnuoi.js'
 import { thuCung, theoChu, choThu } from './thucung.js'
 import { batch, datCho, xongCho, napDat, tamLuoi } from './thegioi.js'
@@ -66,14 +66,18 @@ export function taoChucNang(X) {
     /* Xưởng nấu ăn */
     const soBep = () => 2 + bac('xuong')
     function layMon() { let n = 0; for (const b of [...t.bep]) if (nay() >= b.xong) { t.bep.splice(t.bep.indexOf(b), 1); t.kho[b.k] = (t.kho[b.k] || 0) + 1; themXp(CB[b.k].xp); dem('bep'); n++ } if (n) { not(784, 0.12, 0, 'triangle', 0.13, 1047) } return n }
-    function nau(k) { const d = CB[k]; if (t.cap < d.cap) return tin(`${d.ten} mở ở cấp ${d.cap}`); if (t.bep.length >= soBep()) return tin('Hết bếp trống rồi, chờ món đang nấu xong nhé'); const thieu = Object.entries(d.can).find(([m, n]) => (t.kho[m] || 0) < n); if (thieu) return tin(`Kho thiếu ${tenMon(thieu[0]).toLowerCase()}. Nhớ bật "cất vào kho"`, 3); for (const [m, n] of Object.entries(d.can)) if (!(t.kho[m] -= n)) delete t.kho[m]; t.bep.push({ k, xong: nay() + d.phut * 6e4 }); not(300, 0.2, 0, 'triangle', 0.12, 500); lai(() => moXuong(k)) }
+    function nau(k) { const d = CB[k]; if (t.cap < d.cap) return tin(`${d.ten} mở ở cấp ${d.cap}`); if (t.bep.length >= soBep()) return tin('Hết bếp trống rồi, chờ món đang nấu xong nhé'); const thieu = Object.entries(d.can).find(([m, n]) => (t.kho[m] || 0) < n); if (thieu) return tin(`Kho thiếu ${tenMon(thieu[0]).toLowerCase()}. Nhớ bật "cất vào kho"`, 3); for (const [m, n] of Object.entries(d.can)) if (!(t.kho[m] -= n)) delete t.kho[m]; t.bep.push({ k, xong: nay() + d.phut * 6e4 }); not(300, 0.2, 0, 'triangle', 0.12, 500); lai(() => moXuong(k)); document.querySelector('#bang .ds-nau')?.scrollIntoView({ block: 'nearest' }) }
     /* Bấm biểu tượng để chọn món, bên dưới hiện nguyên liệu và nút nấu */
+    /* Món đang nấu: nồi bốc hơi, vạch chạy và đồng hồ đếm ngược, xong thì chạm để lấy. Không tự lấy, kẻo hai máy cùng mở bảng thì lấy trùng */
+    let dsNau = []; const xemNau = ({ b, o, dem, xong }) => { const con = b.xong - nay(); if (con > 0) { dem.textContent = demNguoc(con); o.style.setProperty('--p', Math.min(1, Math.max(0, 1 - con / (CB[b.k].phut * 6e4)))) } else if (!xong.v) { xong.v = true; o.classList.add('xong'); o.style.setProperty('--p', 1); dem.textContent = 'Xong! Chạm lấy' } }
+    const oNau = b => { const dem = h('em', ''), o = h('button', 'o-nau', h('span', 'noi', h('i', 'hoi'), h('i', 'hoi'), h('i', 'hoi'), bieu(CB[b.k].bt)), h('b', '', CB[b.k].ten), dem, h('u', '')), q = { b, o, dem, xong: { v: false } }; o.type = 'button'; o.onclick = () => { if (nay() >= b.xong) lai(() => moXuong(monChon)) }; xemNau(q); return q }
+    function nhipBep() { if (!dsNau[0]?.o.isConnected || !X.bangMo()) return; if (t.bep.length !== dsNau.length) return moXuong(monChon); dsNau.forEach(xemNau) }
     let nhomBep = 'nuoc', monChon = null; const nhomCua = k => Object.keys(NHOM_BEP).find(n => NHOM_BEP[n].mon.includes(k))
     function moXuong(k) {
         if (khoaMo('bep')) return
         if (CB[k]) { monChon = k; nhomBep = nhomCua(k) } else if (NHOM_BEP[k]) nhomBep = k; const { ten, mon } = NHOM_BEP[nhomBep], ds = [...mon].sort((a, b) => CB[a].cap - CB[b].cap); if (!mon.includes(monChon)) monChon = ds[0]; layMon(); hienSo()
-        const m = monChon, d = CB[m], khoa = t.cap < d.cap, can = Object.entries(d.can), du = can.every(([q, n]) => (t.kho[q] || 0) >= n), cho = dsCho().includes(m)
-        moBang('Nấu ăn: ' + ten, h('p', 'bep', `Bếp ${t.bep.length}/${soBep()}`, ...(t.bep.length ? t.bep.map(b => h('span', '', `${CB[b.k].bt} ${phutChu((b.xong - nay()) / 6e4)}`)) : [' đang trống'])), h('div', 'luoi mon4', ...ds.map(q => { const b = h('button', (t.cap < CB[q].cap ? 'khoa ' : '') + (q === m ? 'chon' : ''), bieu(CB[q].bt), CB[q].ten, ...(t.kho[q] ? [h('i', '', String(t.kho[q]))] : [])); b.onclick = () => moXuong(q); return b })),
+        dsNau = t.bep.map(oNau).sort((a, b) => a.b.xong - b.b.xong); const m = monChon, d = CB[m], khoa = t.cap < d.cap, can = Object.entries(d.can), du = can.every(([q, n]) => (t.kho[q] || 0) >= n), cho = dsCho().includes(m)
+        moBang('Nấu ăn: ' + ten, h('p', 'bep', t.bep.length ? `Đang nấu ${t.bep.length}/${soBep()} bếp` : `Bếp 0/${soBep()} đang trống`), ...(dsNau.length ? [h('div', 'ds-nau', ...dsNau.map(q => q.o))] : []), h('div', 'luoi mon4', ...ds.map(q => { const b = h('button', (t.cap < CB[q].cap ? 'khoa ' : '') + (q === m ? 'chon' : ''), bieu(CB[q].bt), CB[q].ten, ...(t.kho[q] ? [h('i', '', String(t.kho[q]))] : [])); b.onclick = () => moXuong(q); return b })),
             h('div', 'cong-thuc', h('div', '', bieu(d.bt), h('b', '', d.ten), h('small', '', `Nấu ${phutChu(d.phut)}${!duoc('pho') ? '' : cho ? `. Tiệm đang mua ${so(giaCho(m))} xu` : '. Phiên này tiệm chưa mua'}`)), h('div', 'can', ...can.map(([q, n]) => h('span', (t.kho[q] || 0) >= n ? 'du' : '', hinhMon(q), `${tenMon(q)} ${Math.min(n, t.kho[q] || 0)}/${n}`))), nut(khoa ? `Mở ở cấp ${d.cap}` : du ? 'Nấu' : 'Chưa đủ nguyên liệu', 'muc' + (!khoa && du ? ' xanh' : ''), () => nau(m))), ...(duoc('pho') ? [nut('🏪 Xem tiệm đang mua gì', 'muc', () => moCho())] : []))
     }
     /* Chợ nông sản: mỗi phiên mua 6 món nấu, bán là có xu ngay */
@@ -125,7 +129,7 @@ export function taoChucNang(X) {
         if (cauVong > 0) cauVong -= dt; const sang = Math.min(1, cauVong / 5) * 0.42; cv.visible = sang > 0; if (cv.visible) for (const o of cv.children) o.material.opacity = sang
         if (pet) { theoChu(pet, pp, toi, dt, g, X.oCho() ? 0.05 : 0); if (X.choi() && (choXu -= dt) < 0) { choXu = 90 + Math.random() * 60; const n = 5 + NGAU(6 + t.cap * 2); t.xu += n; pp.mung = 2; hienSo(); luu() } }
         if ((choNgay -= dt) < 0) { choNgay = 30; kiemNgay() }
-        if ((cho1 -= dt) < 0) { cho1 = 1; nhipCho(); if (t.voi.mo) for (let j = 0; j < t.dat.length; j++) { const o = t.o[j]; if (o?.k && !o.tuoi && !chin(o)) { o.tuoi = 1; o.t0 -= (o.t0 + o.dai - nay()) * TUOI_BOT; const [x, z] = tamO(j); if (Math.hypot(x - toi.x, z - toi.z) < 12) bat(x, 0.8, z, 3, ['#9fe0ff', '#fff'], { r: 0.05, cao: 1.8, song: 0.6 }); veLai(); luu() } } }
+        if ((cho1 -= dt) < 0) { cho1 = 1; nhipCho(); nhipBep(); if (t.voi.mo) for (let j = 0; j < t.dat.length; j++) { const o = t.o[j]; if (o?.k && !o.tuoi && !chin(o)) { o.tuoi = 1; o.t0 -= (o.t0 + o.dai - nay()) * TUOI_BOT; const [x, z] = tamO(j); if (Math.hypot(x - toi.x, z - toi.z) < 12) bat(x, 0.8, z, 3, ['#9fe0ff', '#fff'], { r: 0.05, cao: 1.8, song: 0.6 }); veLai(); luu() } } }
     }
     kiemNgay(); W.veDatMo(); W.datDan(t.dan); dungPet()
     return { chay, dem, nhan, giaBan, bienGioi, bac, moDat, moKho, moXuong, moTiem, moDanh, moNuoi, moCho, dungPet, mungPet() { pp.mung = 2.5 }, get pet() { return pet && { n: pet, ...pp } }, banCho, giaCho, dsCho, choMua, hinhMon, muaCon, datDuoc, giaDat, thieuDat, soDat, muaDat, doiO, thuO, muaVoi, nau, layMon, moAo, thaCa, lamAo, oAo, viecAo, nhacAo, hienCauVong, kiemNgay, get cauVong() { return cauVong } }

@@ -52,6 +52,7 @@ export const VU = 3
 export const BAN_DL = 1
 export const moi = () => ({ pb: 3, vu: VU, xu: 500, xp: 0, cap: 1, o: Object.fromEntries(Array.from({ length: DAT.dau }, (_, i) => [i, {}])), dat: Array.from({ length: DAT.dau }, (_, i) => [i % 4 - 2, 2 + (i >> 2)]), khoDo: {}, khoO: [], qua: {}, don: null, soDon: 0, hat: 'carot', gio: 0.06, ngay: 1, chao: 0, coNv: false, nv: { ...NV0 }, tieng: true, nhe: false, nuoi: {}, tt: [{ k: 'c_tao', x: 8.6, z: -7.35, g: 0, q: 0 }], x: 0.4, z: -3 })
 export const so = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : Math.floor(n).toLocaleString('vi-VN')
+export const demNguoc = ms => { const g = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(g / 3600), p = Math.floor(g / 60) % 60, hai = n => String(n).padStart(2, '0'); return h ? `${h}:${hai(p)}:${hai(g % 60)}` : `${p}:${hai(g % 60)}` }
 export const phutChu = p => p < 1 ? Math.ceil(p * 60) + ' giây' : p < 60 ? (p % 1 && p < 10 ? p.toFixed(1).replace('.', ',') : Math.ceil(p)) + ' phút' : Math.floor(p / 60) + ' giờ' + (p % 60 >= 1 ? ' ' + Math.floor(p % 60) + ' phút' : '')
 export const TEN_GAME = 'Nông Trại Thị Cà'
 // Đất: thứ tự trong danh sách quyết định số ô, chỉ được thêm vào cuối
