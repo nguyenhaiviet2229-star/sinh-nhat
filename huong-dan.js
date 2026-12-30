@@ -36,7 +36,7 @@ export function taoHuongDan(X) {
         trangtri: { ten: 'Trang trí', buoc: [gio, tab(1, null, 'Vào mục Trang trí.'), the('Chọn một món rồi đặt ở chỗ bạn thích.', '.luoi button:not(.khoa)')] },
         xe: { ten: 'Lái máy cày', khi: () => daXem('gieo') && daXem('ban'), buoc: [
             { chu: 'Đi tới ruộng mới lái được máy cày.', den: () => X.oGan(null), xong: () => X.oRuong() },
-            { chu: 'Bấm Xe để lên máy cày.', den: () => X.nXe, xong: () => X.xeBat(), lui: () => !X.oRuong() },
+            { chu: 'Vào ruộng là tự lên máy cày. Chưa lên thì bấm Xe.', den: () => X.nXe, xong: () => X.xeBat(), lui: () => !X.oRuong() },
             { doc: 1, chu: 'Giữ nút to, xe làm 4 ô một lượt. Bấm Xe lần nữa để xuống.', den: () => X.nLam, xong: () => !X.xeBat() }] },
         ao: { ten: 'Ao cá', buoc: [gio, tab(0, 2, 'Vào Giống, chọn Ao cá.'), the('Mua ao đặt xuống rồi thả cá giống. Cá lớn thì vớt.', '.trong .muc.xanh,.luoi button')] },
         // Bài có cham: không tự hiện, đợi lần đầu người chơi tự vào đúng tiệm đó
@@ -96,5 +96,5 @@ export function taoHuongDan(X) {
         const ke1 = Object.keys(HD).filter(k => t.cap < MO[HD[k]].cap), sap = Math.min(...ke1.map(k => MO[HD[k]].cap)), the = k => { const m = MO[HD[k]], khoa = t.cap < m.cap, e = h('button', khoa ? 'khoa' : '', h('span', 'bt', k === 'gieo' ? '🌱' : m.bt), BAI[k].ten, h('small', '', khoa ? `🔒 Cấp ${m.cap}` : daXem(k) ? 'Xem lại' : 'Chưa xem')); e.onclick = () => { if (khoa) return X.khoaMo(HD[k]); if (X.oCho() && !BAI[k].pho) return tin('Về trại rồi xem phần này nhé'); if (X.xeBat() && k !== 'xe') return tin('Xuống xe rồi xem phần này nhé'); dang = null; xemLai = k; cho = 0; dongBang() }; return e }
         moBang('Hướng dẫn', h('p', 'cach', 'Bấm vào phần muốn xem, game sẽ chỉ từng bước.'), h('div', 'luoi ba', ...Object.keys(HD).filter(k => t.cap >= MO[HD[k]].cap || MO[HD[k]].cap === sap).map(the)), ...MEO.filter(([k]) => X.duoc(k)).map(([, c]) => h('p', '', c)))
     }
-    return { get choBang() { return !!capMoi }, nhip, lenCap, moHuongDan, viec(k, n = 1) { if (k in S) S[k] += n }, get dang() { return dang }, get buoc() { return b }, get hien() { return !goc.hidden }, get dich() { return dang ? BAI[dang].buoc[b].den() : null }, conLai, BAI, boQua: () => het(true) }
+    return { get chanXe() { return !window.KHONG_HD && (!daXem('gieo') || ['gieo', 'ban', 'dat', 'voi'].includes(dang)) }, get choBang() { return !!capMoi }, nhip, lenCap, moHuongDan, viec(k, n = 1) { if (k in S) S[k] += n }, get dang() { return dang }, get buoc() { return b }, get hien() { return !goc.hidden }, get dich() { return dang ? BAI[dang].buoc[b].den() : null }, conLai, BAI, boQua: () => het(true) }
 }
