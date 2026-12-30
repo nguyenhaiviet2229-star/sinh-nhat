@@ -336,7 +336,7 @@ function xepCot() {
     const W = $('hud').clientWidth, H = $('hud').clientHeight, z = $('zoom').style; if (!H) return
     const ngang = W > H && H <= 520, coCan = getComputedStyle($('can2')).display !== 'none', vua = (cao, hang) => { for (let s = 54; s >= 44; s--) { const g = Math.floor((cao - hang * (s + 8) + (hang === 4 ? 8 : 0)) / (hang - 1)); if (g >= 2) return [s, Math.min(8, g), hang] } return null }
     const cao = H - (ngang || !coCan ? 156 : 268) - 148; let top = 148, left = null, k = vua(cao, 4) || vua(cao, 2)
-    if (!k && ngang) { left = 102; top = 58; k = vua(H - 200, 4) || vua(H - 200, 2) } else if (!k) { left = 146; top = 104 }
+    if (!k && ngang) { left = 102; top = 52; k = vua(H - 194, 4) || vua(H - 194, 2) } else if (!k) { left = 146; top = 104 }
     const [s, g, hang] = k || [44, 2, 2]; left ??= hang === 4 ? 47 - Math.round(s / 2) : W <= 345 ? 6 : 14
     for (const [a, b] of [['--s', s + 'px'], ['--g', g + 'px'], ['--h', hang], ['--c', (W <= 345 ? 2 : 6) + 'px']]) z.setProperty(a, b); z.left = left + 'px'; z.top = top + 'px'
 }
