@@ -215,7 +215,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { ref: 74bdb8e83bb5d933dd094c62bfd0854663ec8589, path: cu }
+        with: { ref: 32dc4aee6449d551a647e8ccf99aa1648300dc1e, path: cu }
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm, cache-dependency-path: cong-cu/package-lock.json }
       - run: npm ci --prefix cong-cu
