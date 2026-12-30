@@ -13,7 +13,7 @@ export const MO = {
     xe: { ten: 'Máy cày', ta: 'Làm 4 ô ruộng một lượt', bt: '🚜', cap: 1 },
     ao: { ten: 'Ao cá', ta: 'Thả cá giống, cho ăn, lớn thì vớt', bt: '🐟', cap: 7 },
     quanao: { ten: 'Tiệm quần áo', ta: 'Tiệm ở phố, mua đồ mới cho nhân vật', bt: '👗', cap: 1 },
-    phanbon: { ten: 'Phân bón', ta: 'Mua ở Cửa hàng, bón cho cây mau lớn', bt: '💩', cap: 8 },
+    phanbon: { ten: 'Phân bón', ta: 'Mua ở Cửa hàng, bón là cây chín ngay', bt: '💩', cap: 8 },
     nangcap: { ten: 'Nâng cấp dụng cụ', ta: 'Mua ở Cửa hàng, dùng mãi, làm nhanh hơn', bt: '⛏️', cap: 9 },
     pet: { ten: 'Thú cưng', ta: 'Tiệm ở phố, đón thú cưng đi cùng bạn', bt: '🐶', cap: 10 },
     casino: { ten: 'Casino', ta: 'Chơi trò chơi cùng cả nhà ở phố', bt: '🎲', cap: 1 },
